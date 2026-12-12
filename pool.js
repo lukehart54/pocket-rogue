@@ -68,7 +68,7 @@
     }
   }
   function shatter(b,impact,opts,emit){
-    if(b.id!==12||impact<=850||b.out)return false;
+    if(b.id!==12||impact<=(opts.soft?1700:850)||b.out)return false;
     b.out=true;b.shattered=true;b.vx=b.vy=0;
     opts.shattered=(opts.shattered||0)+1;emit('shatter',b,impact);
     return true;
@@ -107,7 +107,9 @@
       for(let j=i+1;j<balls.length;j++){
         const b=balls[j]; if(b.out)continue;
         let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
-        if(d>=2*R||!d)continue;
+        if(d>=2*R||!d){if(opts.phasing===b)opts.phasing=null;continue}
+        if(!a.id&&opts.phase){opts.phase=false;opts.phasing=b}
+        if(opts.phasing===b)continue;
         // Rewind overlapping balls to first contact so thin cuts match the guide.
         const ux=a.vx-b.vx,uy=a.vy-b.vy,speed2=ux*ux+uy*uy;
         const approach=dx*ux+dy*uy;
@@ -186,23 +188,26 @@
     }
     return nearest;
   }
-  function strike(balls,gear,angle,power,spin){
-    const speed=(235+power*1305)*(gear.shaft==='rocket'?1.25:1);
+  function strike(balls,gear,angle,power,spin,s={}){
+    const speed=(235+power*1305)*(gear.shaft==='rocket'?1.25:1)*(s.active?.includes('red')?2:1);
     for(const b of balls)b.banks=0;
     balls[0].vx=Math.cos(angle)*speed;balls[0].vy=Math.sin(angle)*speed;
-    return {power,spin,stop:gear.core==='stop',draw:gear.core==='draw',wide:gear.tip==='wide'?10:0,pots:[],scratch:false};
+    return {power,spin,phase:s.active?.includes('purple'),soft:s.wild?.includes('velvet'),stop:gear.core==='stop',draw:gear.core==='draw',wide:gear.tip==='wide'?10:0,pots:[],scratch:false};
   }
   function preview(s,angle,power){
-    const lenses=s.sights||[];
-    if(!lenses.length)return null;
+    const lenses=s.sights||[],has=k=>lenses.includes(k);
+    const full=has('clair')||has('borrowed')||has('fragile')||s.loaded||s.active?.includes('blue')||
+      (has('midnight')&&s.shots===1)||(has('overclock')&&power<.5)||['cue','object','rail'].every(has);
+    if(has('blind')||!full&&!['cue','object','rail','geo','tunnel','sixth','glass'].some(has))return null;
     const balls=s.balls.map(b=>({...b}));
-    const shot=strike(balls,s.gear,angle,power,s.spin);
-    const paths=[],from=new Map(),full=lenses.length===3;
+    const shot=strike(balls,s.gear,angle,power,s.spin,s);
+    const paths=[],from=new Map(),bounced=new Set();
     // Motion between contacts is straight. Record only the exact event endpoints.
     function segment(b,to,kind){
       const prev=from.get(b);
       if(prev&&Math.hypot(to[0]-prev.xy[0],to[1]-prev.xy[1])>.5){
-        const allowed=prev.rail?lenses.includes('rail'):b.id?lenses.includes('object'):full;
+        const allowed=has('tunnel')?b.id:full||(prev.rail?(has('geo')||has('rail')&&!bounced.has(b)):b.id&&has('object'));
+        if(prev.rail)bounced.add(b);
         if(allowed)paths.push({id:b.id,points:[prev.xy,to],rail:prev.rail,kind});
       }
       from.set(b,{xy:to,rail:kind==='rail'});
@@ -215,7 +220,7 @@
     for(let i=0;i<3000;i++)if(!step(balls,shot,event))break;
     for(const b of balls)if(!b.out)segment(b,[b.x,b.y],'stop');
     const q=balls[0];
-    return {paths,landing:lenses.includes('cue')?{x:q.x,y:q.y,scratch:q.out}:null};
+    return {paths,full:full&&!has('tunnel'),scratch:has('sixth')&&q.out,broken:has('glass')&&!!shot.shattered,landing:!has('tunnel')&&(full||has('cue'))?{x:q.x,y:q.y,scratch:q.out}:null};
   }
   root.Pool={strike,preview,layouts,deal,opening,W,H,R,DT,pockets,clamp,ball,rack,respot,step,trace,assist};
 })(typeof window==='undefined'?module.exports:window);

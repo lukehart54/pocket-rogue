@@ -18,9 +18,24 @@ const types={
   25:['Crown',130,'Gain 40 base points for every special ball still on the felt.','#ffe38b','♛']
 };
 const sights={
-  cue:['Cue Compass',4,'Shows the final resting spot of the cue ball. A red cross warns of a scratch.'],
-  rail:['Rail Reader',4,'Shows paths after a cushion bounce, up to the next contact.'],
-  object:['Tracer',6,'Shows object paths up to the first rail. Adds subtle pocket alignment while aiming.']
+ eagle:['Eagle Eye',0,'Extend the basic aiming line.'],
+ shadow:['Ghost Ball',0,'See the cue ball at first contact.'],
+ rail:['Rail Reader',1,'Preview the first bounce off a cushion.'],
+ object:['Tracer',1,'See initial object paths and get subtle aim assistance.'],
+ cue:['Cue Compass',2,'See the final cue position and potential scratches.'],
+ shark:['Shark Eyes',2,'Highlight scoring balls with open pocket lines.'],
+ fortune:['Fortune Teller',1,'See the next five balls in your redraw queue.'],
+ sixth:['Sixth Sense',2,'Warn of scratches while charging.'],
+ glass:['Glass Whisperer',0,'Check if Glass will shatter as you charge.'],
+ geo:['Geometer',3,'Trace every cushion rebound.'],
+ clair:['Clairvoyance',4,'Simulate the complete shot while charging.'],
+ tunnel:['Tunnel Vision',1,'See complete object paths. Hides all cue forecasts.',true],
+ midnight:['Midnight Vision',2,'Full preview on your final shot only.',true],
+ loaded:['Loaded Eyes',1,'Pay $1 in the chalk tray to preview one shot.',true],
+ fragile:['Fragile Lens',3,'Full previews until your first scratch.',true],
+ overclock:['Overclocked Optics',2,'Full previews below 50% power only.',true],
+ borrowed:['Borrowed Sight',1,'Full previews for three shots, then this breaks.',true],
+ blind:['Blind Faith',2,'Disable every guide and chalk preview for ×1.75 score.',true]
 };
 const bounties=[
   ['Soft touch','Score at 45% power or less',3],
@@ -37,10 +52,11 @@ const cases={
   spin:['Night Shift',[24,18,21,23],5,'Open with Gyro. Use spin, repeat scoring shots and bring Phoenix back.']
 };
 const starter=(kit='classic')=>[1,2,3,4,5,6,7,8,...cases[kit][1]];
-const hazard=id=>id>=9&&id<=11;
+const hazard=id=>(id>=9&&id<=11)||id>=26;
 const scoring=id=>id>0&&!hazard(id);
-const name=id=>types[id]?.[0]||'Ball '+id;
+const name=id=>id>=26?'Curse':types[id]?.[0]||'Ball '+id;
 function value(s,id){
+  if(id>=26)return -150;
   return (types[id]?.[1]??(id===8?150:100))+(id===14?(s.growth||0):0);
 }
 function init(s){
@@ -62,8 +78,15 @@ function prepare(s,rand=Math.random){
   const forced=s.locks.slice();
   const intro=s.level===0&&!s.lap;
   const lead=cases[s.kit][1][0];
-  if(intro&&!forced.includes(lead))forced.push(lead);
+  if(intro&&s.bag.includes(lead)&&!forced.includes(lead))forced.push(lead);
   const free=shuffle(s.bag.filter(id=>!forced.includes(id)),rand);
+  // Keep the rack playable even if the bag is overrun with curses.
+  const need=7-forced.length;
+  const good=free.filter(scoring);
+  if(free.slice(0,need).filter(scoring).length<2){
+    for(const id of good.slice(0,2))free.unshift(free.splice(free.indexOf(id),1)[0]);
+  }
+  s.queue=free.slice(need);
   const ids=shuffle([...forced,...free.slice(0,7-forced.length)],rand);
   if(intro){
     const n=ids.indexOf(lead);
@@ -79,17 +102,17 @@ function straight(s,pots){
   for(const b of pots){
     if(!scoring(b.id))continue;
     if(b.id>8){last=links=0;continue}
-    links=last&&Math.abs(last-b.id)===1?links+1:0;
+    links=last&&Math.abs(last-b.id)<=(s.wild?.includes("link")?2:1)?links+1:0;
     bonus+=100*links;
     last=b.id;
   }
   return {last,links,bonus};
 }
-const linkValue=(s,id)=>id>0&&id<=8&&s.lastNumber&&Math.abs(s.lastNumber-id)===1?100*(s.links+1):0;
+const linkValue=(s,id)=>id>0&&id<=8&&s.lastNumber&&Math.abs(s.lastNumber-id)<=(s.wild?.includes("link")?2:1)?100*(s.links+1):0;
 const active=s=>s.balls.slice(1,8).map(b=>b.id);
 const reserve=s=>s.bag.filter(id=>!active(s).includes(id));
-const cost=s=>s.redraws===0?0:s.redraws+1;
-const canEdit=s=>s.phase==='aim'&&s.played===0;
+const cost=s=>s.redraws===0||s.wild?.includes("freeRoll")?0:s.redraws+1;
+const canEdit=s=>s.phase==='aim'&&!s.fixedRack&&s.played===0;
 function change(s,ids,swap=false,rand=Math.random){
   const list=active(s);
   if(!canEdit(s)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!list.includes(id)))return false;
@@ -100,7 +123,9 @@ function change(s,ids,swap=false,rand=Math.random){
   }else{
     const pool=reserve(s);
     if(ids.some(id=>s.locks.includes(id))||ids.length>Math.min(3,pool.length)||s.redraws>=3||s.cash<cost(s))return false;
-    const next=shuffle(pool,rand);
+    const next=s.queue?.length?s.queue:shuffle(pool,rand);
+    if(!list.filter(id=>!ids.includes(id)).concat(next.slice(0,ids.length)).some(scoring))return false;
+    s.queue=next.slice(ids.length).concat(shuffle(ids,rand));
     slots.forEach((b,i)=>b.id=next[i]);
     s.cash-=cost(s);s.redraws++;
   }
@@ -114,10 +139,6 @@ function draft(s,id){
   if(id)s.bag.push(id);else s.cash+=2;
   s.draft=null;return true;
 }
-function buySight(s,key){
-  if(s.phase!=='shop'||!Object.hasOwn(sights,key)||s.sights.includes(key)||s.cash<sights[key][1])return false;
-  s.cash-=sights[key][1];s.sights.push(key);return true;
-}
 function manage(s,action,id){
   if(s.phase!=='shop'||!s.bag.includes(id))return false;
   if(action==='pin'){
@@ -125,7 +146,7 @@ function manage(s,action,id){
     if(s.cash<3)return false;
     s.cash-=3;s.pin=id;return true;
   }
-  if(action==='cut'&&!s.cut&&s.bag.length>8&&id!==8&&s.pin!==id&&s.cash>=2){
+  if(action==='cut'&&!s.cut&&(id>=26||s.bag.filter(scoring).length>8)&&id!==8&&s.pin!==id&&s.cash>=2){
     s.cash-=2;s.cut=true;s.bag.splice(s.bag.indexOf(id),1);delete s.mods[id];return true;
   }
   return false;
@@ -147,5 +168,5 @@ function settle(s,result,pots,scratch,power,shattered){
   }
   s.lastBase=result.raw;
 }
-root.Bag={types,sights,bounties,cases,starter,straight,linkValue,hazard,scoring,name,value,init,prepare,active,reserve,cost,canEdit,change,rollDraft,draft,buySight,manage,settle};
+root.Bag={types,sights,bounties,cases,starter,straight,linkValue,hazard,scoring,name,value,init,prepare,active,reserve,cost,canEdit,change,rollDraft,draft,manage,settle};
 })(typeof window==='undefined'?module.exports:window);

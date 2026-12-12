@@ -443,6 +443,169 @@ dialog h3.logHead{text-align:left;margin:1.45em 0 .56em}
  .displayCase+.endActions{margin-top:.92em}
 }
 </style>
+<style>
+/* Green baize, dark walnut and enamel */
+body:not(.lobby) .hall{background:repeating-linear-gradient(60deg,#abc87d09 0 1px,transparent 1px 42px),repeating-linear-gradient(-60deg,#abc87d09 0 1px,transparent 1px 42px),radial-gradient(ellipse at center,#214737,#061513)}
+body:not(.lobby) .hall>*{display:none}
+body:not(.lobby) .hall:after{background:radial-gradient(transparent 45%,#0005)}
+#mainActions{width:34cqw}
+#mainActions .homeLinks button{color:#fff1ce}
+#mainActions .homeLinks button:hover{background:#1b4838}
+#sign{width:42cqw}
+#personal{padding:.48em}
+dialog{background:radial-gradient(ellipse at 50% 0,#184235,#0b211c 52%,#091712);border:1px solid #c79959;max-height:95svh}
+dialog::backdrop{background:#040e0dd9;backdrop-filter:blur(9px)}
+dialog h2{font:normal 2.6em Georgia,serif;text-transform:none;letter-spacing:-.035em;color:#fff1cf}
+dialog h3{font:normal 1.4em Georgia}
+dialog.wide{width:min(96vw,69em)}
+.people,.goods,.packs,.pocketgrid{display:grid;gap:.85em;grid-template-columns:repeat(4,minmax(0,1fr))}
+.goods{grid-template-columns:repeat(auto-fit,minmax(min(13em,100%),1fr))}
+.packs{grid-template-columns:1fr 1fr;margin-top:.9em}
+.pocketgrid{grid-template-columns:repeat(3,1fr);padding:1.4em;background:#0e553d;border:5px solid #764626;border-radius:1em}
+.person,.product,.parcel{background:linear-gradient(130deg,#19382e,#0e211e);border:1px solid #84673c;border-radius:.9em;box-shadow:inset 0 0 0 3px #07141166,0 .35em .75em #0002;padding:1.12em;display:flex;flex-direction:column;gap:.35em;align-items:center;min-width:0}
+.person:not(:disabled):hover,.product:has(button:enabled:hover){transform:translateY(-2px);border-color:#9ee6c3}
+.person>strong{font:1.6em Georgia;color:var(--cream)}
+.person>span,.person em,.product p,.parcel p{font:normal .93em/1.32 'Trebuchet MS',sans-serif;color:#e4ebd9;margin:0}
+.person em{color:#ffc6a7;padding-bottom:.4em}
+.person>b{margin-top:auto;color:var(--mint);display:flex;align-items:center;gap:.35em}
+.person .glyph,.glyph{display:grid;place-items:center;font:2.2em Georgia;width:1.6em;aspect-ratio:1;border-radius:50%;border:1px solid #ba9254;background:#0a1815;box-shadow:0 0 .5em #86edbf15,inset 0 0 0 .11em #142922}
+.person:disabled{opacity:.72;background:#111f1c}
+.person:disabled b{color:var(--gold)}
+.product p{flex:1;max-width:28em}
+.product h3,.parcel h3{margin:0}
+.clubbar,.exitrow,.row,.subrow,.buyline,.funds{display:flex;align-items:center;gap:.65em;justify-content:space-between}
+.buyline,.row{justify-content:center;flex-wrap:wrap}
+.row{margin-top:.6em}
+.clubbar{margin:.65em 0 1em}
+.backroom{padding:1.6em 2em}
+.backroom h2{margin:.16em 0 .22em}
+.funds{font:bold 1.65em Georgia;color:#ffe39e}
+.exitrow{border-top:1px solid #92764c77;padding-top:.86em;margin-top:.5em}
+.exitrow .primary{margin:0}
+.caseLink{color:#e3ebd4;gap:.85em}
+.caseLink img{width:13em;height:1.65em}
+.notice{padding:.38em .8em;background:#6fe6ba11;color:#98f7c6;margin:-.4em 0 .8em}
+.subrow{color:#ccceb9;font-size:.92em;text-align:left}
+.subrow button{white-space:nowrap}
+.artwork{height:4em;display:grid;place-items:center;width:100%;margin:.18em 0}
+.artwork img,.artwork svg{height:4em;width:auto;filter:drop-shadow(0 .23em .22em #030604aa)}
+.product .secondary,.parcel .secondary{min-height:2.55em;padding:.55em .95em}
+.buyline{margin-top:.55em}
+.product .link{font-size:.9em}
+.product .part{font-size:1em}
+.product .part img{width:4em}
+.cube{display:inline-block;width:2.6em;height:2.6em;transform:rotate(-15deg) skew(3deg);border-radius:18%;border:2px solid #ffffff77;background:radial-gradient(circle,#26231a 0 14%,#1a27187a 17%,transparent 40%),var(--hue);box-shadow:0 .48em #1117,0 .5em var(--hue),0 .62em #ffe9b5,0 .96em #171c1a,0 1em #0009;margin:-.6em 0 .6em}
+.parcel{text-align:left;display:grid;grid-template-columns:auto 1fr auto;gap:.92em;padding:.9em 1.05em;border-color:color-mix(in srgb,var(--tint) 54%,#162923);background:linear-gradient(105deg,color-mix(in srgb,var(--tint) 14%,#0d1814),#0f221e)}
+.parcel h3{color:var(--tint);margin-bottom:.23em}
+.parcel p{font-size:.88em}
+.foil{display:grid;place-items:center;position:relative;background:linear-gradient(125deg,#fff3,#fff0 34%,#fff2 57%,#fff0 70%),#101e1c;border:.04em solid;border-block:.16em double;box-shadow:0 .15em .13em #0008,inset 0 0 .5em #0008;transform:rotate(-7deg);font:2em Georgia;color:var(--tint);width:1.76em;height:2.28em;text-shadow:0 0 .4em currentColor}
+.foil:after{content:"";position:absolute;inset:.11em;border:1px solid currentColor;opacity:.5}
+.sold{display:grid;place-content:center;min-height:5em;opacity:.65;color:var(--mint)}
+.reveal>article{border-color:var(--tint);animation:unseal .48s backwards ease-out}
+.reveal>article:nth-child(2){animation-delay:.1s}
+.reveal>article:nth-child(3){animation-delay:.2s}
+.reveal>article:nth-child(4){animation-delay:.3s}
+@keyframes unseal{from{opacity:0;transform:translateY(1em) perspective(20em) rotateY(89deg);box-shadow:0 0 3em var(--tint)}}
+.extras p{margin:.2em}
+#tools,#callBtn{background:linear-gradient(#203d32,#162921);border:1px solid #927344;color:#ffe1ac;border-radius:.6em;padding:.54em;font-weight:bold}
+#tools{flex-direction:column}
+#tools span{display:flex;align-items:center;gap:.5em}
+#tools small{color:#91e2bc;font-weight:normal}
+@media(min-width:761px),(orientation:landscape){
+main{width:min(96vw,136svh,1660px);margin:0}
+.feltroom{display:grid;grid-template-columns:22% 14% 27% 11% 26%;grid-template-rows:7.2cqw auto 5.3cqw 3.3cqw;align-items:center}
+header,.play,aside,.scoreboard,.controls{display:contents}
+.scoreboard:before,.scoreboard:after,#brand,#route,#how span,.stageLabel i,.mult .ico,.score .labels,.score .bar{display:none}
+.stage{grid-area:1/1;text-align:left;padding-left:1cqw}
+.stageLabel{justify-content:start;font-size:1.01cqw}
+#title,#title.long{font:2.54cqw Georgia;text-transform:none;letter-spacing:-.04em;margin:.25cqw 0 0;line-height:1.02}
+#title.long{font-size:2cqw}
+.shots{grid-area:1/2;border:0;padding:0 1.4cqw 0 0}
+#shots{gap:.35cqw;margin-top:.5cqw}
+#shots i{height:auto;aspect-ratio:1;max-width:1.45cqw;border-radius:50%;transform:none;background:radial-gradient(circle at 35% 27%,white,#ffe4af 46%,#93541e);box-shadow:0 0 .65cqw #ffe78d44}
+#shots .used{background:#050f0c;border:1px solid #886938;box-shadow:none}
+.score{grid-area:1/3;border:0;border-inline:1px solid #ab844c66;padding:0}
+.numbers{margin:0;align-items:center;justify-content:center;gap:1.45cqw;font:2.25cqw Georgia}
+#score{font:4.35cqw var(--display);color:#fff1bf;text-shadow:0 0 1cqw #f4b55255}
+#score i{position:relative;display:inline-block;font-style:normal;width:3.45cqw;margin:0 .1cqw;text-align:center;background:linear-gradient(#26352d,#17201b 49%,#283831 50%,#131c17);border:1px solid #8a784c;border-radius:.46cqw;box-shadow:0 .2cqw .3cqw #0009}
+#score i:after{content:'';position:absolute;inset:50% 0 0;border-top:2px solid #0007}
+#target:before{content:"TARGET";display:block;font:bold .95cqw Arial;letter-spacing:.16em;margin-bottom:.3cqw}
+.mult{grid-area:1/4;display:grid;justify-items:center;background:none;border:0;padding:0}
+#mult{margin:0;color:#ff9076;font:bold italic 2.55cqw Georgia}
+nav{grid-area:1/5;justify-content:end;gap:.58cqw}
+nav button,.cash,#journal,#how{background:none;border:0;box-shadow:none;padding:0;min-width:2.4cqw}
+#journal{font-size:1cqw}
+.cash{font-size:1.8cqw;gap:.42cqw;margin:0 .4cqw}
+#pauseBtn{border:1px solid #bc8a44;border-radius:50%;width:3.65cqw}
+.board{grid-area:2/1/3/6}
+#bagBtn{grid-area:3/1;background:none;border:0;box-shadow:none;min-width:0;padding:.22cqw}
+#bagBtn .tray img,#bagBtn .tray i{width:2.88cqw;height:2.88cqw}
+#tools{grid-area:3/2;font-size:1.1cqw;margin:0 .7cqw}
+#powerBtn{grid-area:3/3;width:auto;padding:0 1cqw}
+#callBtn{grid-area:3/4;font-size:1.13cqw}
+#spin{grid-area:3/5;justify-self:center}
+#hint,#toast:not(:empty){grid-area:4/2/5/5;width:100%;font-size:1.2cqw;justify-self:center}
+#toast:not(:empty){position:relative;right:auto;background:#0b1d17;justify-content:center;border-radius:.5em;white-space:normal}
+#conditions{grid-area:4/1;padding:0;border:0;margin:0;justify-content:center;color:#ffd492}
+#conditions span{font-size:1cqw;text-align:center}
+#gearBtn{grid-area:4/5;padding:0 1cqw;background:none;border:0;box-shadow:none;display:flex;gap:.65cqw;font-size:1cqw;color:var(--gold)}
+#gearBtn img{width:16cqw;height:1.75cqw}
+}
+@media(max-width:760px) and (orientation:portrait){
+#mainActions{width:84cqw}
+#sign{width:85cqw}
+.controls{display:grid;grid-template-columns:1fr 1fr;justify-items:center;padding:2.4cqw}
+#hint,#powerBtn,#spin{grid-column:span 2}
+#powerBtn{grid-row:1}
+#tools,#callBtn{width:100%;font-size:3.5cqw}
+#gearBtn{display:flex;justify-content:space-evenly;color:var(--gold)}
+#gearBtn img{width:54cqw;height:6cqw}
+#conditions span{font-size:3cqw}
+}
+@media(max-width:780px){
+dialog.wide{padding:1.2em .9em}
+.people,.goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em}
+.packs{grid-template-columns:1fr}
+.person,.product{padding:.75em}
+.parcel{padding:.65em;gap:.62em}
+.person strong,.parcel h3,.product h3{font-size:1.2em}
+.subrow,.exitrow,.clubbar{flex-wrap:wrap;gap:.35em}
+.subrow span{display:none}
+.caseLink img{display:none}
+.clubbar .tab{padding:.48em .61em}
+.funds{font-size:1.3em}
+.goods>article:last-child:nth-child(odd){grid-column:1/-1}
+.backroom .goods{display:flex;flex-direction:column}
+.backroom .product{display:grid;grid-template-columns:3.2em 1fr auto;text-align:left;gap:.2em .7em}
+.backroom .product .artwork{grid-area:1/1/4/2;height:3.3em}
+.backroom .product img{height:3.2em}
+.backroom .product h3,.backroom .product p,.backroom .product small{grid-column:2}
+.backroom .buyline,.backroom .product>.secondary{grid-area:1/3/4/4;flex-direction:column;gap:0}
+.backroom .product:not(:has(.artwork))>*:not(button){grid-column:1/3}
+.backroom .secondary{padding:.4em .62em}
+.exitrow .primary{width:100%}
+.pocketgrid{grid-template-columns:repeat(2,1fr)}
+}
+.reduce *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.catalog .tabs{flex-wrap:wrap;justify-content:center}
+.rip{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:1;animation:tear .56s both ease-out}
+.rip .foil{font-size:5em;box-shadow:0 0 2em var(--tint)}
+@keyframes tear{0%{transform:scale(.5) rotate(-7deg)}45%{transform:scale(1.2);opacity:1}100%{opacity:0;transform:scale(1.65) translateY(-15%);visibility:hidden}}
+.reveal>article:nth-child(n){animation-delay:.26s}
+.reveal>article:nth-child(2){animation-delay:.34s}
+.reveal>article:nth-child(3){animation-delay:.42s}
+.reveal>article:nth-child(4){animation-delay:.50s}
+#score .flip{animation:counter .26s ease-out}
+@keyframes counter{from{transform:perspective(4em) rotateX(-86deg);color:#ffd08d}}
+#score.huge i{width:2.45cqw;font-size:3.2cqw}
+.reduce .rip{display:none}
+@media(prefers-reduced-motion:reduce){.rip{display:none}}
+@media(max-width:760px) and (orientation:portrait){#score.huge i{font-size:6cqw;width:auto}.backroom .exitrow .primary{position:sticky;bottom:0}.backroom{padding-bottom:1.5em}}
+@media(min-width:781px) and (max-height:800px){.backroom{font-size:min(1.18vw,1.87vh)}}
+#home:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 36% 14% at 30% 25%,#c9ffe527,transparent),radial-gradient(ellipse 40% 18% at 75% 55%,#cffdef1c,transparent);filter:blur(1.5em);animation:haze 12s infinite alternate ease-in-out}
+@keyframes haze{from{transform:translateY(6%);opacity:.2}to{transform:translateY(-8%);opacity:.85}}
+</style>
 </head>
 <body class="lobby">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -476,7 +639,7 @@ dialog h3.logHead{text-align:left;margin:1.45em 0 .56em}
     <div id="personal"></div>
   </div>
 </section>
-<main>
+<main><div class="feltroom">
 <header>
 <svg id="brand" viewBox="0 0 380 86" role="img" aria-label="Pocket Rogue">
   <g transform="translate(52 43) rotate(-18)" stroke-linecap="round">
@@ -529,6 +692,8 @@ dialog h3.logHead{text-align:left;margin:1.45em 0 .56em}
 </div>
 <div class="controls">
   <button id="powerBtn" aria-label="Hold to charge, release to shoot"><svg class="ico"><use href="#bolt"/></svg><span class="eyebrow" id="amount">Power</span><div class="meter"><div id="power"></div></div></button>
+  <button id="tools" aria-label="Chalk and perception"></button>
+  <button id="callBtn">Call shot</button>
   <div id="spin" role="group" aria-label="Cue ball spin">
     <button data-spin="-1" title="Draw • Pull the cue ball back on contact (Z)"><i></i>Draw</button>
     <button data-spin="0" title="Center • Natural roll (X)"><i></i>Center</button>
@@ -538,7 +703,7 @@ dialog h3.logHead{text-align:left;margin:1.45em 0 .56em}
   <div id="toast" role="status"></div>
 </div>
 </section>
-</main>
+</div></main>
 <dialog id="modal" aria-labelledby="heading"></dialog>
 <script>
 (function(root){
@@ -561,9 +726,24 @@ const types={
   25:['Crown',130,'Gain 40 base points for every special ball still on the felt.','#ffe38b','♛']
 };
 const sights={
-  cue:['Cue Compass',4,'Shows the final resting spot of the cue ball. A red cross warns of a scratch.'],
-  rail:['Rail Reader',4,'Shows paths after a cushion bounce, up to the next contact.'],
-  object:['Tracer',6,'Shows object paths up to the first rail. Adds subtle pocket alignment while aiming.']
+ eagle:['Eagle Eye',0,'Extend the basic aiming line.'],
+ shadow:['Ghost Ball',0,'See the cue ball at first contact.'],
+ rail:['Rail Reader',1,'Preview the first bounce off a cushion.'],
+ object:['Tracer',1,'See initial object paths and get subtle aim assistance.'],
+ cue:['Cue Compass',2,'See the final cue position and potential scratches.'],
+ shark:['Shark Eyes',2,'Highlight scoring balls with open pocket lines.'],
+ fortune:['Fortune Teller',1,'See the next five balls in your redraw queue.'],
+ sixth:['Sixth Sense',2,'Warn of scratches while charging.'],
+ glass:['Glass Whisperer',0,'Check if Glass will shatter as you charge.'],
+ geo:['Geometer',3,'Trace every cushion rebound.'],
+ clair:['Clairvoyance',4,'Simulate the complete shot while charging.'],
+ tunnel:['Tunnel Vision',1,'See complete object paths. Hides all cue forecasts.',true],
+ midnight:['Midnight Vision',2,'Full preview on your final shot only.',true],
+ loaded:['Loaded Eyes',1,'Pay $1 in the chalk tray to preview one shot.',true],
+ fragile:['Fragile Lens',3,'Full previews until your first scratch.',true],
+ overclock:['Overclocked Optics',2,'Full previews below 50% power only.',true],
+ borrowed:['Borrowed Sight',1,'Full previews for three shots, then this breaks.',true],
+ blind:['Blind Faith',2,'Disable every guide and chalk preview for ×1.75 score.',true]
 };
 const bounties=[
   ['Soft touch','Score at 45% power or less',3],
@@ -580,10 +760,11 @@ const cases={
   spin:['Night Shift',[24,18,21,23],5,'Open with Gyro. Use spin, repeat scoring shots and bring Phoenix back.']
 };
 const starter=(kit='classic')=>[1,2,3,4,5,6,7,8,...cases[kit][1]];
-const hazard=id=>id>=9&&id<=11;
+const hazard=id=>(id>=9&&id<=11)||id>=26;
 const scoring=id=>id>0&&!hazard(id);
-const name=id=>types[id]?.[0]||'Ball '+id;
+const name=id=>id>=26?'Curse':types[id]?.[0]||'Ball '+id;
 function value(s,id){
+  if(id>=26)return -150;
   return (types[id]?.[1]??(id===8?150:100))+(id===14?(s.growth||0):0);
 }
 function init(s){
@@ -605,8 +786,15 @@ function prepare(s,rand=Math.random){
   const forced=s.locks.slice();
   const intro=s.level===0&&!s.lap;
   const lead=cases[s.kit][1][0];
-  if(intro&&!forced.includes(lead))forced.push(lead);
+  if(intro&&s.bag.includes(lead)&&!forced.includes(lead))forced.push(lead);
   const free=shuffle(s.bag.filter(id=>!forced.includes(id)),rand);
+  // Keep the rack playable even if the bag is overrun with curses.
+  const need=7-forced.length;
+  const good=free.filter(scoring);
+  if(free.slice(0,need).filter(scoring).length<2){
+    for(const id of good.slice(0,2))free.unshift(free.splice(free.indexOf(id),1)[0]);
+  }
+  s.queue=free.slice(need);
   const ids=shuffle([...forced,...free.slice(0,7-forced.length)],rand);
   if(intro){
     const n=ids.indexOf(lead);
@@ -622,17 +810,17 @@ function straight(s,pots){
   for(const b of pots){
     if(!scoring(b.id))continue;
     if(b.id>8){last=links=0;continue}
-    links=last&&Math.abs(last-b.id)===1?links+1:0;
+    links=last&&Math.abs(last-b.id)<=(s.wild?.includes("link")?2:1)?links+1:0;
     bonus+=100*links;
     last=b.id;
   }
   return {last,links,bonus};
 }
-const linkValue=(s,id)=>id>0&&id<=8&&s.lastNumber&&Math.abs(s.lastNumber-id)===1?100*(s.links+1):0;
+const linkValue=(s,id)=>id>0&&id<=8&&s.lastNumber&&Math.abs(s.lastNumber-id)<=(s.wild?.includes("link")?2:1)?100*(s.links+1):0;
 const active=s=>s.balls.slice(1,8).map(b=>b.id);
 const reserve=s=>s.bag.filter(id=>!active(s).includes(id));
-const cost=s=>s.redraws===0?0:s.redraws+1;
-const canEdit=s=>s.phase==='aim'&&s.played===0;
+const cost=s=>s.redraws===0||s.wild?.includes("freeRoll")?0:s.redraws+1;
+const canEdit=s=>s.phase==='aim'&&!s.fixedRack&&s.played===0;
 function change(s,ids,swap=false,rand=Math.random){
   const list=active(s);
   if(!canEdit(s)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!list.includes(id)))return false;
@@ -643,7 +831,9 @@ function change(s,ids,swap=false,rand=Math.random){
   }else{
     const pool=reserve(s);
     if(ids.some(id=>s.locks.includes(id))||ids.length>Math.min(3,pool.length)||s.redraws>=3||s.cash<cost(s))return false;
-    const next=shuffle(pool,rand);
+    const next=s.queue?.length?s.queue:shuffle(pool,rand);
+    if(!list.filter(id=>!ids.includes(id)).concat(next.slice(0,ids.length)).some(scoring))return false;
+    s.queue=next.slice(ids.length).concat(shuffle(ids,rand));
     slots.forEach((b,i)=>b.id=next[i]);
     s.cash-=cost(s);s.redraws++;
   }
@@ -657,10 +847,6 @@ function draft(s,id){
   if(id)s.bag.push(id);else s.cash+=2;
   s.draft=null;return true;
 }
-function buySight(s,key){
-  if(s.phase!=='shop'||!Object.hasOwn(sights,key)||s.sights.includes(key)||s.cash<sights[key][1])return false;
-  s.cash-=sights[key][1];s.sights.push(key);return true;
-}
 function manage(s,action,id){
   if(s.phase!=='shop'||!s.bag.includes(id))return false;
   if(action==='pin'){
@@ -668,7 +854,7 @@ function manage(s,action,id){
     if(s.cash<3)return false;
     s.cash-=3;s.pin=id;return true;
   }
-  if(action==='cut'&&!s.cut&&s.bag.length>8&&id!==8&&s.pin!==id&&s.cash>=2){
+  if(action==='cut'&&!s.cut&&(id>=26||s.bag.filter(scoring).length>8)&&id!==8&&s.pin!==id&&s.cash>=2){
     s.cash-=2;s.cut=true;s.bag.splice(s.bag.indexOf(id),1);delete s.mods[id];return true;
   }
   return false;
@@ -690,7 +876,7 @@ function settle(s,result,pots,scratch,power,shattered){
   }
   s.lastBase=result.raw;
 }
-root.Bag={types,sights,bounties,cases,starter,straight,linkValue,hazard,scoring,name,value,init,prepare,active,reserve,cost,canEdit,change,rollDraft,draft,buySight,manage,settle};
+root.Bag={types,sights,bounties,cases,starter,straight,linkValue,hazard,scoring,name,value,init,prepare,active,reserve,cost,canEdit,change,rollDraft,draft,manage,settle};
 })(typeof window==='undefined'?module.exports:window);
 </script><script>
 /* Table coordinates are measured at the cushion faces. All velocities are units/second. */
@@ -763,7 +949,7 @@ root.Bag={types,sights,bounties,cases,starter,straight,linkValue,hazard,scoring,
     }
   }
   function shatter(b,impact,opts,emit){
-    if(b.id!==12||impact<=850||b.out)return false;
+    if(b.id!==12||impact<=(opts.soft?1700:850)||b.out)return false;
     b.out=true;b.shattered=true;b.vx=b.vy=0;
     opts.shattered=(opts.shattered||0)+1;emit('shatter',b,impact);
     return true;
@@ -802,7 +988,9 @@ root.Bag={types,sights,bounties,cases,starter,straight,linkValue,hazard,scoring,
       for(let j=i+1;j<balls.length;j++){
         const b=balls[j]; if(b.out)continue;
         let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
-        if(d>=2*R||!d)continue;
+        if(d>=2*R||!d){if(opts.phasing===b)opts.phasing=null;continue}
+        if(!a.id&&opts.phase){opts.phase=false;opts.phasing=b}
+        if(opts.phasing===b)continue;
         // Rewind overlapping balls to first contact so thin cuts match the guide.
         const ux=a.vx-b.vx,uy=a.vy-b.vy,speed2=ux*ux+uy*uy;
         const approach=dx*ux+dy*uy;
@@ -881,23 +1069,26 @@ root.Bag={types,sights,bounties,cases,starter,straight,linkValue,hazard,scoring,
     }
     return nearest;
   }
-  function strike(balls,gear,angle,power,spin){
-    const speed=(235+power*1305)*(gear.shaft==='rocket'?1.25:1);
+  function strike(balls,gear,angle,power,spin,s={}){
+    const speed=(235+power*1305)*(gear.shaft==='rocket'?1.25:1)*(s.active?.includes('red')?2:1);
     for(const b of balls)b.banks=0;
     balls[0].vx=Math.cos(angle)*speed;balls[0].vy=Math.sin(angle)*speed;
-    return {power,spin,stop:gear.core==='stop',draw:gear.core==='draw',wide:gear.tip==='wide'?10:0,pots:[],scratch:false};
+    return {power,spin,phase:s.active?.includes('purple'),soft:s.wild?.includes('velvet'),stop:gear.core==='stop',draw:gear.core==='draw',wide:gear.tip==='wide'?10:0,pots:[],scratch:false};
   }
   function preview(s,angle,power){
-    const lenses=s.sights||[];
-    if(!lenses.length)return null;
+    const lenses=s.sights||[],has=k=>lenses.includes(k);
+    const full=has('clair')||has('borrowed')||has('fragile')||s.loaded||s.active?.includes('blue')||
+      (has('midnight')&&s.shots===1)||(has('overclock')&&power<.5)||['cue','object','rail'].every(has);
+    if(has('blind')||!full&&!['cue','object','rail','geo','tunnel','sixth','glass'].some(has))return null;
     const balls=s.balls.map(b=>({...b}));
-    const shot=strike(balls,s.gear,angle,power,s.spin);
-    const paths=[],from=new Map(),full=lenses.length===3;
+    const shot=strike(balls,s.gear,angle,power,s.spin,s);
+    const paths=[],from=new Map(),bounced=new Set();
     // Motion between contacts is straight. Record only the exact event endpoints.
     function segment(b,to,kind){
       const prev=from.get(b);
       if(prev&&Math.hypot(to[0]-prev.xy[0],to[1]-prev.xy[1])>.5){
-        const allowed=prev.rail?lenses.includes('rail'):b.id?lenses.includes('object'):full;
+        const allowed=has('tunnel')?b.id:full||(prev.rail?(has('geo')||has('rail')&&!bounced.has(b)):b.id&&has('object'));
+        if(prev.rail)bounced.add(b);
         if(allowed)paths.push({id:b.id,points:[prev.xy,to],rail:prev.rail,kind});
       }
       from.set(b,{xy:to,rail:kind==='rail'});
@@ -910,7 +1101,7 @@ root.Bag={types,sights,bounties,cases,starter,straight,linkValue,hazard,scoring,
     for(let i=0;i<3000;i++)if(!step(balls,shot,event))break;
     for(const b of balls)if(!b.out)segment(b,[b.x,b.y],'stop');
     const q=balls[0];
-    return {paths,landing:lenses.includes('cue')?{x:q.x,y:q.y,scratch:q.out}:null};
+    return {paths,full:full&&!has('tunnel'),scratch:has('sixth')&&q.out,broken:has('glass')&&!!shot.shattered,landing:!has('tunnel')&&(full||has('cue'))?{x:q.x,y:q.y,scratch:q.out}:null};
   }
   root.Pool={strike,preview,layouts,deal,opening,W,H,R,DT,pockets,clamp,ball,rack,respot,step,trace,assist};
 })(typeof window==='undefined'?module.exports:window);
@@ -1079,7 +1270,7 @@ function paintBall(id){
     const ink=colors[id];
     circle(0,0,13.3);fill(radial(-3,-6,22,'#32303c','#101319','#0a070a'));stroke('#ffedbf',.86);
     c.font='bold 19px "Segoe UI Symbol",Arial';c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';
-    c.fillText(Bag.types[id][4],0,.4,20);
+    c.fillText(id===26?"✖":Bag.types[id][4],0,.4,20);
     c.beginPath();c.arc(0,0,15.7,.53,2.3);stroke('#ffffff6b',1.2);
   }else if(id>=9){
     circle(0,0,15.3);fill('#1c1018');stroke('#ffe2b686',.8);
@@ -1106,6 +1297,7 @@ function paintBall(id){
   circle(1,-13,1.5);fill('#ffffff9c');
   c=old;return sprite;
 }
+colors[26]='#ff4869';
 for(let id=0;id<colors.length;id++)sprites[id]=paintBall(id);
 const iconCache={};
 function icon(id,k){
@@ -1113,7 +1305,7 @@ function icon(id,k){
   if(iconCache[key])return iconCache[key];
   const out=document.createElement('canvas');out.width=out.height=120;
   const old=c;c=out.getContext('2d');c.translate(60,60);c.scale(k?id?2.26:2.6:3,k?id?2.26:2.6:3);
-  c.drawImage(sprites[id],-20,-20,40,40);
+  c.drawImage(sprites[Math.min(id,26)],-20,-20,40,40);
   if(k)mark(id,k);
   c=old;
   return iconCache[key]=out.toDataURL();
@@ -1203,14 +1395,25 @@ function cover(){
   c.restore();c=old;
 }
 
-function drawGuide(balls,angle,enhanced){
+function drawGuide(balls,angle,enhanced,sights){
+  if(sights.includes('shark')){
+    for(const b of balls.slice(1)){
+      if(b.out||!Bag.scoring(b.id))continue;
+      if(pockets.some(p=>{
+        const a=Math.atan2(p[1]-b.y,p[0]-b.x),x=Math.cos(a),y=Math.sin(a);
+        const q=balls[0],u=b.x-q.x-2*R*x,v=b.y-q.y-2*R*y,d=Math.hypot(u,v);
+        return u*x+v*y>0&&trace(balls,q,u/d,v/d).target===b&&trace(balls,b,x,y).pocket===p;
+      })){circle(b.x,b.y,26);stroke('#a2ffb8',3)}
+    }
+  }
   const a=balls[0],dx=Math.cos(angle),dy=Math.sin(angle),t=trace(balls,a,dx,dy);
-  const limit=Math.min(t.dist,enhanced?1100:215);
+  const limit=Math.min(t.dist,enhanced?1100:sights.includes("eagle")?605:215);
   c.save();c.lineCap='round';
   if(limit>24){
     path([a.x+dx*24,a.y+dy*24],[a.x+dx*limit,a.y+dy*limit]);
     c.setLineDash([7,8]);stroke('#fffbdcce',2.5);c.setLineDash([]);
   }
+  if(sights.includes('shadow')&&t.target){circle(t.x,t.y,R);stroke('#ffffffca',2.5)}
   if(enhanced&&t.target){
     circle(t.x,t.y,R);stroke('#ffffffba',1.8);
     const b=t.target,ang=Math.atan2(b.y-t.y,b.x-t.x);
@@ -1260,7 +1463,7 @@ function mini(route,conceal=true,selected=[]){
     }else{
       if(selected.includes(b.id)){circle(b.x,b.y,31);stroke('#ffd269',6)}
       c.save();c.translate(b.x,b.y);c.scale(1.15,1.15);
-      c.drawImage(sprites[b.id],-20,-20,40,40);
+      c.drawImage(sprites[Math.min(b.id,26)],-20,-20,40,40);
       const upgrade=b.id?route.mods?.[b.id]:route.gear?.core;
       if(upgrade)mark(b.id,upgrade);
       c.restore();
@@ -1273,8 +1476,14 @@ function draw(state,aim,charge,fx,now,forecast,strokeFx){
   c.scale(2,2);c.translate(P,P);
   const {balls,gear,mods}=state;
   starPocket(state.star);
-  if(aim!==null){
-    if(!forecast||state.sights.length<3)drawGuide(balls,aim,!forecast&&state.sights.includes('object'));
+  if(state.wild?.includes('doubleStar'))starPocket(5-state.star);
+  if(state.called){
+    const [x,y]=pockets[state.called.pocket];circle(x,y,35);stroke('#89fee1',4);
+    const b=balls.find(b=>b.id===state.called.id);
+    if(b&&!b.out){circle(b.x,b.y,26);stroke('#89fee1',3)}
+  }
+  if(aim!==null&&!state.sights.includes('blind')){
+    if(!forecast?.full)drawGuide(balls,aim,!forecast&&state.sights.includes('object'),state.sights);
     if(forecast)drawForecast(forecast);
   }
   if(strokeFx){
@@ -1290,10 +1499,10 @@ function draw(state,aim,charge,fx,now,forecast,strokeFx){
     c.save();c.translate(b.x,b.y);
     if(Math.hypot(b.vx,b.vy)>340){
       const x=-b.vx*.065,y=-b.vy*.065;
-      path([0,0],[x,y]);stroke(linear(0,0,x,y,colors[b.id]+'a0',colors[b.id]+'00'),26);
+      path([0,0],[x,y]);stroke(linear(0,0,x,y,colors[Math.min(b.id,26)]+'a0',colors[Math.min(b.id,26)]+'00'),26);
     }
     if(Bag.hazard(b.id)){
-      circle(0,0,34);fill(radial(0,0,34,colors[b.id],colors[b.id]+'99',colors[b.id]+'00'));
+      circle(0,0,34);fill(radial(0,0,34,colors[Math.min(b.id,26)],colors[Math.min(b.id,26)]+'99',colors[Math.min(b.id,26)]+'00'));
       c.setLineDash([6,5]);circle(0,0,23);stroke('#ffe6c7cb',1.7);c.setLineDash([]);
     }
     if(Bag.linkValue(state,b.id)){
@@ -1304,7 +1513,7 @@ function draw(state,aim,charge,fx,now,forecast,strokeFx){
     const k=b.id?mods[b.id]:gear.core;
     c.save();
     if((b.vx||b.vy)&&b.id<=8)c.rotate(b.roll*.55);
-    c.drawImage(sprites[b.id],-20,-20,40,40);
+    c.drawImage(sprites[Math.min(b.id,26)],-20,-20,40,40);
     c.restore();
     if(k)mark(b.id,k);
     c.restore();
@@ -1327,7 +1536,7 @@ function draw(state,aim,charge,fx,now,forecast,strokeFx){
     }
     if(f.id!=null&&!f.shards&&t<.17){
       const s=(1-t/.17)*40;
-      c.drawImage(sprites[f.id],f.x-s/2,f.y-s/2,s,s);
+      c.drawImage(sprites[Math.min(f.id,26)],f.x-s/2,f.y-s/2,s,s);
     }
     for(let i=0;i<14;i++){
       const r=Math.sin(i*74+3)*65+45, x=f.x+Math.cos(i*21)*r*t,y=f.y+Math.sin(i*21)*r*t+40*t*t;
@@ -1378,6 +1587,7 @@ const items={
   pearl:['ball','Pearl',4,'Pocket this ball to gain an extra shot.']
 };
 const hazards={
+  26:['Curse','Lose 150 points','A Black Market curse takes a spot in your rack. Sink it and lose 150 points and your combo. Redraw it or cut it at the ball bench.'],
   9:['Hex','Bank or lose 125','A direct pot costs 125 points and breaks your combo. Bounce the skull off a cushion first to score 150 base points instead.'],
   10:['Fuse','Pair or lose a shot','Sink the timer with any numbered ball to gain one shot. Sink it alone and lose one extra shot.'],
   11:['Seal','Sink the 8 first','Pocket this lock before the 8 ball and lose half your table score. After the 8, or on the same shot, it pays 250 base points.']
@@ -1395,7 +1605,7 @@ const charms={
 const has=(s,k)=>s.charms.includes(k);
 const baseTarget=(level,lap=0)=>tables[level][1]+lap*(1300+level*200);
 const target=s=>s.route?.goal||baseTarget(s.level,s.lap);
-const maxShots=s=>tables[s.level][2]+Number(has(s,'cat'));
+const maxShots=s=>tables[s.level][2]+Number(has(s,'cat'))-Number(s.player==='hustler')-Number(!!s.tax)+Number(!!s.spare);
 function choices(s,pool,rand=Math.random){
   const level=(s.level+1)%6, final=level===5;
   const options=pool.layouts.map((_,i)=>i).filter(i=>i&&!s.visited.includes(i));
@@ -1413,7 +1623,7 @@ function choices(s,pool,rand=Math.random){
 function create(kit='classic'){
   return Bag.init({kit,level:0,cash:0,total:0,gear:{},mods:{},history:[],charms:[],visited:[]});
 }
-function base(s){return s.gear.grip==='base'?1.5:1}
+function base(s){return s.wild?.includes('tide')?2: s.gear.grip==='base'?1.5:1}
 function start(s,balls,route=null) {
   s.route=route;
   if(route)s.visited.push(route.layout);
@@ -1443,12 +1653,12 @@ function award(s,pots,scratch,power){
       case 20:if(s.shots<=1)raw+=280;break;
       case 21:raw+=Math.min(s.lastBase,450);break;
       case 24:if(s.spin)raw+=140;else cash+=2;break;
-      case 25:raw+=40*s.balls.filter(v=>v.id>=12&&!v.out).length;break;
+      case 25:raw+=40*s.balls.filter(v=>v.id>=12&&v.id<26&&!v.out).length;break;
     }
     if(b.id===8&&has(s,'eight'))factor*=2;
     if(b.banks)raw+=(g.tip==='bank'?180:50)+(has(s,'diamond')?100:0);
     if((s.spin===1&&has(s,'sun'))||(s.spin===-1&&has(s,'moon')))raw+=80;
-    if(b.pocket===s.star){
+    if(b.pocket===s.star||(s.wild?.includes('doubleStar')&&b.pocket===5-s.star)){
       const bonus=has(s,'star')?250:75;
       raw+=bonus;notes.push('Star +'+bonus);
     }
@@ -1468,6 +1678,7 @@ function award(s,pots,scratch,power){
     else if(b.id===10&&count){extra++;notes.push('Fuse saved')}
     else if(b.id===11&&eight){raw+=250;notes.push('Seal +250')}
     else if(protectedShot)notes.push('Key saved');
+    else if(b.id>=26){penalty+=150;broken=true;notes.push('Curse −150')}
     else if(b.id===9){penalty+=125;broken=true;notes.push('Hex −125')}
     else if(b.id===10){extra--;notes.push('Fuse −1 shot')}
     else if(b.id===11){penalty+=Math.ceil(s.score/2);notes.push('Seal −50%')}
@@ -1475,12 +1686,22 @@ function award(s,pots,scratch,power){
   if(count&&scratch&&g.core==='safe')raw+=100;
   if(count&&!s.score&&g.shaft==='open')raw+=200;
   if(count>1)factor*=count*(g.shaft==='twin'?2:1);
+  if(s.sights.includes('blind'))factor*=1.75;
+  if(s.player==='purist')factor*=1.5;
+  if(s.legend)raw+=100*count;
+  raw+=30*count*Object.keys(s.gilded||{}).length;
+  if(straight.bonus&&s.relics?.includes('mirror'))cash+=3;
+  if(count>1&&s.wild?.includes('wind'))extra++;
+  if(s.called&&numbered.some(b=>s.called.id===b.id&&s.called.pocket===b.pocket&&(!s.called.bank||b.banks))){
+    cash+=s.called.prize;notes.push('Called it!');
+  }
   const points=Math.max(-s.score,Math.round(raw*s.combo*factor)-penalty);
   return {points,cash,extra,raw,factor,broken,notes,count};
 }
 function finish(s,pots,scratch,power,shattered=0){
   const result=award(s,pots,scratch,power);
   Bag.settle(s,result,pots,scratch,power,shattered);
+  if(s.active?.includes("goldDust"))result.cash*=3;
   const insured=has(s,'heart')&&s.insured&&!result.raw;
   if(insured){s.insured=false;result.extra++;result.notes.push('Second Wind')}
   const missResets=!result.raw&&(s.gear.grip!=='streak'||s.level===5);
@@ -1497,11 +1718,11 @@ function finish(s,pots,scratch,power,shattered=0){
   else if(!insured&&!freeze&&risk)s.combo=base(s);
   s.star=[1,2,5,0,3,4][s.star];
   if(goal(s)){
-    s.earned=6+s.shots+(s.route?.high&&!s.route?.reward?6:0);s.cash+=s.earned;
+    s.earned=6+s.shots*(s.relics?.includes('watch')?3:1)+(s.route?.high&&!s.route?.reward?6:0);s.cash+=s.earned;
     if(s.route?.reward)s.charms.push(s.route.reward);
     s.history.push(s.score);
     s.phase=s.level===5?'won':'shop';
-  }else if(!s.shots||s.balls.slice(1).every(b=>b.out||b.id===10))s.phase='lost';
+  }else if(!s.shots||s.balls.slice(1).every(b=>b.out||b.id===10||b.id>=26))s.phase='lost';
   else s.phase='aim';
   return result;
 }
@@ -1531,13 +1752,221 @@ root.Rules={baseTarget,charms,hazards,choices,target,maxShots,has,tables,items,p
 </script>
 <script>
 (function(root){
+'use strict';
+const Bag=root.Bag||require('./bag').Bag,Rules=root.Rules||require('./rules').Rules;
+const players={
+ rookie:['Rookie','Two free Blue Chalk shots per table.','Start with $5 instead of $8.','',p=>true,'♙'],
+ hustler:['Hustler','Double called-shot payouts.','One fewer shot per table.','Pot 5 balls',p=>p.pots>=5,'♠'],
+ engineer:['Engineer','Start with two perception slots.','Shop stock costs $1 more.','Discover 10 items',p=>p.unlocked.length>=10,'⚙'],
+ gambler:['Gambler','First reroll at every shop is free.','Four random specials replace the starter set.','',p=>true,'♦'],
+ psychic:['Psychic','Start with a random perception.','Cannot buy Oracle Packs.','Clear 3 tables',p=>p.clears>=3,'◉'],
+ banker:['Banker','Double interest, up to $10.','No starter pack or starting equipment.','Collect 3 bounties',p=>p.bounties>=3,'$'],
+ purist:['Purist','Score ×1.5 on every shot.','No sights or Blue Chalk.','Score 800 in one shot',p=>p.bestShot>=800,'♜'],
+ collector:['Collector','Choose two balls per Ball Pack.','Start with three extra balls in your bag.','Reach the fourth table',p=>p.deepest>=3,'✦']
+};
+const chalk={
+ blue:['Blue','Preview the complete shot while charging.','#67adff'],
+ red:['Red','Double cue speed for one shot. Watch out for Glass.','#ff7062'],
+ green:['Green','Ignore a scratch on this shot.','#6eeaa2'],
+ goldDust:['Gold','Triple shot earnings, including calls and bounties.','#ffd05a'],
+ purple:['Purple','Pass through the first ball on this shot.','#c695ff'],
+ white:['White','Tap an open spot to move the cue ball.','#fff7dc'],
+ black:['Black','Tap a ball to remove it without penalty. Required 8s are protected.','#737487'],
+ rainbow:['Rainbow','Activate three random shot effects.','#ff8ecd']
+};
+const packs={
+ ball:['Ball Pack',4,'Pick a new ball from four draws.','⑧','#6ad9b0'],
+ workshop:['Workshop Case',6,'Choose one of three cue components.','⚒','#ffaf70'],
+ oracle:['Oracle Pack',7,'Reveal three perceptions. Fit one.','◉','#a997ff'],
+ alchemy:['Alchemist Pack',5,'Choose a finish for any ball in your bag.','⚗','#69d9ff'],
+ gamble:['Gambler’s Pack',3,'One surprise reward. Take what you get.','⚄','#ff9ab0'],
+ luxury:['Luxury Case',12,'Choose rare gear with a gilded inlay. Each gilded part adds 30 per pot.','♛','#ffe38a'],
+ occult:['Occult Pack',5,'Choose one powerful perception with a catch.','☾','#df8bfb'],
+ wild:['Wildcard Pack',8,'Change one house rule for this run.','✦','#ff8364']
+};
+const wild={
+ doubleStar:['Twin Suns','The opposite pocket also pays the star bonus.'],
+ freeRoll:['Loaded Rack','All three bag redraws are free.'],
+ link:['Skip Straight','Numbers two apart also build straights.'],
+ wind:['Tailwind','Every multi-pot refunds a shot.'],
+ velvet:['Soft Felt','Glass withstands twice the normal impact.'],
+ tide:['High Tide','Start each table with ×2 combo.']
+};
+const events={
+ merchant:['Traveling Salesman','Three sealed cases. Buy one at the marked price. The dearer cases hold rarer gear.'],
+ pawn:['Pawn Broker','Trade a fitted part for two upgraded components in different slots. Fitting them replaces those parts.'],
+ optician:['Shady Optometrist','Take Clairvoyance for one fewer shot every table for the rest of the run.'],
+ duel:['The Old Hustler','Sink the 8 in one shot without scratching. Win his legendary cue, or lose half your cash. No chalk or sights.'],
+ antique:['Antique Dealer','Choose a discontinued relic for the rest of this run.'],
+ market:['Black Market','Half price stock this visit. Each purchase adds a curse to your bag. Each curse costs 150 points and breaks your combo if pocketed.']
+};
+const relics={
+ chalkbox:['Ivory Box','Gain one random chalk at each table if there’s space.'],
+ watch:['Pocket Watch','Earn $2 more per unused shot.'],
+ mirror:['Silver Mirror','Every straight also pays $3.']
+};
+const services={slot:['Lens fitting',12,'Open a second perception slot.'],cover:['Insurance',6,'Replay one failed table with its original rack.'],expand:['Club membership',7,'Every future shop has a fourth offer.'],voucher:['Coupon book',2,'Get $4 off your next pack.'],polish:['Cue polish',4,'Gain one extra shot next table.']};
+const levels=['Common','Uncommon','Rare','Epic','Legendary'];
+function init(s){
+ s.player??='house';s.slots??=Math.max(1,s.sights.length);s.chalk??=[];s.active??=[];s.wild??=[];s.relics??=[];s.gilded??={};s.curses??=0;s.rerolls??=0;
+ s.seed??=Math.floor(Math.random()*4294967296);
+ return s;
+}
+function rng(s){
+ return ()=>{s.seed=(Math.imul(1664525,s.seed)+1013904223)>>>0;return s.seed/4294967296};
+}
+function sample(s,options,n=1){
+ const list=options.slice(),out=[];
+ while(out.length<n&&list.length)out.push(list.splice(Math.floor(rng(s)()*list.length),1)[0]);
+ return out;
+}
+const missing=s=>Object.keys(Bag.types).map(Number).filter(i=>!s.bag.includes(i));
+const chalkList=s=>Object.keys(chalk).filter(k=>k!=='blue'||s.player!=='purist');
+function lenses(s,occult=false,n=3){
+ const list=Object.keys(Bag.sights).filter(k=>!s.sights.includes(k)&&!!Bag.sights[k][3]===occult);
+ const out=[];
+ while(list.length&&out.length<n){
+   const weights=list.map(k=>[16,10,6,3,1][Bag.sights[k][1]]);
+   let r=rng(s)()*weights.reduce((a,b)=>a+b);
+   out.push(list.splice(weights.findIndex(w=>(r-=w)<0),1)[0]);
+ }
+ return out;
+}
+function start(kit,player,daily){
+ const s=init(Rules.create(kit));
+ s.player=player;s.daily=daily;
+ if(daily)s.seed=Number(daily.replaceAll('-',''));
+ s.cash=player==='rookie'?5:8;
+ if(player==='engineer')s.slots=2;
+ if(player==='psychic')s.sights=lenses(s,false,1);
+ if(player==='gambler'){s.bag=s.bag.slice(0,8);s.bag.push(...sample(s,missing(s),4))}
+ if(player==='collector')s.bag.push(...sample(s,missing(s),3));
+ s.phase='shop';s.first=true;s.score=0;s.shots=0;s.combo=1;s.earned=0;s.spin=0;
+ return s;
+}
+function cost(s,k){
+ const base=packs[k]?.[1]??Rules.items[k]?.[2]??3;
+ return Math.max(0,Math.ceil((base+Number(s.player==='engineer'))*(s.discount ? .5 : 1))-(s.coupon&&packs[k]?4:0));
+}
+function pay(s,k){
+ const amount=cost(s,k);if(s.cash<amount)return false;
+ s.cash-=amount;if(packs[k])s.coupon=false;
+ if(s.discount)s.bag.push(26+s.curses++);
+ return true;
+}
+const reroll=s=>s.player==='gambler'&&!s.rerolls?0:2+s.rerolls;
+const equipment=s=>Object.keys(Rules.items).filter(k=>Rules.items[k][0]!=='ball'&&!Object.values(s.gear).includes(k));
+function stock(s){
+ const goods=[...equipment(s),...Object.keys(Rules.items).filter(k=>Rules.items[k][0]==='ball'),...chalkList(s)];
+ const valid=Object.keys(packs).filter(k=>{
+   if(k==='oracle')return !['purist','psychic'].includes(s.player);
+   if(k==='occult')return s.player!=='purist';
+   if(k==='ball')return missing(s).length>0;
+   if(k==='wild')return s.wild.length<Object.keys(wild).length;
+   return true;
+ });
+ const held=goods.includes(s.held)?[s.held]:[];
+ if(!held.length)s.held=null;
+ s.offers=held.concat(sample(s,goods.filter(k=>k!==s.held),3+Number(!!s.member)-held.length));
+ s.packs=sample(s,valid,2);
+}
+function visit(s,pool){
+ s.discount=false;s.rerolls=0;s.service=sample(s,Object.keys(services).filter(k=>!({cover:s.cover,slot:s.slots>=2||s.player==='purist',expand:s.member,voucher:s.coupon}[k])))[0];
+ stock(s);
+ s.options=Rules.choices({...s,level:s.first?5:s.level},pool,rng(s));
+ if(s.first)s.options[0]={layout:0,name:'The Opener',goal:425,star:4,balls:pool.rack(0)};
+ s.event=null;s.pack=null;s.draft=null;s.bossPack=false;
+ if(s.first){
+   if(s.player!=='banker')open(s,sample(s,['workshop','alchemy','ball'])[0]);
+ }else{
+   Bag.rollDraft(s,rng(s));
+   if((s.level===2||s.level===5)&&s.player!=='purist')s.bossPack=true;
+   else if(rng(s)()<.61){
+     s.event=sample(s,Object.keys(events).filter(k=>!({pawn:!Object.keys(s.gear).length,optician:s.player==='purist'||s.sights.includes('clair')||s.tax,duel:s.legend,antique:s.relics.length===3}[k])))[0];
+   }
+ }
+}
+function open(s,k){
+ let cards;
+ const parts=equipment(s);
+ switch(k){
+   case 'oracle':case 'occult':cards=lenses(s,k==='occult');break;
+   case 'ball':cards=sample(s,missing(s),4);break;
+   case 'alchemy':cards=sample(s,['gold','pearl','echo','ruby'],3);break;
+   case 'wild':cards=sample(s,Object.keys(wild).filter(i=>!s.wild.includes(i)),3);break;
+   case 'gamble':cards=sample(s,[...parts,...missing(s),...Object.keys(wild).filter(i=>!s.wild.includes(i))]);break;
+   default:cards=sample(s,parts,3);
+ }
+ if(!cards.length){s.cash+=4;s.notice='Collection complete · $4 returned.';s.pack=null;return}
+ s.pack={k,cards,left:k==='ball'&&s.player==='collector'?Math.min(cards.length,2):1};
+}
+function equip(s,k,gild=false){
+ const slot=Rules.items[k][0];s.gear[slot]=k;
+ if(gild)s.gilded[slot]=true;else delete s.gilded[slot];
+}
+function fit(s,k,i=s.sights.length){
+ if(s.player==='purist'||s.sights.includes(k)||i<0||i>=s.slots)return false;
+ s.sights[i]=k;
+ if(k==='borrowed')s.borrowed=3;
+ return true;
+}
+function claim(s,i,target){
+ const p=s.pack,k=p?.cards[i];if(!k)return;
+ if(Bag.sights[k]){if(!fit(s,k,target))return}
+ else if(wild[k])s.wild.push(k);
+ else if(Bag.types[k])s.bag.push(k);
+ else if(Rules.items[k][0]==='ball'){
+   if(!s.bag.includes(target)||!Bag.scoring(target))return;
+   s.mods[target]=k;
+ }else equip(s,k,p.k==='luxury');
+ p.cards.splice(i,1);
+ if(!--p.left)s.pack=null;
+ return true;
+}
+function service(s,k){
+ const price=services[k]?.[1];
+ if(s.service!==k||s.cash<price)return;
+ if(k==='slot')s.slots=2;
+ if(k==='cover')s.cover=true;
+ if(k==='expand')s.member=true;
+ if(k==='voucher')s.coupon=true;
+ if(k==='polish')s.polish=true;
+ s.cash-=price;s.service=null;
+}
+function apply(s,k){
+ if(k==='rainbow')s.active.push(...sample(s,['red','green','goldDust','purple',...(s.player==='purist'?[]:['blue'])],3));
+ else s.active.push(k);
+ s.active=[...new Set(s.active)];
+}
+function prepare(s){
+ s.active=[];s.called=null;s.freeBlue=s.player==='rookie'?2:0;s.loaded=false;s.spare=!!s.polish;s.polish=false;
+ if(s.relics.includes('chalkbox')&&s.chalk.length<2)s.chalk.push(sample(s,chalkList(s))[0]);
+}
+function finish(s,scratch){
+ if(s.sights.includes('borrowed')&&!--s.borrowed)s.sights=s.sights.filter(k=>k!=='borrowed');
+ if(scratch)s.sights=s.sights.filter(k=>k!=='fragile');
+ s.active=[];s.called=null;s.loaded=false;
+ if(s.phase==='won'||s.phase==='shop'){
+   s.interest=Math.min(5,Math.floor((s.cash-s.earned)/5))*(s.player==='banker'?2:1);
+   s.cash+=s.interest;s.earned+=s.interest;
+   if(s.loan&&!--s.loan.turns){s.debt=15;s.loan=null}
+   if(s.debt){const paid=Math.min(s.cash,s.debt);s.cash-=paid;s.debt-=paid;s.repaid=paid}else s.repaid=0;
+ }
+}
+root.Club={players,chalk,packs,wild,events,relics,services,levels,init,rng,sample,start,stock,visit,cost,pay,reroll,open,claim,equip,fit,service,apply,prepare,finish};
+})(typeof window==='undefined'?module.exports:window);
+</script>
+<script>
+(function(root){
   'use strict';
   const Bag=root.Bag||require('./bag.js').Bag;
   const Rules=root.Rules||require('./rules.js').Rules;
-  const groups={parts:'Cue parts',mods:'Finishes',sights:'Shot sights',charms:'Charms',balls:'Special balls'};
+  const Club=root.Club||require('./club.js').Club;
+  const groups={parts:'Cue parts',mods:'Finishes',sights:'Perception',chalk:'Chalk',wild:'Rules',relics:'Relics',charms:'Charms',balls:'Special balls'};
   const inventory=[
     ...Object.entries(Rules.items).map(([key,[slot,name,,desc]])=>({key,slot,name,desc,group:slot==='ball'?'mods':'parts'})),
     ...Object.entries(Bag.sights).map(([key,[name,,desc]])=>({key,name,desc,group:'sights'})),
+    ...['chalk','wild','relics'].flatMap(group=>Object.entries(Club[group]).map(([key,[name,desc]])=>({key,group,name,desc}))),
     ...Object.entries(Rules.charms).map(([key,[name,desc]])=>({key,name,desc,group:'charms'})),
     ...Object.entries(Bag.types).map(([id,[name,,desc]])=>({key:'ball'+id,id:+id,name,desc,group:'balls'}))
   ];
@@ -1546,7 +1975,7 @@ root.Rules={baseTarget,charms,hazards,choices,target,maxShots,has,tables,items,p
   }
   // Each save replaces a run snapshot. Add only differences to career totals.
   function record(p,s){
-    if(!s.balls)return;
+    if(!s.balls&&!s.first)return;
     s.runId??=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
     let prev=p.recent.find(r=>r.id===s.runId);
     if(!prev){
@@ -1555,12 +1984,12 @@ root.Rules={baseTarget,charms,hazards,choices,target,maxShots,has,tables,items,p
       p.runs++;
     }
     const seen=new Set(p.unlocked);
-    const known=[...Object.values(s.gear),...Object.values(s.mods),...s.charms,...s.sights,
+    const known=[...Object.values(s.gear),...Object.values(s.mods),...s.charms,...s.sights,...(s.wild||[]),...(s.chalk||[]),...(s.relics||[]),...(s.freeBlue?['blue']:[]),
       ...s.bag.map(n=>'ball'+n),...s.log.flatMap(r=>r.ids.map(n=>'ball'+n))];
     for(const item of inventory)if(known.includes(item.key))seen.add(item.key);
     p.unlocked=[...seen];
     const clears=s.history.length;
-    const current={id:s.runId,kit:s.kit,score:s.total,shots:s.log.length,clears,
+    const current={id:s.runId,kit:s.kit,player:s.player,daily:s.daily,score:s.total,shots:s.log.length,clears,
       best:0,bounties:s.challenges,pots:0,wins:Number(clears>=6||s.phase==='won'),
       status:s.phase==='won'?'Won':s.phase==='lost'?(clears>=6?'Encore':'Lost'):'Active'};
     for(const row of s.log){
@@ -1584,7 +2013,7 @@ root.Rules={baseTarget,charms,hazards,choices,target,maxShots,has,tables,items,p
 const $=id=>document.getElementById(id), canvas=$('game'),modal=$('modal');
 const {tables,items,parts,hazards,charms}=Rules;
 const icon=name=>'<svg class="ico" aria-hidden="true"><use href="#'+name+'"/></svg>';
-const img=(id,k)=>'<img src="'+Art.icon(id,k)+'" alt="'+(hazards[id]?.[0]||Bag.name(id))+'">';
+const img=(id,k)=>'<img src="'+Art.icon(id,k)+'" alt="'+(hazards[Math.min(id,26)]?.[0]||Bag.name(id))+'">';
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const mult=n=>'×'+n.toFixed(1), money=n=>'$'+n;
 const touch=matchMedia('(pointer: coarse)').matches;
@@ -1595,7 +2024,7 @@ let s=read(key)||Rules.create(),angle=0,power=0,charging=null,started=0;
 const profile=read(key+'-career')||Career.create(read(key+'-best')||0);
 const atHome=()=>document.body.classList.contains('lobby');
 // Keep existing runs playable, including saves made before hazards and routes.
-if(s.level===0&&s.phase==='aim'&&s.shots===6&&s.balls?.length===8){
+if(!s.player&&s.level===0&&s.phase==='aim'&&s.shots===6&&s.balls?.length===8){
   s.balls.push(Pool.rack(0).at(-1));
 }
 s.charms??=[];s.visited??=[];s.star??=4;s.spin??=0;s.insured??=true;s.log??=[];
@@ -1615,14 +2044,24 @@ const bounty=()=>Bag.bounties[s.bounty];
 const shortEffect={13:'+$3',14:'Grows by 75',15:'Protect combo',16:'Star bonus',
   17:'+95 per rail',18:'+180 at ≤45%',19:'×2 with a pair',20:'×3 on last two',
   21:'Copies last base',22:'Double mass',23:'Returns once',24:'+140 with spin',25:'+40 per special'};
-let shopTab='sights',selected=[],inspect=null;
+let shopTab='stock',selected=[],inspect=null;
+Club.init(s);
+if(s.phase==='shop'&&!s.packs){
+  const {options,draft,offers}=s;
+  Club.visit(s,Pool);
+  s.options=options||s.options;s.draft=draft;s.event=null;s.bossPack=false;
+  if(offers?.length)s.offers=offers;
+}
+let player='rookie',placement=null;
+const dailyDate=()=>new Date().toISOString().slice(0,10);
+const playerName=()=>Club.players[s.player]?.[0]||'House';
 const bonus=()=>Rules.has(s,'star')?250:75;
 const nameOf=()=>s.route?.name||tables[s.level][0];
 const sealOpen=()=>s.balls.some(b=>b.id===8&&b.out);
 function riskLabel(id){
   if(id===11&&sealOpen())return 'Unlocked • +250';
-  if(Rules.has(s,'key'))return hazards[id][0]+' • Protected';
-  return hazards[id][1];
+  if(Rules.has(s,'key'))return hazards[Math.min(id,26)][0]+' • Protected';
+  return hazards[Math.min(id,26)][1];
 }
 function setSpin(value){
   if(s.phase!=='aim'||charging!==null)return;
@@ -1650,6 +2089,17 @@ function unlock(){
   if(audioCtx.state==='suspended')audioCtx.resume();
 }
 document.addEventListener('pointerdown',unlock,true);
+// Original four-bar lounge loop. Schedule one beat at a time so muting takes effect promptly.
+let beat=0;
+const progression=[[38,53,60,64,69],[43,53,59,64,69],[36,52,59,62,67],[41,52,57,60,67]];
+setInterval(()=>{
+  if(muted||profile.quiet||!audioCtx||audioCtx.state!=='running'||document.hidden||!(atHome()||s.phase==='shop'))return;
+  const chord=progression[Math.floor(beat/4)%4],step=beat%4,hz=n=>440*2**((n-69)/12);
+  const bass=hz(chord[0]+[0,12,7,10][step]);sound(bass,.64,.044,bass,0,'triangle');
+  if(step===0||step===2)chord.slice(1).forEach((n,i)=>sound(hz(n),1.3,.014,hz(n),i*.018+(step ? .44 : .08)));
+  if(beat%8===5||beat%8===6)sound(hz(chord[4]+(step===1?2:0)),.69,.019);
+  beat++;
+},825);
 function chime(win=true){
   (win?[392,494,587,784]:[330,277,196]).forEach((n,i)=>sound(n,.45,.07,n,i*.11,'triangle'));
 }
@@ -1660,6 +2110,7 @@ function audioButton(){
 }
 function toggleAudio(){muted=!muted;store(key+'-mute',muted);audioButton();unlock();sound(640);}
 function hud(){
+  if(!s.balls)return;
   const target=Rules.target(s),shots=Rules.maxShots(s);
   const name=tables[s.level][3]?tables[s.level][0]:nameOf();
   document.querySelector('.scoreboard').classList.toggle('bossTable',!!tables[s.level][3]);
@@ -1669,8 +2120,12 @@ function hud(){
   $('title').textContent=name;
   $('title').classList.toggle('long',name.length>10);
   $('route').innerHTML=repeat(6,i=>'<i class="'+(i%3===2?'boss ':'')+(i===s.level?'here':i<s.level?'past':'')+'">'+(i%3===2?icon('skull'):'')+'</i>');
-  $('score').textContent=s.score.toLocaleString('en-US');
-  $('score').style.fontSize=s.score>9999?'3cqw':'';
+  const digits=String(s.score).padStart(4,'0'),old=$('score').textContent;
+  if(old!==digits){
+    $('score').innerHTML=[...digits].map((d,i)=>'<i class="'+(old&&old[i]!==d?'flip':'')+'">'+d+'</i>').join('');
+    if(old&&s.score&&s.phase!=='roll'&&!atHome())for(let i=0;i<3;i++)sound(480+i*85,.055,.034,170,i*.064,'triangle');
+  }
+  $('score').classList.toggle('huge',digits.length>4);
   $('target').textContent=target.toLocaleString('en-US');
   $('progress').style.width=Math.min(100,100*s.score/target)+'%';
   $('left').textContent=s.shots;
@@ -1680,9 +2135,10 @@ function hud(){
   $('bagBtn').disabled=s.phase!=='aim';
   $('bagBtn').innerHTML='<span class="tray">'+s.balls.slice(1,8).map(b=>'<i class="'+(b.out?'potted':Bag.linkValue(s,b.id)?'linked':'')+'">'+img(b.id,s.mods[b.id])+'</i>').join('')+'</span>'+
     '<span class="bagName">Ball bag <b>'+(draw?(s.redraws?'Redraw $'+Bag.cost(s):'Free redraw'):s.bag.length+' balls')+'</b></span>';
-  $('conditions').innerHTML='<span><b>★</b>Star pocket +'+bonus()+icon('arrow')+'</span>'+
-    (bounty()?'<span class="bounty"><b>'+(s.paid?'✓':'$')+'</b>'+bounty()[0]+(s.paid?' paid':' +$'+bounty()[2])+'</span>':'')+
-    hazardList(s.balls).map(b=>'<span>'+img(b.id)+riskLabel(b.id)+'</span>').join('');
+  $('tools').innerHTML='<span>'+icon('grid')+' Chalk '+(s.freeBlue||0)+(s.chalk.length?' + '+s.chalk.length:'')+'</span><small>'+(s.active.length?s.active.map(k=>Club.chalk[k][0]).join(' + '):s.sights.map(k=>Bag.sights[k][0]).join(' · ')||'Perception')+'</small>';
+  $('callBtn').innerHTML=s.called?'Called +$'+s.called.prize:'Call shot';
+  $('tools').disabled=$('callBtn').disabled=s.phase!=='aim'||!!s.trial;
+  $('conditions').innerHTML='<span>★ +'+bonus()+' · '+(s.paid?'✓ ':s.trial?'One shot':bounty()?.[0]||'Rules')+(hazardList(s.balls).length?' · '+hazardList(s.balls).map(b=>hazards[Math.min(b.id,26)][0]).join(' / '):'')+'</span>';
   cueCase();
   spinUI();hint();
 }
@@ -1690,12 +2146,12 @@ function hint(){
   const q=s.balls[0],t=Pool.trace(s.balls,q,Math.cos(angle),Math.sin(angle));
   const id=t.target?.id,hazard=Bag.hazard(id)?id:null;
   const glass=id===12&&s.phase==='aim';
-  const safe=s.gear.shaft==='rocket'?33:45;
+  const safe=s.active.includes('red')?(s.gear.shaft==='rocket'?7:14):s.gear.shaft==='rocket'?33:45;
   $('powerBtn').style.setProperty('--safe',safe+'%');
   $('powerBtn').classList.toggle('glass',glass);
-  const html=charging!==null?(glass?'Glass · Hard impact costs 1 shot':charging==='key'?'← → adjust · Release to shoot':adjustment?.locked?'Slide to adjust · Release to shoot':'Slide ↔ to fine-tune power'):
+  const html=s.sights.includes('blind')&&!placement?'Blind Faith · ×1.75 · Guides off':placement?(placement==='white'?'Tap open felt to place the cue ball':'Tap a ball to remove it')+' · Esc cancels':charging!==null?(glass?'Glass · Hard impact costs 1 shot':charging==='key'?'← → adjust · Release to shoot':adjustment?.locked?'Slide to adjust · Release to shoot':'Slide ↔ to fine-tune power'):
     s.phase==='roll'?'Shot in play…':hazard?img(hazard)+riskLabel(hazard):
-    glass?img(12)+'Glass · '+(touch?'Hold Power':'Hold')+' to '+(s.level||s.lap?safe:40)+'% · 300 pts':
+    glass?img(12)+'Glass · '+(touch?'Hold Power':'Hold')+' to '+(s.level||s.lap?safe:Math.min(40,safe))+'% · 300 pts':
     Bag.linkValue(s,id)?img(id)+'Straight · +'+Bag.linkValue(s,id)+' base':
     s.level===2&&!sealOpen()?icon('skull')+'Sink the 8 and beat the target':
     Bag.types[id]?img(id)+Bag.name(id)+' · '+(id===23&&s.revived?'Final life':shortEffect[id]):
@@ -1709,18 +2165,23 @@ function toast(text,time=1800){
 }
 function aimDefault(){
   const [q,b]=s.balls;
-  angle=s.sights.includes('object')?Pool.opening(s.balls):Math.atan2(b.y-q.y,b.x-q.x);
+  angle=s.sights.includes('object')&&!s.sights.includes('blind')?Pool.opening(s.balls):Math.atan2(b.y-q.y,b.x-q.x);
 }
 function newTable(route=null){
+  placement=null;Club.prepare(s);s.fixedRack=false;s.first=false;
   const balls=route?.balls||Pool.rack(0);
   Rules.start(s,balls,route?{...route,balls:undefined}:null);
-  Bag.prepare(s);
+  Bag.prepare(s,Club.rng(s));
+  s.retry=null;
+  if(s.cover)s.retry=structuredClone({...s,cover:false});
   aimDefault();fx=[];strokeFx=null;toast('');save();hud();render();
-  if(s.level||s.lap)toast(s.level===2?'Boss · Sink the 8 and score '+Rules.target(s):bounty()[1]+' · +$'+bounty()[2],3000);
+  if(!profile.skipRack)openBag();
+  else if(s.level||s.lap)toast(s.level===2?'Boss · Sink the 8 and score '+Rules.target(s):bounty()[1]+' · +$'+bounty()[2],3000);
 }
 function save(){
-  if(s.phase==='roll'||!s.balls)return;
-  Career.record(profile,s);
+  if(s.phase==='roll'||!s.phase)return;
+  if(!s.trial)Career.record(profile,s);
+  if(s.daily&&s.balls&&!s.trial&&s.daily===dailyDate())profile.daily={date:s.daily,best:Math.max(profile.daily?.date===s.daily?profile.daily.best:0,s.total)};
   store(key,{...s,angle});store(key+'-career',profile);
 }
 function powerAt(t){
@@ -1729,12 +2190,12 @@ function powerAt(t){
 function render(){if(!frameId)frameId=requestAnimationFrame(frame)}
 function frame(t){
   frameId=0;
-  if(modal.open||atHome())return;
+  if(modal.open||atHome()||!s.balls)return;
   if(charging!==null){
     power=powerAt(t);
     $('power').style.width=power*100+'%';
     $('amount').textContent=Math.round(power*100)+'%';
-    $('powerBtn').classList.toggle('caution',power>(s.gear.shaft==='rocket'?.33:.45));
+    $('powerBtn').classList.toggle('caution',power>(Number.parseFloat($('powerBtn').style.getPropertyValue('--safe'))/100));
   }
   if(s.phase==='roll'){
     acc+=Math.max(0,Math.min(.08,(t-lastFrame)/1000))*1.48;
@@ -1744,8 +2205,13 @@ function frame(t){
       if(!Pool.step(s.balls,shot,onEvent)){resolveShot();break;}
     }
   }
+  if(modal.open||!s.balls)return;
   fx=fx.filter(f=>t-f.time<(f.hit?215:1150));
   const forecast=charging!==null?Pool.preview(s,angle,power):null;
+  if(forecast?.broken||forecast?.scratch){
+    $('hint').textContent=forecast.broken?'Glass will shatter!':'Scratch ahead!';
+    $('hint').dataset.last='';
+  }else if(charging!==null&&!$('hint').dataset.last)hint();
   Art.draw(s,s.phase==='aim'?angle:null,power,fx,t,forecast,strokeFx);
   if(fx.length||s.phase==='roll'||(charging!==null&&!adjustment?.locked&&power<1))render();
 }
@@ -1758,7 +2224,7 @@ function onEvent(type,b,data){
     b.pocket=Pool.pockets.indexOf(data);
     if(!b.id)shot.scratch=true;else shot.pots.push(b);
     const amount=Rules.award(s,shot.pots,shot.scratch,shot.power).points;
-    const text=!b.id?'Scratch':Bag.hazard(b.id)?hazards[b.id][0]:(b.pocket===s.star?'★ ':'')+(amount>=0?'+':'')+amount;
+    const text=!b.id?'Scratch':Bag.hazard(b.id)?hazards[Math.min(b.id,26)][0]:(b.pocket===s.star?'★ ':'')+(amount>=0?'+':'')+amount;
     fx.push({id:b.id,x:data[0],y:data[1],text,time:t,color:Bag.hazard(b.id)?'#ff839b':Bag.types[b.id]?.[3]||(b.id?'#ffdf7c':'#ff9269')});
     sound(190,.23,.22,45);sound(b.id?520+shot.pots.length*130:140,.27,.08,b.id?980:70,.07);
   }else if(t-lastHit>22){
@@ -1772,6 +2238,14 @@ function onEvent(type,b,data){
   }
 }
 function resolveShot(){
+  if(s.trial){
+    const win=!shot.scratch&&shot.pots.some(b=>b.id===8);
+    s=s.trial;shot=null;fx=[];strokeFx=null;
+    if(win){s.legend=true;s.notice='Hustler’s cue won · +100 per scoring ball.'}
+    else{ s.cash=Math.floor(s.cash/2);s.notice='The Hustler wins half your cash.' }
+    chime(win);save();shop();return;
+  }
+  const scratched=shot.scratch;
   if(shot.scratch)Pool.respot(s.balls);
   const combo=s.combo;
   const banks=shot.pots.some(b=>b.banks&&Bag.scoring(b.id));
@@ -1781,13 +2255,20 @@ function resolveShot(){
     const i=s.balls.indexOf(phoenix);
     s.balls[i]=Pool.ball(23,0,0);Pool.respot(s.balls,s.balls[i]);
   }
+  if(s.active.includes('green'))shot.scratch=false;
   const result=Rules.finish(s,shot.pots,shot.scratch,shot.power,shot.shattered);
+  Club.finish(s,shot.scratch);
+  if(s.phase==='lost'&&s.retry){
+    s=s.retry;s.retry=null;s.cover=false;shot=null;fx=[];strokeFx=null;aimDefault();save();hud();render();
+    show('Insurance redeemed','One more break','<p>Your original rack, shots and wallet have been restored. This uses your policy.</p>'+act('Try again','close'));return;
+  }
   if(phoenix&&s.balls.some(b=>b.id===23&&!b.out))result.notes.push('Phoenix returns');
   if(s.phase==='shop')restock();
   const n=result.count;
   const tags=[...result.notes];
   if(banks)tags.unshift('Bank');
   if(n>1)tags.unshift(n+'-ball combo');
+  if(scratched&&!shot.scratch)tags.push('Green chalk saved');
   if(shot.scratch)tags.push(s.gear.core==='safe'?'Ghost save':'Scratch');
   if(!tags.length&&!n)tags.push('Miss');
   const changes=[result.points?(result.points>0?'+':'')+result.points+' pts':'',
@@ -1797,7 +2278,7 @@ function resolveShot(){
   s.log.push({table:round(),name:nameOf(),summary,raw:result.raw,mult:combo*result.factor,points:result.points,ids:shot.pots.map(b=>b.id)});
   hud();save();toast(summary,2150);
   if(result.points>0){
-    $('score').animate([{transform:'scale(1.19)',color:'#fffade'},{transform:'scale(1)'}],{duration:380});
+    if(!profile.reduce&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('score').animate([{transform:'scale(1.19)',color:'#fffade'},{transform:'scale(1)'}],{duration:380});
     if(n>1)sound(880,.33,.1,1320);
   }
   if(s.phase!=='aim'){
@@ -1810,12 +2291,12 @@ function point(e){
   const dx=(e.clientX-r.left)*1120/r.width-Art.P-q.x,dy=(e.clientY-r.top)*620/r.height-Art.P-q.y;
   if(Math.hypot(dx,dy)>6){
     const raw=Math.atan2(dy,dx);
-    angle=e.shiftKey||!s.sights.includes('object')?raw:Pool.assist(s.balls,raw,e.pointerType==='touch'?10:5);
+    angle=e.shiftKey||s.sights.includes('blind')||!s.sights.includes('object')?raw:Pool.assist(s.balls,raw,e.pointerType==='touch'?10:5);
     hint();render();
   }
 }
 function begin(source,x){
-  if(charging!==null||modal.open||s.phase!=='aim')return;
+  if(placement||charging!==null||modal.open||s.phase!=='aim')return;
   adjustment=x==null?null:{x,span:Math.min(275,canvas.getBoundingClientRect().width*.46)};
   charging=source;started=performance.now();toast('');spinUI();hint();render();
 }
@@ -1828,7 +2309,7 @@ function fire(source){
   // Fire at the last displayed power, so release cannot outrun a rendered prediction.
   const strength=power;
   strokeFx={x:s.balls[0].x,y:s.balls[0].y,start:performance.now(),angle,power:strength};
-  shot=Pool.strike(s.balls,s.gear,angle,strength,s.spin);
+  shot=Pool.strike(s.balls,s.gear,angle,strength,s.spin,s);
   s.phase='roll';s.shots--;resetPower();hud();sound(350,.14,.23,75,0,'triangle');sound(1020,.05,.1,330);
   acc=0;lastFrame=performance.now();render();
 }
@@ -1839,6 +2320,7 @@ for(const el of [canvas,$('powerBtn')]){
   el.onpointerdown=e=>{
     if(e.button===2){resetPower();return}
     if(e.button!==0||modal.open||s.phase!=='aim'||charging!==null)return;
+    if(placement){if(el===canvas)place(e);else{placement=null;hint()}return}
     el.setPointerCapture(e.pointerId);
     if(el===canvas){point(e);if(e.pointerType==='touch')return;}
     begin(e.pointerId,e.clientX);
@@ -1863,6 +2345,7 @@ window.addEventListener('keydown',e=>{
   if(modal.open||atHome())return;
   if(e.code==='KeyB'&&!e.ctrlKey&&!e.metaKey&&!e.repeat){openBag();return}
   if(['KeyZ','KeyX','KeyC'].includes(e.code)&&!e.ctrlKey&&!e.metaKey)setSpin(['KeyZ','KeyX','KeyC'].indexOf(e.code)-1);
+  if(e.key==='Escape'&&placement){placement=null;hint();return}
   if(e.key==='Escape'){if(charging!==null)resetPower();else pause();return}
   if(e.code==='Space'&&e.target.closest('button:not(#powerBtn)')&&e.target.matches(':focus-visible'))return;
   if(e.code==='Space'){e.preventDefault();if(!e.repeat){unlock();begin('key')}}
@@ -1922,18 +2405,18 @@ function conditions(){
     (bounty()?'<h3>'+bounty()[0]+' · '+(s.paid?'Paid':'$'+bounty()[2])+'</h3><p>'+bounty()[1]+'. This bounty pays once on this table.</p>':'')+
     '<h3>★ Star pocket</h3><p>Drop a scoring ball into the gold star for +'+bonus()+' base points. The star moves clockwise after every shot.</p>'+
     '<h3>Straights</h3><p>Pot adjacent numbers in order. Mint rings mark the next eligible balls. The first link adds 100, the next 200 and so on. Misses, scratches and specials end the run of numbers.</p>'+
-    risks.map(b=>'<div class="risk">'+img(b.id)+'<div><h3>'+hazards[b.id][0]+'</h3><p>'+hazards[b.id][2]+'</p></div></div>').join('')+
+    risks.map(b=>'<div class="risk">'+img(b.id)+'<div><h3>'+hazards[Math.min(b.id,26)][0]+'</h3><p>'+hazards[Math.min(b.id,26)][2]+'</p></div></div>').join('')+
     (risks.length?'<p>Touching hazards is safe. Only pocketing them triggers their effect.</p>':'')+
     (s.route?.reward?'<h3>Reward for clearing</h3>'+charmRow(s.route.reward):'')+
     s.charms.map(charmRow).join('')+'</div>'+act('Back to table','close'));
 }
 function help(){
   show('Pocket Rogue','How to play',
-    '<div class="copy"><h3>Build a ball bag</h3><p>Draw seven balls each table. Open Ball bag (B) to inspect them. Before shooting, redraw up to three or swap two positions. The first redraw is free, then $2 and $3. One swap is free. Required balls are reserved.</p>'+
+    '<div class="copy"><h3>The Backroom</h3><p>Pick a player and bag, then visit the shop before the break. Reserve one item, open packs and choose a route. Bank $5 to earn $1 per clear, up to $5. Find finance and sell equipment under Services.</p><h3>Chalk and calls</h3><p>Open Chalk to apply an effect to your next shot. Call a ball and pocket before shooting to risk $1 for a payout. Mint rings mark your call.</p><h3>Build a ball bag</h3><p>Draw seven balls each table. Open Ball bag (B) to inspect them. Before shooting, redraw up to three or swap two positions. The first redraw is free, then $2 and $3. One swap is free. Required balls are reserved.</p>'+
     '<h3>Beat six tables</h3><p>Meet each target before you run out of shots or balls. Blackout also requires the 8. Win to unlock Encore with your current build and higher targets.</p>'+
     '<h3>Line up a shot</h3><p>Move the mouse to aim. Hold the left button to build power, then release. Press Esc to cancel. On touch, drag on the felt to aim, then hold and release Power.</p>'+
     '<p>Slide horizontally while holding to pause charging and fine-tune power. Glass pays 300 but shatters on a hard collision, costing an extra shot. Try 40% for the opening pot. Broken glass returns to your bag next table.</p>'+
-    '<h3>Unlock predictions</h3><p>Start with a short aim line. Buy sights in the shop to reveal the cue landing, blue rail rebounds and gold object paths while charging. Tracer also helps align shots. Shift bypasses alignment.</p>'+
+    '<h3>Unlock predictions</h3><p>Start with a short aim line. Open Oracle or Occult packs to fit one perception at a time. Find a second slot at Services. Blue Chalk gives a one-shot preview. Tracer also helps align shots. Shift bypasses alignment.</p>'+
     '<h3>Control the cue ball</h3><p>Draw (Z) pulls back on impact. Center (X) gives a natural roll. Follow (C) pushes forward. Spin stays selected until the next table.</p>'+
     '<h3>Play the table</h3><p>The gold star moves clockwise after each shot. Pot any scoring ball there for +75 base points. Tap the star panel for the bounty and hazard rules. Touching a hazard is safe.</p>'+
     '<h3>Build a combo</h3><p>Classic balls score 100, or 150 for the 8. Special balls have their own values. Bank a scoring ball for +50. Sink two to double the shot, three to triple it, and so on.</p>'+
@@ -1945,21 +2428,21 @@ function help(){
 function details(id){
   const mod=items[s.mods[id]];
   return '<div class="detail">'+img(id,s.mods[id])+'<div><h3>'+Bag.name(id)+' · '+Bag.value(s,id)+' pts</h3><p>'+
-    (Bag.types[id]?.[2]||(id===8?'Required at Blackout. Unlocks the violet Seal.':'Classic ball. Takes any ball upgrade.'))+
+    (hazards[Math.min(id,26)]?.[2]||Bag.types[id]?.[2]||(id===8?'Required at Blackout. Unlocks the violet Seal.':'Classic ball. Takes any ball upgrade.'))+
     (mod?'<br><b>'+mod[1]+'</b> · '+mod[3]:'')+'</p></div></div>';
 }
 function ballChoice(id,action,active=false,disabled=false,label=''){
   return act(img(id,s.mods[id])+'<span>'+Bag.name(id)+'</span><em>'+(label||Bag.value(s,id)+' pts')+'</em>',action+id,'token'+(active?' selected':''),disabled);
 }
 function openBag(){
-  if(s.phase!=='aim'||charging!==null)return;
+  if(s.trial||s.phase!=='aim'||charging!==null)return;
   selected=[];inspect=Bag.active(s).find(id=>id>=12)||s.balls[1].id;bagView();
 }
 function bagView(message=''){
   const edit=Bag.canEdit(s),other=Bag.reserve(s);
   const rack=s.balls.slice(1,8).map(b=>ballChoice(b.id,'select-',selected.includes(b.id),false,
     b.shattered?'Shattered':b.out?'Potted':Bag.linkValue(s,b.id)?'+'+Bag.linkValue(s,b.id)+' straight':s.locks.includes(b.id)?'Reserved':'')).join('');
-  const reserve=other.map(id=>ballChoice(id,'inspect-',inspect===id)).join('');
+  const reserve=(s.sights.includes('fortune')&&s.queue?s.queue:other).map(id=>ballChoice(id,'inspect-',inspect===id,false,s.sights.includes('fortune')&&s.queue?.indexOf(id)<5?'Draw '+(s.queue.indexOf(id)+1):'')).join('');
   const cantDraw=!selected.length||s.redraws>=3||selected.some(id=>s.locks.includes(id))||s.cash<Bag.cost(s)||selected.length>other.length;
   const draw=edit?'<div class="bagActions">'+act(s.redraws>=3?'Redraws used':'Redraw '+(selected.length||'')+(s.redraws?' · $'+Bag.cost(s):' · Free'),'redraw','primary',cantDraw)+
     act(s.swapped?'Swap used':'Swap positions','swap','secondary',s.swapped||selected.length!==2)+'</div>':'';
@@ -1981,12 +2464,10 @@ function guide(){
 function cases(){
   const cards=Object.entries(Bag.cases).map(([k,[name,ids,,desc]])=>'<article><div class="caseBalls">'+
     ids.map(id=>img(id)).join('')+'</div><h3>'+name+'</h3><p>'+desc+'</p>'+act('Start run','kit-'+k,'secondary')+'</article>').join('');
-  show('New run · Choose your starter','Pick a bag','<p>Each bag includes balls 1–8 and four specials. Starting a run resets your score, cash and equipment.</p><div class="trio">'+cards+'</div>'+act('Cancel','close','link'),true);
+  show(Club.players[player][0]+' · Choose your starter','Pick a bag','<p>'+(player==='gambler'?'Each bag gets four random specials. Your choice sets the opening bounty.':'Each bag includes balls 1–8 and four specials. '+Club.players[player][2])+' Starting replaces the current run.</p><div class="trio">'+cards+'</div>'+act('Change player','players','link'),true);
 }
 function restock(){
-  s.offers=Rules.stock(s);s.options=Rules.choices(s,Pool);
-  shopTab=s.sights.length<3?'sights':'gear';
-  Bag.rollDraft(s);
+  shopTab='stock';Club.visit(s,Pool);s.starter=!!s.first&&!!s.pack;
 }
 function reward(){
   const picks=s.draft.map(id=>'<article style="--tint:'+Bag.types[id][3]+'"><small>'+Bag.value(s,id)+' pts</small><div class="pic">'+img(id)+'</div>'+
@@ -1998,15 +2479,16 @@ function reward(){
 function home(){
   clearTimeout(resumeTimer);
   if(charging!==null)resetPower();
-  if(s.balls)save();
+  if(s.phase)save();
   modal.close();
   document.body.classList.add('lobby');
-  const resume=s.balls&&s.phase!=='lost';
+  const resume=s.phase&&s.phase!=='lost';
   const label=s.phase==='won'?'View victory':s.phase==='shop'?'Continue in shop':'Continue';
   $('mainActions').innerHTML=(resume?act(icon('play')+'<span>'+label+'</span><small>Table '+round()+' · '+s.total.toLocaleString()+' pts</small>','continue','homePlay'):'')+
     act((resume?'':icon('play'))+'New run','new',resume?'homeNew':'homePlay')+
-    '<div class="homeLinks">'+act(icon('grid')+'Collection','collection','homeLink')+act(icon('trophy')+'Records','records','homeLink')+'</div>'+
-    '<div class="homeTools">'+act(icon('book')+'How to play','help','plain')+act(icon(muted?'mute':'sound')+(muted?'Sound off':'Sound on'),'sound','plain')+'</div>';
+    '<div class="homeLinks">'+act(icon('grid')+'Collection','collection','homeLink')+act(icon('trophy')+'Trophy room','records','homeLink')+'</div>'+
+    '<div class="homeLinks">'+act('✦ Daily Hustle','daily','homeLink')+act('Cue workshop','studio','homeLink')+'</div>'+
+    '<div class="homeTools">'+act(icon('book')+'How to play','help','plain')+act(icon('sound')+'Settings','settings','plain')+'</div>';
   $('personal').innerHTML=icon('trophy')+'Personal best <b>'+profile.best.toLocaleString()+'</b>';
 }
 function gearPart(gear,slot){
@@ -2015,22 +2497,23 @@ function gearPart(gear,slot){
   return '<div class="part '+(item?'special':'')+'"><img src="'+Art.equipment(gear,slot)+'" alt=""><div><small>'+part[0]+'</small><strong>'+title+'</strong><p>'+desc+'</p></div></div>';
 }
 function cueCase(){
-  $('gearBtn').innerHTML='<div class="labels"><span class="eyebrow">Cue case</span><span class="count">'+s.sights.length+' sights · '+s.charms.length+' charms</span>'+icon('arrow')+'</div>'+
-    '<div class="loadout">'+Object.keys(parts).map(slot=>gearPart(s.gear,slot)).join('')+'</div>';
+  $('gearBtn').innerHTML='<img src="'+Art.equipment(s.gear)+'" alt="">Cue case '+icon('arrow');
 }
 function gear(){
   const extra=Object.entries(s.mods).map(([id,k])=>'<div class="attachment">'+img(+id,k)+'<p><b>'+Bag.name(+id)+' · '+items[k][1]+'</b><br>'+items[k][3]+'</p></div>').join('');
-  const lenses=Object.entries(Bag.sights).map(([k,v])=>'<div class="lens '+(s.sights.includes(k)?'fitted':'')+'">'+icon(s.sights.includes(k)?'check':'lock')+v[0]+'</div>').join('');
-  show(Bag.cases[s.kit][0]+' · Table '+round(),'Cue case',
+  const lenses=Object.entries(Bag.sights).filter(([k])=>s.sights.includes(k)).map(([k,v])=>'<div class="lens '+(s.sights.includes(k)?'fitted':'')+'">'+icon(s.sights.includes(k)?'check':'lock')+v[0]+'</div>').join('');
+  show(Bag.cases[s.kit][0]+' · '+playerName(),'Cue workshop',
     '<div class="displayCase"><div class="rackCue">'+img(0,s.gear.core)+'<img src="'+Art.equipment(s.gear)+'" alt="Assembled cue"></div>'+
     '<div class="partsGrid">'+Object.keys(parts).map(slot=>gearPart(s.gear,slot)).join('')+'</div>'+
-    '<div class="lenses">'+lenses+'</div>'+
-    (s.sights.length?s.sights.map(k=>'<p class="lensText"><b>'+Bag.sights[k][0]+'</b> · '+Bag.sights[k][2]+'</p>').join(''):'<p class="lensText">Install sights in the Pro Shop to reveal shot predictions.</p>')+
+    '<div class="lenses">'+lenses+'</div>'+extras()+
+    (s.sights.length?s.sights.map(k=>'<p class="lensText"><b>'+Bag.sights[k][0]+'</b> · '+Bag.sights[k][2]+'</p>').join(''):'<p class="lensText">Find perception abilities in Oracle and Occult packs.</p>')+
     (s.charms.length?'<h3>Charms</h3>'+s.charms.map(charmRow).join(''):'')+
     (extra?'<h3>Ball finishes</h3>'+extra:'')+'</div>'+
     '<div class="endActions">'+act('Collection','collection','secondary')+act(s.phase==='shop'?'Back to shop':'Back to table','close')+'</div>',true);
 }
 function collectArt(item){
+  if(item.group==='chalk')return chalkIcon(item.key);
+  if(item.group==='wild'||item.group==='relics')return '<span class="charmIcon">✦</span>';
   if(item.group==='parts')return '<img alt="" src="'+Art.equipment({[item.slot]:item.key},item.slot)+'">';
   if(item.group==='balls')return img(item.id);
   if(item.group==='mods')return img(8,item.key);
@@ -2044,7 +2527,7 @@ function collection(category='all'){
   const list=category==='all'?found:entries.filter(i=>i.group===category);
   const cards=list.map(i=>{
     const name=i.name;
-    const info=unlocked(i.key)?i.desc:({parts:'Equip this part from the gear shop.',mods:'Apply this finish to a ball.',sights:'Install this sight in the shop.',charms:'Clear a high-risk rack to claim this charm.',balls:'Draft this ball or pick its starting bag.'}[i.group]);
+    const info=unlocked(i.key)?i.desc:({parts:'Equip this part from the gear shop.',mods:'Apply this finish to a ball.',sights:'Open an Oracle or Occult pack.',wild:'Open a Wildcard pack.',chalk:'Collect in the Backroom.',relics:'Visit the Antique Dealer.',charms:'Clear a high-risk rack to claim this charm.',balls:'Draft this ball or pick its starting bag.'}[i.group]);
     return '<article class="find '+(unlocked(i.key)?'known':'unknown')+'"><div class="findArt">'+(unlocked(i.key)?collectArt(i):icon('lock'))+'</div><div><small>'+ (parts[i.slot]?.[0]||Career.groups[i.group])+'</small><h3>'+name+'</h3><p>'+info+'</p></div></article>';
   }).join('');
   const intro=found.length?'Your discoveries stay here across runs. Each new run starts with fresh equipment.':'Start a run to discover your first four special balls. Browse the categories to see how to find more.';
@@ -2053,9 +2536,9 @@ function collection(category='all'){
 function records(){
   const stats=[['Best run',profile.best],['Best shot',profile.bestShot],['Best table',profile.bestTable],['Most tables cleared',profile.deepest],['Runs started',profile.runs],['Runs won',profile.wins],['Balls potted',profile.pots],['Biggest multi-pot',profile.multi],['Shots taken',profile.shots],['Bounties paid',profile.bounties]];
   const bars=stats.map(([label,value])=>'<div><strong>'+value.toLocaleString()+'</strong><small>'+label+'</small></div>').join('');
-  const runs=profile.recent.map(r=>'<tr><td>'+Bag.cases[r.kit][0]+'</td><td>'+r.status+'</td><td>'+r.clears+'</td><td>'+r.best.toLocaleString()+'</td><td>'+r.score.toLocaleString()+'</td></tr>').join('');
-  show('Saved in this browser','Personal records','<div class="statGrid">'+bars+'</div>'+
-    (runs?'<h3 class="logHead">Recent runs</h3><table class="history"><thead><tr><th>Bag</th><th>Result</th><th>Clears</th><th>Best shot</th><th>Score</th></tr></thead><tbody>'+runs+'</tbody></table>':'<p>Your first run will appear here.</p>')+act('Back','close','link'),true);
+  const runs=profile.recent.map(r=>'<tr><td>'+(r.daily?'✦ ': '')+(players[r.player]?.[0]||Bag.cases[r.kit][0])+'</td><td>'+r.status+'</td><td>'+r.clears+'</td><td>'+r.best.toLocaleString()+'</td><td>'+r.score.toLocaleString()+'</td></tr>').join('');
+  show('Saved in this browser','Trophy room','<div class="statGrid">'+bars+'</div>'+
+    (runs?'<h3 class="logHead">Recent runs</h3><table class="history"><thead><tr><th>Player</th><th>Result</th><th>Clears</th><th>Best shot</th><th>Score</th></tr></thead><tbody>'+runs+'</tbody></table>':'<p>Your first run will appear here.</p>')+act('Back','close','link'),true);
 }
 $('home').onclick=e=>{
   const action=e.target.closest('button')?.dataset.action;
@@ -2066,7 +2549,10 @@ $('home').onclick=e=>{
     lastFrame=performance.now();hud();render();
     if(!['roll','aim'].includes(s.phase))showPhase();
   }
-  if(action==='new')cases();
+  if(action==='new')characters();
+  if(action==='daily')daily();
+  if(action==='settings')settings();
+  if(action==='studio')studio();
   if(action==='collection')collection();
   if(action==='records')records();
   if(action==='help')help();
@@ -2078,49 +2564,21 @@ function sightArt(k){
     rail:'<path d="M15 68L74 15 153 67" stroke="#80eafb"/><path d="M30 12H145" stroke="#c79053" stroke-width="5"/><circle cx="74" cy="15" r="4" fill="#fff"/>',
     object:'<path d="M20 60L76 50" stroke-dasharray="4 6"/><path d="M76 50L145 19" stroke="#ffdc8f"/><circle cx="76" cy="50" r="10" fill="#efba5d"/><circle cx="145" cy="19" r="12" stroke="#ffdc8f"/>'
   };
-  return '<svg class="sightArt" viewBox="0 0 170 88" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round">'+lines[k]+'<circle cx="20" cy="'+(k==='object'?60:68)+'" r="9" fill="currentColor"/></g></svg>';
-}
-function sightsView(){
-  return '<div class="trio">'+Object.entries(Bag.sights).map(([k,[name,price,desc]])=>{
-    const owned=s.sights.includes(k);
-    return '<article>'+sightArt(k)+'<h3>'+name+'</h3><p>'+desc+'</p>'+
-      act(owned?'Installed':'Install · $'+price,'sight-'+k,'secondary',owned||s.cash<price)+'</article>';
-  }).join('')+'</div><div class="sightStatus">'+s.sights.length+' / 3 installed · '+(s.sights.length===3?'Full shot preview unlocked':'Combine all three to reveal the entire shot while charging.')+'</div>';
-}
-function offersView(){
-  const cards=s.offers.map((k,i)=>{
-    if(!k)return '<article class="sold">'+icon('check')+' Equipped</article>';
-    const [slot,name,price,desc]=items[k],old=items[s.gear[slot]];
-    const pic=slot==='core'||slot==='ball'?img(slot==='core'?0:8,k):'<img src="'+Art.equipment({[slot]:k},slot)+'" alt="">';
-    return '<article><small>'+ (slot==='ball'?'Ball upgrade':parts[slot][0])+'</small><div class="pic '+slot+'">'+pic+'</div><h3>'+name+'</h3><p>'+desc+'</p><small class="replace">'+(old?'Replaces '+old[1]:slot==='ball'?'Choose from your bag':'')+'</small>'+act((slot==='ball'?'Choose':'Equip')+' • $'+price,'buy'+i,'secondary',s.cash<price)+'</article>';
-  }).join('');
-  return '<div class="cards">'+cards+'</div>';
+  return '<svg class="sightArt" viewBox="0 0 170 88" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round">'+(lines[k]||'<path d="M24 45Q82 -14 146 45Q82 104 24 45Z"/><circle cx="85" cy="45" r="22"/><circle cx="85" cy="45" r="8" fill="currentColor"/>')+'<circle cx="20" cy="'+(k==='object'?60:68)+'" r="9" fill="currentColor"/></g></svg>';
 }
 function workshop(){
   if(!s.bag.includes(inspect))inspect=s.pin||s.bag.find(id=>id>=12)||8;
   const pinned=inspect===s.pin;
   const controls=act(pinned?'Unpin':'Pin · $3','pin','secondary',!pinned&&s.cash<3)+
-    act(s.cut?'Cut used':'Cut · $2','cut','secondary',s.cut||inspect===8||pinned||s.bag.length<=8||s.cash<2);
+    act(s.cut?'Cut used':'Cut · $2','cut','secondary',s.cut||inspect===8||pinned||(inspect<26&&s.bag.filter(Bag.scoring).length<=8)||s.cash<2);
   return '<div class="bench">'+details(inspect)+'<div class="bagActions">'+controls+'</div></div>'+
     '<div class="tokens reserve">'+s.bag.map(id=>ballChoice(id,'bench-',id===inspect,false,s.pin===id?'Pinned':'')).join('')+'</div>'+
     '<p class="sightStatus">Pin one guaranteed draw for the run or cut one ball per shop to improve your odds. Keep at least eight, including the 8 ball.</p>';
 }
-function shop(){
-  if(!s.options){s.options=Rules.choices(s,Pool);save()}
-  if(s.draft?.length)return reward();
-  const level=(s.level+1)%6,[next,,,rule]=tables[level],cost=2+s.rerolls;
-  const tabs=[['sights','Shot sights'],['gear','Gear'],['bench','Ball bag']].map(([k,v])=>act(v,'tab-'+k,'tab'+(shopTab===k?' current':''))).join('');
-  show('Cleared · '+s.score.toLocaleString()+' points · +$'+s.earned,'The Pro Shop',
-    '<div class="shopbar"><div class="tabs">'+tabs+'</div><div class="balance">'+
-    (shopTab==='gear'?act(icon('retry')+' Reroll $'+cost,'reroll','link',s.cash<cost):'')+icon('coins')+' $'+s.cash+'</div></div>'+
-    (s.route?.reward?'<p class="perk">✦ Earned '+charms[s.route.reward][0]+' · '+charms[s.route.reward][1]+'</p>':'')+
-    (shopTab==='sights'?sightsView():shopTab==='bench'?workshop():offersView())+
-    '<div class="next"><div><small>Next • Table '+(s.history.length+1)+'</small><h3>'+(rule?next+' • ':'')+s.options[0].goal+' pts'+(level<5?' and up':'')+'</h3>'+(rule?'<p>'+rule+'</p>':'')+'</div>'+act('Cue case','case','link')+act('Main menu','home','link')+act('Choose rack '+icon('arrow'),'next')+'</div>',true,false);
-}
 function routes(){
-  const level=(s.level+1)%6,boss=tables[level][3];
+  const level=s.first?0:(s.level+1)%6,boss=tables[level][3];
   const cards=s.options.map(route=>{
-    const risks=hazardList(route.balls).map(b=>'<span>'+img(b.id)+hazards[b.id][1]+'</span>').join('');
+    const risks=hazardList(route.balls).map(b=>'<span>'+img(b.id)+hazards[Math.min(b.id,26)][1]+'</span>').join('');
     return '<article class="option '+(route.high?'high':'')+'"><div><small>'+(level===5?'Finale':route.high?'High risk':'House')+'</small><b>'+route.goal.toLocaleString()+' pts</b></div>'+
     '<h3>'+route.name+'</h3><img class="mini" alt="'+route.name+' rack preview" src="'+Art.mini(route)+'">'+
     '<div class="dangers">'+risks+'</div>'+(route.reward?charmRow(route.reward):level<5?'<p>'+(route.high?'Clear for an extra $6.':'Lower target, one hazard. Standard payout on clear.')+'</p>':'')+
@@ -2129,11 +2587,253 @@ function routes(){
   show('Table '+(s.history.length+1)+' · Draw after choosing',boss?tables[level][0]:'Choose your rack',
     (boss?'<p>'+boss+'</p>':'')+'<div class="paths">'+cards+'</div>'+act('Back to shop','close','link'),true);
 }
-function choose(i){
-  const item=items[s.offers[i]];
-  show('Ball upgrade • $'+item[2],item[1],'<p>'+item[3]+'</p><p>Pick a ball from your bag. This replaces its previous upgrade.</p><div class="tokens reserve">'+s.bag.map(n=>
-    ballChoice(n,'apply-'+i+'-',false,s.mods[n]===s.offers[i],s.mods[n]?items[s.mods[n]][1]:'')).join('')+'</div>'+act('Back to shop','close','link'),true);
+// The Backroom. Every unresolved choice is stored on the run before it is displayed.
+const {players,chalk,packs,services,wild,events,relics}=Club;
+const glyph=(symbol,color='var(--gold)')=>'<span class="glyph" style="color:'+color+'">'+symbol+'</span>';
+const chalkIcon=k=>'<i class="cube" style="--hue:'+chalk[k][2]+'"></i>';
+function characters(){
+  const cards=Object.entries(players).map(([id,[name,perk,loss,goal,ready,mark]])=>{
+    const can=ready(profile);
+    return act(glyph(mark,can?'#8ef2ce':'#b69b72')+'<strong>'+name+'</strong><span>'+perk+'</span><em>'+loss+'</em><b>'+(can?'Choose '+name+' →':icon('lock')+' '+goal)+'</b>','player-'+id,'person',!can);
+  }).join('');
+  show('New run &nbsp; / &nbsp; 01 &nbsp; Player','Pick your player','<div class="people">'+cards+'</div>'+act('Main menu','home','link'),true);
 }
+function settings(){
+  show('Pool hall','Settings','<div class="stack">'+act('Sound · '+(muted?'Off':'On'),'volume','secondary')+
+    act('Hall music · '+(profile.quiet?'Off':'On'),'music','secondary')+act('Rack preview · '+(profile.skipRack?'Off':'On'),'racksetting','secondary')+
+    act('Reduced motion · '+(profile.reduce?'On':'Off'),'motion','secondary')+act('Done','close')+'</div>');
+}
+function daily(){
+  const day=dailyDate();
+  show('Daily Hustle · '+day,'Same break, new day','<p>Everyone gets the Rookie, Glass House and the same seed today. Choices change the draw. Resets at midnight UTC.</p><p>Today’s best in this browser · '+(profile.daily?.date===day?profile.daily.best:0)+'</p><p>Starting replaces your current run.</p>'+act('Play daily','day')+act('Cancel','close','link'));
+}
+function studio(){
+  const tips=['','bank','wide','spark'].filter(k=>!k||profile.unlocked.includes(k));
+  show('Permanent collection','Cue workshop','<p>Choose a familiar tip for your next standard run. A fitted starter costs $2 from your starting cash. Daily Hustle and Banker always start with a standard cue.</p><div class="goods">'+tips.map(k=>act(gearPart({tip:k},'tip')+'<small>'+((profile.tip||'')===k?'Selected':k?'Fit for $2':'Use standard')+'</small>','starter-'+k,'product')).join('')+'</div><p>Discover more tips by equipping them during play.</p>'+act('Done','close'),true);
+}
+function startRun(kit,id,date=null){
+  clearTimeout(resumeTimer);shot=null;acc=0;placement=null;fx=[];strokeFx=null;
+  s=Club.start(kit,id,date);
+  if(!date&&profile.tip&&id!=='banker'){s.gear.tip=profile.tip;s.cash-=2}
+  document.body.classList.remove('lobby');
+  restock();save();shop();
+}
+function extras(){
+  return '<div class="extras">'+[
+    ...s.wild.map(k=>wild[k]),...s.relics.map(k=>relics[k]),
+    ...(s.legend?[['Hustler’s cue','+100 per pot.']]:[]),
+    ...(s.cover?[['Insured','Replay one failed table.']]:[]),
+    ...(s.tax?[['Optometrist','One fewer shot each table.']]:[]),
+    ...(s.bag.some(id=>id>=26)?[['Cursed balls',s.bag.filter(id=>id>=26).length+' in bag · −150 on pot.']]:[]),
+    ...Object.keys(s.gilded).map(k=>['Gilded '+parts[k][0],'+30 per pot.'])
+  ].map(([n,d])=>'<p><b>'+n+'</b> · '+d+'</p>').join('')+'</div>';
+}
+function product(k){
+  if(chalk[k])return [chalk[k][0]+' Chalk',chalk[k][1],chalkIcon(k),'Consumable'];
+  if(Bag.sights[k])return [Bag.sights[k][0],Bag.sights[k][2],sightArt(k),Club.levels[Bag.sights[k][1]]];
+  if(wild[k])return [...wild[k],glyph('✦'),'House rule'];
+  if(Bag.types[k])return [Bag.name(k),Bag.types[k][2],img(k),Bag.value(s,k)+' pts'];
+  const [slot,name,,desc]=items[k];
+  const art=slot==='ball'?img(8,k):'<img alt="" src="'+Art.equipment({[slot]:k},slot)+'">';
+  return [name,desc,art,slot==='ball'?'Finish':parts[slot][0]+(s.gear[slot]?' · replaces '+items[s.gear[slot]][1]:'')];
+}
+function card(k,actions,luxury=false){
+  const [name,desc,art,kind]=product(k);
+  return '<article class="product"><small>'+(luxury?'Rare · Gilded ':kind)+'</small><div class="artwork">'+art+'</div><h3>'+name+'</h3><p>'+desc+(luxury?' +30 per pot.':'')+'</p><div class="buyline">'+actions+'</div></article>';
+}
+function packView(){
+  const {k,cards,left}=s.pack;
+  const html=cards.map((id,i)=>card(id,act('Choose','pick-'+i,'secondary'),k==='luxury')).join('');
+  show((s.pack.boss?'Boss reward':s.first&&s.starter?'Welcome gift':'Sealed series')+' &nbsp; / &nbsp; Choose '+left,packs[k][0],
+    '<div class="rip" style="--tint:'+packs[k][4]+'"><div class="foil">'+packs[k][3]+'</div></div><div class="goods reveal" style="--tint:'+packs[k][4]+'">'+html+'</div>'+
+    ((s.first&&s.starter)||k==='gamble'?'':act('Pass','pass','link'))+act('Main menu','home','link'),true,false);
+}
+function stockView(){
+  const goods=s.offers.map((k,i)=>{
+    if(!k)return '<article class="product sold">✓ &nbsp; Sold</article>';
+    const full=chalk[k]&&s.chalk.length===2,owned=Object.values(s.gear).includes(k),price=Club.cost(s,k);
+    return card(k,act(owned?'Fitted':full?'Tray full':'Buy $'+price,'order-'+i,'secondary',owned||full||s.cash<price)+act(s.held===k?'Unhold':'Reserve','hold-'+i,'link'));
+  }).join('');
+  const boosters=s.packs.map((k,i)=>{
+    if(!k)return '<div class="parcel sold">✓ &nbsp; Opened</div>';
+    const [n,,d,g,c]=packs[k],price=Club.cost(s,k);
+    return '<div class="parcel" style="--tint:'+c+'"><div class="foil">'+g+'</div><div><h3>'+n+'</h3><p>'+d+'</p></div>'+act('Open $'+price,'unwrap-'+i,'secondary',s.cash<price)+'</div>';
+  }).join('');
+  const fee=Club.reroll(s);
+  return '<div class="goods">'+goods+'</div><div class="packs">'+boosters+'</div><div class="subrow"><span>'+ (s.held?'Reserved · '+product(s.held)[0]:'Reserve one item to keep it through rerolls and the next shop.')+'</span>'+act(icon('retry')+' Reroll '+(fee?'$'+fee:'free'),'shuffle','link',s.cash<fee)+'</div>';
+}
+function servicesView(){
+  const item=([n,c,d],op,locked)=>'<article class="product"><h3>'+n+'</h3><p>'+d+'</p>'+act(c,op,'secondary',locked)+'</article>';
+  const v=services[s.service];
+  const special=v?item([v[0],'Buy $'+v[1],v[2]],'service',s.cash<v[1]):'<article class="product sold">Service completed</article>';
+  const finance=item(['House loan',s.loan?'Due in '+s.loan.turns+' clears':s.debt?'Owe $'+s.debt:'Borrow $10','Repay $15 automatically after three clears. Unpaid balances carry forward.'],'borrow',s.loan||s.debt);
+  const sell=Object.entries(s.gear).map(([slot,k])=>act('Sell '+items[k][1]+' · $'+Math.floor(items[k][2]/2),'sell-'+slot,'secondary')).join('');
+  const discard=s.sights.map((k,i)=>act('Remove '+Bag.sights[k][0],'unfit-'+i,'link')).join('')+s.chalk.map((k,i)=>act('Discard '+chalk[k][0],'discard-'+i,'link')).join('');
+  return '<div class="goods">'+special+finance+item(['Interest','Details','Bank $5 to earn '+(s.player==='banker'?'$2 on clear, up to $10.':'$1 on clear, up to $5.')+' Hold onto cash through your next table.'],'info',true)+'</div><h3>Sell fitted parts</h3><div class="row">'+(sell||'No parts to sell.')+discard+'</div>'+extras();
+}
+function shop(){
+  if(s.draft?.length)return reward();
+  if(s.bossPack){s.bossPack=false;Club.open(s,'oracle');s.pack.boss=true;save();chime()}
+  if(s.pack)return packView();
+  if(s.event)return eventView();
+  const tabs=[['stock','Shop'],['bench','Ball bag'],['service','Services']].map(([k,v])=>act(v,'tab-'+k,'tab'+(shopTab===k?' current':''))).join('');
+  const tag=(s.daily?'Daily · ':'')+playerName()+' &nbsp; / &nbsp; '+(s.first?'Opening night':'Table '+s.history.length+' cleared · +$'+s.earned+' incl. $'+(s.interest||0)+' interest'+(s.repaid?' · −$'+s.repaid+' loan':''));
+  show(tag,'The Backroom','<div class="clubbar"><div class="tabs">'+tabs+'</div><div class="funds">'+icon('coins')+' $'+s.cash+'</div></div>'+
+    (s.discount?'<p>Black Market · Half price · Each purchase adds one curse. Curses in bag · '+s.bag.filter(id=>id>=26).length+'.</p>':'')+
+    (s.notice?'<div class="notice">'+s.notice+'</div>':'')+
+    (shopTab==='stock'?stockView():shopTab==='bench'?workshop():servicesView())+
+    '<div class="exitrow">'+act('Main menu','home','link')+act('<img src="'+Art.equipment(s.gear)+'" alt=""> Cue workshop','case','caseLink')+
+    act('Choose table '+(s.history.length+1)+' '+icon('arrow'),'next')+'</div>',true,false);
+  modal.classList.add('backroom');
+}
+function selectFinish(i,fromPack){
+  const k=(fromPack?s.pack.cards:s.offers)[i];
+  show('Select a ball · replaces its finish',items[k][1],'<p>'+items[k][3]+'</p><div class="tokens reserve">'+s.bag.filter(Bag.scoring).map(id=>
+    ballChoice(id,(fromPack?'coat-':'buycoat-')+i+'-',false,s.mods[id]===k,s.mods[id]?items[s.mods[id]][1]:'')).join('')+'</div>'+act('Back','close','link'),true);
+}
+function eventView(){
+  const [name,desc]=events[s.event];
+  const choices={
+    merchant:()=>[3,6,9].map((n,i)=>act(glyph('▣')+'Case '+(i+1)+' · $'+n,'deal-'+i,'secondary',s.cash<n)).join(''),
+    pawn:()=>Object.entries(s.gear).map(([slot,k])=>act('Trade '+items[k][1],'deal-'+slot,'secondary')).join(''),
+    optician:()=>s.sights.length<s.slots?act('Take the deal','deal-'+s.sights.length):s.sights.map((k,i)=>act('Replace '+Bag.sights[k][0],'deal-'+i,'secondary')).join(''),
+    duel:()=>act('Take the shot','deal-duel'),
+    antique:()=>Object.keys(relics).filter(k=>!s.relics.includes(k)).map(k=>act('<strong>'+relics[k][0]+'</strong>'+relics[k][1],'deal-'+k,'secondary')).join(''),
+    market:()=>act('Enter market','deal-market')
+  };
+  show('After hours · $'+s.cash,name,'<p>'+desc+'</p><div class="stack">'+choices[s.event]()+'</div>'+act('Skip to shop','skip','link'),false,false);
+}
+function deal(k){
+  const event=s.event;s.event=null;
+  if(event==='duel'){
+    const prior=s;s=Club.init(Rules.create());s.trial=prior;
+    Rules.start(s,[Pool.ball(0,224,305),Pool.ball(8,650,180)],{name:'The Hustler',goal:150});
+    s.shots=1;s.played=1;s.redraws=3;s.locks=[];s.swapped=true;angle=-.22;
+    modal.close();hud();save();render();toast('Sink the 8 without scratching',3000);return;
+  }
+  if(event==='merchant'){
+    s.cash-=[3,6,9][+k];
+    Club.open(s,['gamble','workshop','luxury'][+k]);
+    s.pack.cards=s.pack.cards.slice(0,1);
+  }
+  if(event==='pawn'){
+    const old=s.gear[k];delete s.gear[k];delete s.gilded[k];
+    const slots=Club.sample(s,Object.keys(parts).filter(v=>v!==k),2);
+    const ids=slots.map(slot=>Club.sample(s,Object.keys(items).filter(id=>items[id][0]===slot&&id!==s.gear[slot]))[0]);
+    ids.forEach(id=>Club.equip(s,id,true));s.notice=items[old][1]+' traded for gilded '+ids.map(id=>items[id][1]).join(' and ')+'.';
+  }
+  if(event==='optician'){Club.fit(s,'clair',+k);s.tax=true}
+  if(event==='antique')s.relics.push(k);
+  if(event==='market')s.discount=true;
+  save();shop();
+}
+
+function toolsView(){
+  if(s.phase!=='aim'||s.trial)return;
+  placement=null;hint();
+  const blind=s.sights.includes('blind');
+  const option=(k,i)=>'<article class="product">'+chalkIcon(k)+'<h3>'+chalk[k][0]+' Chalk</h3><p>'+chalk[k][1]+'</p>'+act(i==='free'?'Use · '+s.freeBlue+' free':'Use chalk','dust-'+i,'secondary',s.active.includes(k)||(blind&&k==='blue'))+'</article>';
+  const charges=(s.freeBlue?option('blue','free'):'')+s.chalk.map(option).join('');
+  show(playerName()+' · '+s.chalk.length+' / 2 carried','Chalk & perception',
+    (s.active.length?'<p>Ready · '+s.active.map(k=>chalk[k][0]).join(' + ')+'</p>':'')+
+    (charges?'<div class="goods">'+charges+'</div>':'<p>Find single-use chalk in the Backroom.</p>')+
+    '<h3>Perception · '+s.sights.length+' / '+s.slots+'</h3>'+
+    (s.sights.map(k=>'<p><b>'+Bag.sights[k][0]+'</b> · '+Bag.sights[k][2]+(k==='borrowed'?' '+s.borrowed+' remaining.':'')+'</p>').join('')||'<p>Discover a lens in a pack or encounter.</p>')+
+    (s.sights.includes('loaded')?act(s.loaded?'Ready':'Activate · $1','load','secondary',s.loaded||s.cash<1||blind):'')+act('Back','close','link'),true);
+}
+function place(e){
+  const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*1120/r.width-Art.P,y=(e.clientY-r.top)*620/r.height-Art.P;
+  if(placement==='white'){
+    if(x<19||x>981||y<19||y>481||Pool.pockets.some(([u,v])=>Math.hypot(u-x,v-y)<61)||s.balls.slice(1).some(b=>!b.out&&Math.hypot(b.x-x,b.y-y)<38))return toast('Choose open felt');
+    Object.assign(s.balls[0],{x,y});
+  }else{
+    const b=s.balls.find(b=>!b.out&&b.id&&Math.hypot(b.x-x,b.y-y)<25);
+    if(!b||b.id===s.called?.id||(b.id===8&&(s.level===2||s.balls.some(t=>t.id===11&&!t.out)))||s.balls.filter(t=>!t.out&&Bag.scoring(t.id)).length===1&&Bag.scoring(b.id))return toast('Choose another ball');
+    b.out=true;s.fixedRack=true;
+  }
+  s.chalk.splice(s.chalk.indexOf(placement),1);placement=null;save();hud();render();sound(660);
+}
+function callView(id,bank=false){
+  if(s.phase!=='aim'||s.trial)return;
+  placement=null;hint();
+  if(s.called)return show('Locked in','Called shot','<p>Sink '+Bag.name(s.called.id)+' in the marked pocket'+(s.called.bank?' after a bank':'')+' for $'+s.called.prize+'.</p>'+act('Back','close'));
+  const prize=(bank?7:4)*(s.player==='hustler'?2:1);
+  const row=s.balls.filter(b=>!b.out&&Bag.scoring(b.id)).map(b=>ballChoice(b.id,'aimcall-',b.id===id)).join('');
+  show('Optional wager · $'+s.cash,'Call your shot','<p>Pick a ball, then a pocket. Stake $1 to win $'+prize+'. A missed call still scores normally.</p><div class="tokens">'+row+'</div>'+
+    (id?'<div class="row">'+act(bank?'Bank required ✓':'Require a bank · higher payout','bankcall-'+id+'-'+Number(!bank),'link')+'</div><div class="pocketgrid">'+
+    ['Top left','Top middle','Top right','Bottom left','Bottom middle','Bottom right'].map((n,i)=>act(n,'bet-'+id+'-'+(i+(bank?6:0)),'secondary',s.cash<1)).join('')+'</div>':'')+
+    act('Cancel','close','link'),true);
+}
+function hallAction(op,arg,num,action){
+  const i=+arg,back=()=>{save();shop();return true},table=()=>{save();hud();close();return true};
+  if(op==='players'){characters();return true}
+  if(op==='player'){player=arg;cases();return true}
+  if(op==='day'){startRun('classic','rookie',dailyDate());return true}
+  if(op==='again'){startRun(s.kit,players[s.player]?s.player:'rookie',s.daily);return true}
+  if(op==='starter'){profile.tip=arg;store(key+'-career',profile);studio();return true}
+  if(['volume','racksetting','motion','music'].includes(op)){
+    if(op==='volume')toggleAudio();
+    if(op==='music')profile.quiet=!profile.quiet;
+    if(op==='racksetting')profile.skipRack=!profile.skipRack;
+    if(op==='motion'){profile.reduce=!profile.reduce;document.body.classList.toggle('reduce',profile.reduce)}
+    store(key+'-career',profile);settings();return true;
+  }
+  if(op==='load'){s.cash--;s.loaded=true;return table()}
+  if(op==='dust'){
+    const k=arg==='free'?'blue':s.chalk[i];
+    if(['black','white'].includes(k)){placement=k;return table()}
+    if(arg==='free')s.freeBlue--;else s.chalk.splice(i,1);
+    Club.apply(s,k);sound(810,.25);return table();
+  }
+  if(op==='aimcall'||op==='bankcall'){callView(i,!!+num);return true}
+  if(op==='bet'&&s.cash>0){
+    s.called={id:i,pocket:+num%6,bank:+num>=6,prize:(+num>=6?7:4)*(s.player==='hustler'?2:1)};
+    s.cash--;s.fixedRack=true;return table();
+  }
+  if(s.phase!=='shop')return false;
+  if(op==='skip'){s.event=null;return back()}
+  if(op==='deal'){deal(arg);return true}
+  if(op==='pass'){s.pack=null;s.starter=false;return back()}
+  if(op==='pick'||op==='fit'||op==='coat'){
+    const k=s.pack.cards[i];
+    if(op==='pick'&&items[k]?.[0]==='ball'){selectFinish(i,true);return true}
+    if(op==='pick'&&Bag.sights[k]&&s.sights.length>=s.slots){
+      show('No spare slots','Fit '+Bag.sights[k][0]+'?','<div class="stack">'+s.sights.map((v,j)=>act('Replace '+Bag.sights[v][0],'fit-'+i+'-'+j,'secondary')).join('')+'</div>'+act('Back','close','link'));return true;
+    }
+    if(Club.claim(s,i,num===undefined?undefined:+num)){s.notice=product(k)[0]+' acquired.';chime()}
+    if(!s.pack)s.starter=false;
+    return back();
+  }
+  if(op==='unwrap'){
+    const k=s.packs[i];if(!k||!Club.pay(s,k))return true;
+    s.packs[i]=null;Club.open(s,k);chime();return back();
+  }
+  if(op==='order'||op==='buycoat'){
+    const k=s.offers[i];
+    if(!k)return true;
+    if(op==='order'&&items[k]?.[0]==='ball'){selectFinish(i,false);return true}
+    if(!Club.pay(s,k))return true;
+    if(chalk[k])s.chalk.push(k);
+    else if(op==='buycoat')s.mods[num]=k;
+    else Club.equip(s,k);
+    s.offers[i]=null;if(s.held===k)s.held=null;
+    s.notice=product(k)[0]+' acquired.';sound(940,.19);return back();
+  }
+  if(op==='service'){Club.service(s,s.service);return back()}
+  if(op==='borrow'){s.loan={turns:3};s.cash+=10;return back()}
+  if(op==='unfit'){s.sights.splice(i,1);return back()}
+  if(op==='discard'){s.chalk.splice(i,1);return back()}
+  if(op==='sell'){
+    const k=s.gear[arg];s.cash+=Math.floor(items[k][2]/2);delete s.gear[arg];delete s.gilded[arg];s.notice=items[k][1]+' sold.';return back();
+  }
+  if(op==='hold'){s.held=s.held===s.offers[i]?null:s.offers[i];return back()}
+  if(op==='shuffle'&&s.cash>=Club.reroll(s)){s.cash-=Club.reroll(s);s.rerolls++;s.notice='';Club.stock(s);return back()}
+  return false;
+}
+$('tools').onclick=toolsView;
+$('callBtn').onclick=()=>callView();
+document.body.classList.toggle('reduce',!!profile.reduce);
+
 function end(){
   const won=s.phase==='won';
   const best=Math.max(profile.best,s.total);store(key+'-best',best);
@@ -2151,11 +2851,12 @@ modal.onclick=e=>{
   sound(470,.06,.035,680);
   const [op,arg,num]=action.split('-');
   if(action==='home')return home();
+  if(hallAction(op,arg,num,action))return;
   if(action==='case')return gear();
   if(action==='collection')return collection();
   if(op==='filter')return collection(arg);
   if(action==='retryRun')return show('Restart · '+Bag.cases[s.kit][0],'Start over?',
-    '<p>Deal a fresh rack with this starter bag. Your collection and records stay saved. Your current score, equipment and cash reset.</p><div class="endActions">'+act('Cancel','pause','secondary')+act('Restart run','kit-'+s.kit)+'</div>');
+    '<p>Deal a fresh rack with this starter bag. Your collection and records stay saved. Your current score, equipment and cash reset.</p><div class="endActions">'+act('Cancel','pause','secondary')+act('Restart run','again')+'</div>');
   if(op==='select'||op==='inspect'){
     inspect=+arg;
     if(op==='select'&&Bag.canEdit(s)){
@@ -2166,7 +2867,7 @@ modal.onclick=e=>{
     return bagView();
   }
   if(action==='redraw'||action==='swap'){
-    if(Bag.change(s,selected,action==='swap')){
+    if(Bag.change(s,selected,action==='swap',Club.rng(s))){
       const previous=selected;selected=[];inspect=Bag.active(s).find(n=>!previous.includes(n)&&n>=12)||s.balls[1].id;
       save();hud();render();sound(670,.18,.07,1020);
       return bagView(action==='swap'?'Positions swapped.':'New draw dealt. The replaced balls are back in reserve.');
@@ -2182,8 +2883,8 @@ modal.onclick=e=>{
   if(op==='tab'){shopTab=arg;return shop()}
   if(op==='bench'){inspect=+arg;return shop()}
   if(action==='cut')return show('Ball bag','Cut '+Bag.name(inspect)+'?','<p>Pay $2 to remove this ball and its upgrade for the rest of the run.</p><div class="endActions">'+act('Cancel','close','secondary')+act('Cut for $2','remove')+'</div>');
-  if(action==='pin'||action==='remove'||op==='sight'){
-    const ok=op==='sight'?Bag.buySight(s,arg):Bag.manage(s,action==='remove'?'cut':'pin',inspect);
+  if(action==='pin'||action==='remove'){
+    const ok=Bag.manage(s,action==='remove'?'cut':'pin',inspect);
     if(ok){save();hud();sound(960,.24);shop()}
     return;
   }
@@ -2191,25 +2892,16 @@ modal.onclick=e=>{
   if(action==='help')help();
   if(action==='log')journal();
   if(action==='audio'){toggleAudio();pause()}
-  if(action==='confirm'||action==='restart')return cases();
+  if(action==='confirm'||action==='restart')return characters();
   if(action==='guide')return guide();
   if(action==='return-bag')return bagView();
   if(action==='pause')pause();
   if(action==='next')return routes();
-  if(op==='kit'||action.startsWith('path')){
-    clearTimeout(resumeTimer);
-    document.body.classList.remove('lobby');shot=null;acc=0;
-    const route=op==='kit'?null:s.options[Number(action.at(-1))];
-    if(op==='kit')s=Rules.create(arg);else s.level=(s.level+1)%6;
-    modal.close();document.activeElement.blur();newTable(route);return;
-  }
-  if(action==='reroll'&&s.cash>=2+s.rerolls){
-    s.cash-=2+s.rerolls++;s.offers=Rules.stock(s);save();hud();shop();
-  }
-  if(action.startsWith('buy')||op==='apply'){
-    const i=op==='apply'?+arg:Number(action.at(-1));
-    if(op!=='apply'&&items[s.offers[i]][0]==='ball')return choose(i);
-    if(Rules.buy(s,i,+num)){sound(960,.2);save();hud();shop()}
+  if(op==='kit')return startRun(arg,player);
+  if(action.startsWith('path')){
+    const route=s.options[Number(action.at(-1))];
+    if(!s.first)s.level=(s.level+1)%6;
+    s.notice='';modal.close();document.activeElement.blur();newTable(route);
   }
 };
 $('audio').onclick=toggleAudio;$('pauseBtn').onclick=pause;$('how').onclick=help;$('gearBtn').onclick=gear;

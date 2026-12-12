@@ -224,13 +224,11 @@ for(let i=0;i<250;i++){
   assert.ok(Rules.buy(run,0,chosen));
   assert.equal(run.mods[chosen],'echo');
 }
-const optics=ready();
-optics.phase='shop';optics.cash=14;
-for(const k of ['cue','rail','object']){
-  assert.ok(Bag.buySight(optics,k));
-  assert.ok(!Bag.buySight(optics,k));
-}
-assert.equal(optics.cash,0);
+const {Club}=require('./club');
+const optics=Club.init(ready());
+assert.ok(Club.fit(optics,'cue'));
+assert.ok(!Club.fit(optics,'object'));
+assert.ok(Club.fit(optics,'rail',0));
 for(let i=0;i<175;i++){
   const run=ready('spin',1);
   run.balls=Pool.deal(1+i%12,[9,10],rand);Bag.prepare(run,rand);
@@ -270,7 +268,7 @@ console.log('Passed 250 bag cycles, drafts, glass, straights, sight isolation an
 
 const {Career}=require('./career');
 const career=Career.create(800);
-assert.equal(new Set(Career.inventory.map(i=>i.key)).size,41);
+assert.equal(new Set(Career.inventory.map(i=>i.key)).size,Career.inventory.length);
 const historyRun=ready();
 historyRun.runId='first';
 historyRun.gear.tip='spark';historyRun.mods[8]='echo';historyRun.sights=['cue'];historyRun.charms=['star'];
@@ -299,3 +297,82 @@ assert.equal(career.wins,1);
 assert.equal(career.clears,8);
 assert.equal(career.deepest,6);
 console.log('Passed career migration, discovery retention, restarts and Encore totals.');
+
+// The Backroom fixtures use deterministic draws and the live preview/strike pair.
+function openingShop(player='rookie',date='2026-12-11'){
+  const r=Club.start('classic',player,date);
+  Club.visit(r,Pool);
+  return r;
+}
+assert.deepEqual(openingShop(),openingShop());
+assert.notDeepEqual(openingShop(),openingShop('rookie','2026-12-12'));
+for(const player of Object.keys(Club.players)){
+  const r=openingShop(player);
+  assert.equal(r.slots,player==='engineer'?2:1);
+  assert.equal(!!r.pack,player!=='banker');
+  assert.equal(r.sights.length,player==='psychic'?1:0);
+  assert.equal(Club.reroll(r),player==='gambler'?0:2);
+  for(let j=0;j<120;j++){
+    const held=r.held=r.offers[1];
+    Club.stock(r);
+    assert.equal(r.offers[0],held);
+    assert.equal(new Set(r.offers).size,3);
+    assert.equal(new Set(r.packs).size,2);
+    if(player==='purist'||player==='psychic')assert(!r.packs.includes('oracle'));
+    if(player==='purist')assert(!r.packs.includes('occult')&&!r.offers.includes('blue'));
+  }
+  Club.prepare(r);Rules.start(r,Pool.rack(0));Bag.prepare(r,Club.rng(r));
+  assert.equal(r.shots,player==='hustler'?5:6);
+  assert.equal(r.freeBlue,player==='rookie'?2:0);
+  const next=r.queue[0];assert(Bag.change(r,[r.balls[2].id]));assert.equal(r.balls[2].id,next);
+  assert.equal(new Set(Bag.active(r)).size,7);
+}
+for(const pack of Object.keys(Club.packs)){
+  const r=openingShop('collector');
+  Club.open(r,pack);
+  const first=r.pack.cards[0];
+  assert(first);
+  assert(Club.claim(r,0,pack==='alchemy'?8:undefined));
+  if(pack==='ball'){assert(r.bag.includes(first));assert(Club.claim(r,0))}
+  if(pack==='alchemy')assert.equal(r.mods[8],first);
+  if(pack==='luxury')assert(Object.keys(r.gilded).length===1);
+  if(pack==='oracle'||pack==='occult')assert.equal(r.sights[0],first);
+  assert.equal(r.pack,null);
+}
+{
+  const r=openingShop();r.discount=true;r.cash=90;
+  for(let j=0;j<9;j++)assert(Club.pay(r,'wide'));
+  assert.equal(r.cash,63);assert.equal(new Set(r.bag).size,21);
+  Rules.start(r,Pool.rack(0));Bag.prepare(r,Club.rng(r));
+  r.score=400;
+  assert.equal(Rules.award(r,[{id:27}],false,.5).points,-150);
+  r.phase='shop';assert(Bag.manage(r,'cut',26));
+  const base=openingShop('banker');base.cash=10;base.earned=0;
+  base.loan={turns:3};
+  for(let n=0;n<3;n++)Club.finish(base,false);
+  assert.equal(base.repaid,15);
+  assert.equal(base.loan,null);
+}
+{
+  const r=openingShop();Rules.start(r,Pool.rack(0));Bag.prepare(r);
+  r.called={id:12,pocket:2,prize:4};r.active=['goldDust'];
+  const result=Rules.finish(r,[{id:12,pocket:2}],false,.4);
+  assert.equal(result.cash,21);
+  r.sights=['blind'];assert.equal(Pool.preview(r,0,.5),null);
+  r.sights=['overclock'];assert(Pool.preview(r,0,.49).full);
+  assert.equal(Pool.preview(r,0,.5),null);
+  r.sights=['midnight'];r.shots=1;assert(Pool.preview(r,0,.5).full);
+  r.sights=['fragile'];Club.finish(r,true);assert(!r.sights.length);
+  Club.fit(r,'borrowed');for(let n=0;n<3;n++)Club.finish(r,false);
+  assert(!r.sights.length);
+}
+for(let j=0;j<60;j++){
+  const r=openingShop();Rules.start(r,Pool.rack(0));Bag.prepare(r,rand);
+  r.active=['blue','purple',...(j%2?['red']:[])];
+  const a=rand()*Math.PI*2,p=rand(),pred=Pool.preview(r,a,p);
+  const shot=Pool.strike(r.balls,r.gear,a,p,0,r);
+  for(let n=0;n<3000;n++)if(!Pool.step(r.balls,shot,()=>{}))break;
+  assert.equal(pred.landing.x,r.balls[0].x);
+  assert.equal(pred.landing.y,r.balls[0].y);
+}
+console.log('Passed all players and pack types, seeded shops, curses, loan, chalk, calls, expiring lenses and 60 modified previews.');

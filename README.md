@@ -10,17 +10,19 @@ For offline play, [download Pocket Rogue.html](https://github.com/lukehart54/poc
 
 ## Main menu and progress
 
-Choose **New run** to pick a starter bag, or **Continue** to resume the current run. During play, use the pause button or Esc to return to the main menu or restart with the same starter bag. Restarting deals a fresh rack and resets that run's score, equipment and cash.
+Choose **New run** to pick a player and a starter bag, or **Continue** to resume at the shop or the table. Rookie and Gambler are available immediately. Six more players have unlock goals on their cards. During play, use the pause button or Esc to return to the main menu or restart with the same starter bag. Restarting deals a fresh rack and resets that run's score, equipment and cash.
 
-**Collection** tracks 41 discoveries across runs, including cue parts, ball finishes, shot sights, charms and special balls. Replacing gear or removing a ball does not erase its discovery. **Records** shows personal bests, lifetime totals and the twelve most recent runs. Progress is local to this browser. Earlier saves can restore the old best score and discoveries identifiable from the saved run.
+**Collection** tracks 73 discoveries across runs, including cue parts, finishes, perceptions, charms, chalk, relics, house rules and special balls. Replacing gear or removing a ball does not erase its discovery. **Trophy room** shows personal bests, lifetime totals and the twelve most recent runs. Progress is local to this browser. Earlier saves can restore the old best score and discoveries identifiable from the saved run.
 
-Open **Cue case** on the scoreboard or in the Pro Shop to inspect the assembled cue, its four equipped parts, active sights, charms and ball finishes.
+Open **Cue workshop** from home to pick an optional starter tip from your discoveries for $2 in run cash. Inspect your current build with the cue below the table or in the Backroom.
+
+**Daily Hustle** deals the same seeded Rookie run to everyone, starting with Glass House and a standard cue. Decisions change subsequent draws. The challenge resets at midnight UTC. Personal bests stay on this device. **Settings** controls sound, lounge music, reduced motion and the automatic rack preview.
 
 ![Opening table](preview.png)
 
 ## Your first shot
 
-Choose **Glass House** for your first run. The glass ball is lined up for the upper right pocket. Leave the mouse outside the felt, hold Space to about **40%** and release. That earns 300 points and the Soft Touch bounty. A high-speed collision shatters the glass and costs one extra shot. The ball is gone for that table and remains in your bag for later draws.
+Choose **Rookie**, then **Glass House**. Claim your free pack, shop if you like and choose **The Opener**. Keep the first ball in place. With a standard shaft and no Red Chalk, try the following opening. The glass ball is lined up for the upper right pocket. Leave the mouse outside the felt, hold Space to about **40%** and release. That earns 300 points and the Soft Touch bounty. A high-speed collision shatters the glass and costs one extra shot. The ball is gone for that table and remains in your bag for later draws.
 
 - **Mouse** — Move over the felt to aim. Hold left click to charge. Slide horizontally to lock and adjust power. Release to shoot. Esc cancels.
 - **Keyboard** — Aim with the arrows. Hold Space to charge. Tap Left or Right while holding Space to switch to manual power adjustment. Shift makes arrow changes smaller. Esc pauses between shots. B opens the ball bag.
@@ -31,25 +33,31 @@ From the main menu, select **New run** to try Rail Club or Night Shift. Choosing
 
 ## Build the bag
 
-Each bag begins with numbers 1–8 and four specials. Each table deals seven unique balls from that bag, plus a cue ball and independent hazards. The first table showcases a starter ball. Blackout, Seal and Lucky Eight always reserve the 8.
+Most bags begin with numbers 1–8 and four specials. The Gambler randomizes the specials. The Collector gets three extras. Each table deals seven unique balls from that bag, plus a cue ball and independent hazards. The first table showcases a starter ball. Blackout, Seal and Lucky Eight always reserve the 8.
 
 Open **Ball bag** before shooting. The miniature table shows the positions you select. Redraw one to three from reserve for free, then pay $2 and $3 for two more redraws. Swap two positions once for free, including reserved balls. The first shot locks the rack. Inspect your bag anytime between shots. **Ball guide** shows the full set of special abilities and your pot counts.
 
 After a clear, draft a special or take $2. In the shop, pin a guaranteed draw ($3) or cut an unwanted ball ($2, once per shop). You must keep at least eight balls including the 8. Cutting a ball removes its upgrade. A pinned ball stays reserved until unpinned or replaced.
 
+## The Backroom
+
+Visit before the break and between tables. Reserve an item through rerolls, sell fitted gear for half price, or spend cash on a rotating service. Save $5 to earn $1 interest per clear up to $5. The Banker earns twice as much. Borrow $10 and automatically repay $15 after three clears. Unpaid balances carry forward. Insurance restores the original rack after a loss once.
+
+![The Backroom](sights.png)
+
+**Packs** offer a random selection. Ball Packs expand your bag. Workshop Cases offer components. Luxury Cases include gilded parts worth 30 extra points per pot. Alchemist Packs add finishes. Wildcards change the rules for the run, and a Gambler’s Pack is a single surprise. Oracle and Occult packs grant perception.
+
+**Encounters** include a traveling salesman, pawn broker, optometrist, antique dealer, the Old Hustler and a black market. The Hustler bets a legendary cue against half your wallet on a single shot. Black Market stock costs half price but each purchase adds a cursed ball. Pot one and lose 150 points and your combo. Redraw or cut it at the bench.
+
 ## Earn the preview
 
-Start with a short white aiming line. Shot sights last for the rest of the run. Each can be bought separately.
+Begin with a short aiming line. Fit one of 18 perceptions from packs, encounters or boss rewards. The Engineer starts with two slots. Other players can find a second slot through Services, except the Purist who scores ×1.5 without sights. Existing runs retain installed sights.
 
-| Sight | Price | During charging |
-| --- | --- | --- |
-| Cue Compass | $4 | Final cue-ball position, with a red cross for scratches |
-| Rail Reader | $4 | Blue rebound segments from a rail to the next contact or stop |
-| Tracer | $6 | Object-ball paths before a bounce. Adds gentle alignment while aiming, bypassed with Shift. |
-
-All three together reveal the complete shot. The prediction uses the same collisions, spin, mass, shattering, and friction as the live shot. The cue ball returns to the table after a scratch.
-
-![Shot sights in the Pro Shop](sights.png)
+- **Cue Compass** predicts where the cue ball stops. **Tracer** shows initial object paths and helps align your aim. Hold Shift to bypass alignment.
+- **Rail Reader** shows the first rebound. **Geometer** shows successive bounces. **Clairvoyance** forecasts the complete shot.
+- Occult abilities come with a tradeoff. **Borrowed Sight** lasts three shots. **Midnight Vision** only works on your final shot. **Blind Faith** disables guides for ×1.75 score.
+- Open **Chalk** to use one of two carried consumables. Blue previews one shot. Red doubles speed. Green protects against a scratch. Gold triples shot income. Purple phases through the first ball. White moves the cue ball. Black removes an object. Rainbow activates three random effects. Rookie receives two extra Blue charges each table.
+- **Call shot** lets you stake $1 on a particular ball and pocket. A successful call pays $4, or $7 if a bank was required. Hustler doubles payouts. The shot still scores normally on a missed call.
 
 ## Special balls
 
@@ -101,11 +109,12 @@ After table six, start fresh or choose **Encore**. Encore carries the entire bui
 Open index.html for the editable version. Scripts are local with no external dependencies.
 
 - bag.js handles draws, starters, special balls, straights, bounties and shop management.
+- club.js handles players, seeded shops, packs, encounters, chalk and payouts.
 - career.js tracks discoveries, personal records and recent runs.
 - pool.js handles physics, rack formations and shot forecasts.
 - rules.js holds targets, scoring, gear, charms, and routes.
 - art.js paints the table, balls, cue, sight overlays and effects.
 - game.js handles controls, saves, menus and feedback.
-- index.html and style.css define the layout and branding.
+- index.html, style.css and club.css define the layout and branding.
 
 Run `node test.js` to exercise game rules and physics. Run `node build.js` to regenerate the portable HTML after changes.

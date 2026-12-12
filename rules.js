@@ -34,6 +34,7 @@ const items={
   pearl:['ball','Pearl',4,'Pocket this ball to gain an extra shot.']
 };
 const hazards={
+  26:['Curse','Lose 150 points','A Black Market curse takes a spot in your rack. Sink it and lose 150 points and your combo. Redraw it or cut it at the ball bench.'],
   9:['Hex','Bank or lose 125','A direct pot costs 125 points and breaks your combo. Bounce the skull off a cushion first to score 150 base points instead.'],
   10:['Fuse','Pair or lose a shot','Sink the timer with any numbered ball to gain one shot. Sink it alone and lose one extra shot.'],
   11:['Seal','Sink the 8 first','Pocket this lock before the 8 ball and lose half your table score. After the 8, or on the same shot, it pays 250 base points.']
@@ -51,7 +52,7 @@ const charms={
 const has=(s,k)=>s.charms.includes(k);
 const baseTarget=(level,lap=0)=>tables[level][1]+lap*(1300+level*200);
 const target=s=>s.route?.goal||baseTarget(s.level,s.lap);
-const maxShots=s=>tables[s.level][2]+Number(has(s,'cat'));
+const maxShots=s=>tables[s.level][2]+Number(has(s,'cat'))-Number(s.player==='hustler')-Number(!!s.tax)+Number(!!s.spare);
 function choices(s,pool,rand=Math.random){
   const level=(s.level+1)%6, final=level===5;
   const options=pool.layouts.map((_,i)=>i).filter(i=>i&&!s.visited.includes(i));
@@ -69,7 +70,7 @@ function choices(s,pool,rand=Math.random){
 function create(kit='classic'){
   return Bag.init({kit,level:0,cash:0,total:0,gear:{},mods:{},history:[],charms:[],visited:[]});
 }
-function base(s){return s.gear.grip==='base'?1.5:1}
+function base(s){return s.wild?.includes('tide')?2: s.gear.grip==='base'?1.5:1}
 function start(s,balls,route=null) {
   s.route=route;
   if(route)s.visited.push(route.layout);
@@ -99,12 +100,12 @@ function award(s,pots,scratch,power){
       case 20:if(s.shots<=1)raw+=280;break;
       case 21:raw+=Math.min(s.lastBase,450);break;
       case 24:if(s.spin)raw+=140;else cash+=2;break;
-      case 25:raw+=40*s.balls.filter(v=>v.id>=12&&!v.out).length;break;
+      case 25:raw+=40*s.balls.filter(v=>v.id>=12&&v.id<26&&!v.out).length;break;
     }
     if(b.id===8&&has(s,'eight'))factor*=2;
     if(b.banks)raw+=(g.tip==='bank'?180:50)+(has(s,'diamond')?100:0);
     if((s.spin===1&&has(s,'sun'))||(s.spin===-1&&has(s,'moon')))raw+=80;
-    if(b.pocket===s.star){
+    if(b.pocket===s.star||(s.wild?.includes('doubleStar')&&b.pocket===5-s.star)){
       const bonus=has(s,'star')?250:75;
       raw+=bonus;notes.push('Star +'+bonus);
     }
@@ -124,6 +125,7 @@ function award(s,pots,scratch,power){
     else if(b.id===10&&count){extra++;notes.push('Fuse saved')}
     else if(b.id===11&&eight){raw+=250;notes.push('Seal +250')}
     else if(protectedShot)notes.push('Key saved');
+    else if(b.id>=26){penalty+=150;broken=true;notes.push('Curse −150')}
     else if(b.id===9){penalty+=125;broken=true;notes.push('Hex −125')}
     else if(b.id===10){extra--;notes.push('Fuse −1 shot')}
     else if(b.id===11){penalty+=Math.ceil(s.score/2);notes.push('Seal −50%')}
@@ -131,12 +133,22 @@ function award(s,pots,scratch,power){
   if(count&&scratch&&g.core==='safe')raw+=100;
   if(count&&!s.score&&g.shaft==='open')raw+=200;
   if(count>1)factor*=count*(g.shaft==='twin'?2:1);
+  if(s.sights.includes('blind'))factor*=1.75;
+  if(s.player==='purist')factor*=1.5;
+  if(s.legend)raw+=100*count;
+  raw+=30*count*Object.keys(s.gilded||{}).length;
+  if(straight.bonus&&s.relics?.includes('mirror'))cash+=3;
+  if(count>1&&s.wild?.includes('wind'))extra++;
+  if(s.called&&numbered.some(b=>s.called.id===b.id&&s.called.pocket===b.pocket&&(!s.called.bank||b.banks))){
+    cash+=s.called.prize;notes.push('Called it!');
+  }
   const points=Math.max(-s.score,Math.round(raw*s.combo*factor)-penalty);
   return {points,cash,extra,raw,factor,broken,notes,count};
 }
 function finish(s,pots,scratch,power,shattered=0){
   const result=award(s,pots,scratch,power);
   Bag.settle(s,result,pots,scratch,power,shattered);
+  if(s.active?.includes("goldDust"))result.cash*=3;
   const insured=has(s,'heart')&&s.insured&&!result.raw;
   if(insured){s.insured=false;result.extra++;result.notes.push('Second Wind')}
   const missResets=!result.raw&&(s.gear.grip!=='streak'||s.level===5);
@@ -153,11 +165,11 @@ function finish(s,pots,scratch,power,shattered=0){
   else if(!insured&&!freeze&&risk)s.combo=base(s);
   s.star=[1,2,5,0,3,4][s.star];
   if(goal(s)){
-    s.earned=6+s.shots+(s.route?.high&&!s.route?.reward?6:0);s.cash+=s.earned;
+    s.earned=6+s.shots*(s.relics?.includes('watch')?3:1)+(s.route?.high&&!s.route?.reward?6:0);s.cash+=s.earned;
     if(s.route?.reward)s.charms.push(s.route.reward);
     s.history.push(s.score);
     s.phase=s.level===5?'won':'shop';
-  }else if(!s.shots||s.balls.slice(1).every(b=>b.out||b.id===10))s.phase='lost';
+  }else if(!s.shots||s.balls.slice(1).every(b=>b.out||b.id===10||b.id>=26))s.phase='lost';
   else s.phase='aim';
   return result;
 }
