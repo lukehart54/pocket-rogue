@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket Rogue • Billiards</title>
+<meta name="description" content="Play Pocket Rogue, a free billiards roguelike. Draft your ball bag, upgrade your cue and beat six tables with trick shots and combos.">
+<meta name="theme-color" content="#101512">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23131917' stroke='%23ffcb74' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='13' fill='%23fff4ce'/%3E%3Ctext x='20' y='28' font-family='Arial' font-weight='bold' font-size='23' text-anchor='middle'%3E8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 4q8 8 0 16"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M2 5q6-2 10 1 4-3 10-1v15q-6-2-10 0-4-2-10 0zM12 6v14"/></symbol>
+<symbol id="coins" viewBox="0 0 24 24"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v10c0 4 14 4 14 0V6M2 11c0 4 14 4 14 0m0-2c8 0 8 6 0 6m6-3v6c0 2-4 3-8 3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1c3 3 5 7 4 10 2-1 3-3 3-4 6 11-1 16-7 16C4 23 0 15 6 8c0 2 1 4 2 4C7 7 12 6 12 1Zm0 12c-1 4-6 6 0 9 5-1 3-6 0-9Z"/></symbol>
+<symbol id="skull" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 17C-2 6 6 1 12 1s14 5 8 16l-3 1v4H7v-4zm2-7q-1 6 5 4v-2zm12 0-5 2v2q6 2 5-4zm-6 5-1.5 3h3Z"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 5 18M3 4v6h6"/></symbol>
+</defs>
+</svg>
+<div class="hall" aria-hidden="true"><div class="shelves"></div><div class="lamp"></div><div class="lamp second"></div></div>
+<main>
+<header>
+<svg id="brand" viewBox="0 0 380 86" role="img" aria-label="Pocket Rogue">
+  <g transform="translate(52 43) rotate(-18)" stroke-linecap="round">
+    <path d="M-38-16H-20M-53-7H-22M-47 3H-25M-41 13H-19" stroke="#fcb955" stroke-width="3"/>
+    <circle r="28" fill="#111312" stroke="#ffc461" stroke-width="2.6"/>
+    <circle cx="2" cy="-2" r="17" fill="#ffe9b5"/>
+    <text x="2" y="9" font-family="Arial" font-weight="900" font-size="31" fill="#171513" text-anchor="middle">8</text>
+    <path d="M-22-4Q-20-18-5-22" stroke="#fff9df" stroke-width="2.7" fill="none"/>
+  </g>
+  <g transform="translate(90 7) skewX(-12) rotate(-4 130 42)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g class="neon" stroke="#a4ffdc" stroke-width="4.6">
+      <path d="M6 62Q9 36 18 15M4 27C-5 22 10 4 30 6 55 8 37 37 14 37"/>
+      <path d="M52 33C41 26 30 58 42 58 53 58 61 33 52 33 44 33 49 52 66 37M78 39C83 24 61 32 61 51Q62 64 84 45M83 56C89 30 98 4 102 10 107 17 89 41 86 44Q109 19 106 34 104 41 91 44C97 52 98 67 115 43M112 45C131 45 131 24 118 33 104 45 111 69 137 42M147 13C136 32 127 74 151 40M131 30 157 26"/>
+    </g>
+    <g transform="translate(167 -1)" class="amber" stroke="#ffdf88" stroke-width="4.6">
+      <path d="M-1 58Q3 36 11 14M-5 26C-13 11 31-4 32 15Q33 32 6 36C24 41 18 65 40 56M47 32C36 25 25 55 37 55 49 55 55 32 47 32 40 32 43 50 60 37M76 36C72 23 48 48 59 54Q65 59 78 31C73 56 72 76 56 75 43 71 77 53 89 36M94 31C80 66 96 59 108 31Q97 66 119 40M117 43C138 42 135 23 123 32 111 42 115 67 140 39"/>
+      <path d="M-145 74Q-72 60 28 69M88 67Q121 62 155 53" stroke-width="2.8"/>
+    </g>
+  </g>
+</svg>
+<button id="bagBtn" aria-label="Ball bag and redraw"></button><nav>
+<button id="journal" aria-label="Run history"><span>Run score</span><strong id="total">0</strong></button>
+<div class="cash"><svg class="ico"><use href="#coins"/></svg><span id="cash">$0</span></div>
+<button id="how"><svg class="ico"><use href="#book"/></svg><span>How to play</span></button>
+<button id="audio" aria-label="Mute sound"><svg class="ico"><use href="#sound"/></svg></button>
+<button id="pauseBtn" aria-label="Pause game"><svg class="ico"><use href="#pause"/></svg></button>
+</nav>
+</header>
+<section class="play">
+<aside>
+<div class="panel scoreboard">
+  <div class="stage">
+    <div class="eyebrow stageLabel"><i></i><span id="level"></span><i></i></div>
+    <h1 id="title"></h1>
+    <div id="route"></div>
+  </div>
+  <div class="score">
+    <div class="labels eyebrow"><span>Score</span><span>Target</span></div>
+    <div class="numbers"><strong id="score"></strong><span id="target"></span></div>
+    <div class="bar"><div id="progress"></div></div>
+  </div>
+  <div class="shots"><div class="labels eyebrow"><span>Shots left</span><b id="left"></b></div><div id="shots"></div></div>
+  <div class="mult"><svg class="ico"><use href="#flame"/></svg><span class="eyebrow">Combo</span><b id="mult"></b></div>
+  <button id="conditions" aria-label="View table rules and hazard details"></button>
+</div>
+<button id="gearBtn" class="panel">
+  <div class="labels"><span class="eyebrow">Your gear</span><span id="perks"></span><svg class="ico"><use href="#arrow"/></svg></div>
+  <div class="kit"><img alt="Cue ball" id="core"><div class="stick"><i></i></div></div>
+</button>
+</aside>
+<div class="board">
+<canvas id="game" width="2240" height="1240" aria-label="Pool table. Move to aim, hold to charge and release to shoot. Use arrow keys and space on a keyboard."></canvas>
+</div>
+<div class="controls">
+  <button id="powerBtn" aria-label="Hold to charge, release to shoot"><svg class="ico"><use href="#bolt"/></svg><span class="eyebrow" id="amount">Power</span><div class="meter"><div id="power"></div></div></button>
+  <div id="spin" role="group" aria-label="Cue ball spin">
+    <button data-spin="-1" title="Draw • Pull the cue ball back on contact (Z)"><i></i>Draw</button>
+    <button data-spin="0" title="Center • Natural roll (X)"><i></i>Center</button>
+    <button data-spin="1" title="Follow • Roll forward after contact (C)"><i></i>Follow</button>
+  </div>
+  <div id="hint"></div>
+  <div id="toast" role="status"></div>
+</div>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="heading"></dialog>
+<script src="bag.js"></script><script src="pool.js"></script>
+<script src="art.js"></script>
+<script src="rules.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
+
