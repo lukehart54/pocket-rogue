@@ -7,9 +7,9 @@
 <meta name="description" content="Play Pocket Rogue, a free billiards roguelike. Draft your ball bag, upgrade your cue and beat six tables with trick shots and combos.">
 <meta name="theme-color" content="#101512">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23131917' stroke='%23ffcb74' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='13' fill='%23fff4ce'/%3E%3Ctext x='20' y='28' font-family='Arial' font-weight='bold' font-size='23' text-anchor='middle'%3E8%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
-<body>
+<body class="lobby">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs>
 <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 4q8 8 0 16"/></symbol>
@@ -25,9 +25,22 @@
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 <symbol id="retry" viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 5 18M3 4v6h6"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 7T6 8zM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-5 1h10"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></symbol>
 </defs>
 </svg>
 <div class="hall" aria-hidden="true"><div class="shelves"></div><div class="lamp"></div><div class="lamp second"></div></div>
+<section id="home" aria-label="Main menu">
+  <canvas id="cover" width="2240" height="1240" aria-hidden="true"></canvas>
+  <div class="homeContent">
+    <div id="sign"></div>
+    <div class="strap">A billiards roguelike</div>
+    <div id="mainActions"></div>
+    <div id="personal"></div>
+  </div>
+</section>
 <main>
 <header>
 <svg id="brand" viewBox="0 0 380 86" role="img" aria-label="Pocket Rogue">
@@ -74,10 +87,7 @@
   <div class="mult"><svg class="ico"><use href="#flame"/></svg><span class="eyebrow">Combo</span><b id="mult"></b></div>
   <button id="conditions" aria-label="View table rules and hazard details"></button>
 </div>
-<button id="gearBtn" class="panel">
-  <div class="labels"><span class="eyebrow">Your gear</span><span id="perks"></span><svg class="ico"><use href="#arrow"/></svg></div>
-  <div class="kit"><img alt="Cue ball" id="core"><div class="stick"><i></i></div></div>
-</button>
+<button id="gearBtn" class="panel" aria-label="Inspect equipped cue and upgrades"></button>
 </aside>
 <div class="board">
 <canvas id="game" width="2240" height="1240" aria-label="Pool table. Move to aim, hold to charge and release to shoot. Use arrow keys and space on a keyboard."></canvas>
@@ -95,10 +105,11 @@
 </section>
 </main>
 <dialog id="modal" aria-labelledby="heading"></dialog>
-<script src="bag.js"></script><script src="pool.js"></script>
-<script src="art.js"></script>
-<script src="rules.js"></script>
-<script src="game.js"></script>
+<script src="bag.js?v=2"></script><script src="pool.js?v=2"></script>
+<script src="art.js?v=2"></script>
+<script src="rules.js?v=2"></script>
+<script src="career.js?v=2"></script>
+<script src="game.js?v=2"></script>
 </body>
 </html>
 

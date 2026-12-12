@@ -11,6 +11,8 @@ const key='pocket-rogue-v1';
 function read(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 function store(k,o){try{localStorage.setItem(k,JSON.stringify(o))}catch{}}
 let s=read(key)||Rules.create(),angle=0,power=0,charging=null,started=0;
+const profile=read(key+'-career')||Career.create(read(key+'-best')||0);
+const atHome=()=>document.body.classList.contains('lobby');
 // Keep existing runs playable, including saves made before hazards and routes.
 if(s.level===0&&s.phase==='aim'&&s.shots===6&&s.balls?.length===8){
   s.balls.push(Pool.rack(0).at(-1));
@@ -100,10 +102,7 @@ function hud(){
   $('conditions').innerHTML='<span><b>★</b>Star pocket +'+bonus()+icon('arrow')+'</span>'+
     (bounty()?'<span class="bounty"><b>'+(s.paid?'✓':'$')+'</b>'+bounty()[0]+(s.paid?' paid':' +$'+bounty()[2])+'</span>':'')+
     hazardList(s.balls).map(b=>'<span>'+img(b.id)+riskLabel(b.id)+'</span>').join('');
-  $('perks').textContent=(s.sights.length?'◎ '+s.sights.length+'  ':'')+(s.charms.length?'✦ '+s.charms.length:'');
-  $('core').src=Art.icon(0,s.gear.core);
-  $('core').style.filter=s.gear.core?'drop-shadow(0 0 5px orange)':'';
-  document.querySelector('.stick').style.filter=s.gear.shaft||s.gear.tip||s.gear.grip?'drop-shadow(0 0 4px #ffbc53aa)':'';
+  cueCase();
   spinUI();hint();
 }
 function hint(){
@@ -138,14 +137,18 @@ function newTable(route=null){
   aimDefault();fx=[];strokeFx=null;toast('');save();hud();render();
   if(s.level||s.lap)toast(s.level===2?'Boss · Sink the 8 and score '+Rules.target(s):bounty()[1]+' · +$'+bounty()[2],3000);
 }
-function save(){if(s.phase!=='roll')store(key,{...s,angle})}
+function save(){
+  if(s.phase==='roll'||!s.balls)return;
+  Career.record(profile,s);
+  store(key,{...s,angle});store(key+'-career',profile);
+}
 function powerAt(t){
   return adjustment?.locked?adjustment.value:Pool.clamp((t-started)/1300,0,1);
 }
 function render(){if(!frameId)frameId=requestAnimationFrame(frame)}
 function frame(t){
   frameId=0;
-  if(modal.open)return;
+  if(modal.open||atHome())return;
   if(charging!==null){
     power=powerAt(t);
     $('power').style.width=power*100+'%';
@@ -276,7 +279,7 @@ for(const el of [canvas,$('powerBtn')]){
 }
 window.addEventListener('blur',()=>{if(charging!==null)resetPower()});
 window.addEventListener('keydown',e=>{
-  if(modal.open)return;
+  if(modal.open||atHome())return;
   if(e.code==='KeyB'&&!e.ctrlKey&&!e.metaKey&&!e.repeat){openBag();return}
   if(['KeyZ','KeyX','KeyC'].includes(e.code)&&!e.ctrlKey&&!e.metaKey)setSpin(['KeyZ','KeyX','KeyC'].indexOf(e.code)-1);
   if(e.key==='Escape'){if(charging!==null)resetPower();else pause();return}
@@ -305,6 +308,7 @@ function show(tag,title,inside,wide=false,closable=true){
   modal.scrollTop=0;
 }
 function close(){
+  if(atHome()){modal.close();return}
   if(s.phase!=='aim'&&s.phase!=='roll'){showPhase();return;}
   modal.close();document.activeElement.blur();lastFrame=performance.now();render();
 }
@@ -316,7 +320,7 @@ function showPhase(){
 function pause(){
   if(!['aim','roll'].includes(s.phase))return showPhase();
   show(Bag.cases[s.kit][0]+' · Table '+round(),'Game paused',
-    '<div class="stack">'+act('Resume','close')+act('How to play','help','secondary')+act('Sound '+(muted?'off':'on'),'audio','secondary')+act('New run · Pick a bag','confirm','link')+'</div>');
+    '<div class="stack">'+act('Resume','close')+act('Main menu','home','secondary')+act('Restart run','retryRun','secondary')+act('How to play','help','secondary')+act('Sound '+(muted?'off':'on'),'audio','link')+'</div>');
 }
 const charmRow=k=>'<p class="perk"><b>✦ '+charms[k][0]+'</b> · '+charms[k][1]+'</p>';
 function journal(){
@@ -326,7 +330,7 @@ function journal(){
     return '<div class="record"><small>Table '+r.table+' · '+r.name+'</small><div>'+r.ids.map(id=>img(id)).join('')+'</div><strong>'+r.summary+'</strong><span>'+math+'</span></div>';
   }).join('');
   show('Run score · '+s.total.toLocaleString(),'Shot history',
-    '<p>Best finished run · '+(read(key+'-best')||0).toLocaleString()+'</p>'+
+    '<p>Personal best · '+profile.best.toLocaleString()+'</p>'+
     (rows||'<p>Your shots and scoring breakdowns will appear here.</p>')+act(['won','lost'].includes(s.phase)?'Run summary':'Back to table','close'));
 }
 function conditions(){
@@ -408,18 +412,85 @@ function reward(){
     '<h3>'+Bag.name(id)+'</h3><p>'+Bag.types[id][2]+'</p>'+act('Add '+Bag.name(id),'draft-'+id,'secondary')+'</article>').join('');
   show('Table '+(s.history.length)+' cleared · '+s.score.toLocaleString()+' pts · +$'+s.earned,'Add to your bag',
     '<p>Pick one free ball for future draws. Seven balls are dealt per table.</p>'+
-    '<div class="trio rewards">'+picks+'</div>'+act('Take $2 instead','draft-0','link'),true,false);
+    '<div class="trio rewards">'+picks+'</div><div class="endActions">'+act('Take $2 instead','draft-0','link')+act('Main menu','home','link')+'</div>',true,false);
+}
+function home(){
+  clearTimeout(resumeTimer);
+  if(charging!==null)resetPower();
+  if(s.balls)save();
+  modal.close();
+  document.body.classList.add('lobby');
+  const resume=s.balls&&s.phase!=='lost';
+  const label=s.phase==='won'?'View victory':s.phase==='shop'?'Continue in shop':'Continue';
+  $('mainActions').innerHTML=(resume?act(icon('play')+'<span>'+label+'</span><small>Table '+round()+' · '+s.total.toLocaleString()+' pts</small>','continue','homePlay'):'')+
+    act((resume?'':icon('play'))+'New run','new',resume?'homeNew':'homePlay')+
+    '<div class="homeLinks">'+act(icon('grid')+'Collection','collection','homeLink')+act(icon('trophy')+'Records','records','homeLink')+'</div>'+
+    '<div class="homeTools">'+act(icon('book')+'How to play','help','plain')+act(icon(muted?'mute':'sound')+(muted?'Sound off':'Sound on'),'sound','plain')+'</div>';
+  $('personal').innerHTML=icon('trophy')+'Personal best <b>'+profile.best.toLocaleString()+'</b>';
+}
+function gearPart(gear,slot){
+  const part=parts[slot],item=items[gear[slot]];
+  const title=item?.[1]||part[1],desc=item?.[3]||part[2];
+  return '<div class="part '+(item?'special':'')+'"><img src="'+Art.equipment(gear,slot)+'" alt=""><div><small>'+part[0]+'</small><strong>'+title+'</strong><p>'+desc+'</p></div></div>';
+}
+function cueCase(){
+  $('gearBtn').innerHTML='<div class="labels"><span class="eyebrow">Cue case</span><span class="count">'+s.sights.length+' sights · '+s.charms.length+' charms</span>'+icon('arrow')+'</div>'+
+    '<div class="loadout">'+Object.keys(parts).map(slot=>gearPart(s.gear,slot)).join('')+'</div>';
 }
 function gear(){
-  const rows=Object.keys(parts).map(k=>{
-    const a=items[s.gear[k]],p=parts[k];
-    return '<div class="row"><b>'+p[0]+'</b><div><strong>'+(a?a[1]:p[1])+'</strong><p>'+(a?a[3]:p[2])+'</p></div></div>';
-  }).join('');
-  show('Upgrades last this run','Your gear','<div class="copy">'+rows+'<h3>Shot sights · '+s.sights.length+' / 3</h3>'+
-    (s.sights.length?s.sights.map(k=>'<p><b>'+Bag.sights[k][0]+'</b> · '+Bag.sights[k][2]+'</p>').join(''):'<p>Buy prediction aids in the shop after clearing a table.</p>')+
-    s.charms.map(charmRow).join('')+
-    Object.keys(s.mods).map(id=>'<p><b>'+Bag.name(+id)+' • '+items[s.mods[id]][1]+'</b> · '+items[s.mods[id]][3]+'</p>').join('')+'</div>'+act('Back to table','close'));
+  const extra=Object.entries(s.mods).map(([id,k])=>'<div class="attachment">'+img(+id,k)+'<p><b>'+Bag.name(+id)+' · '+items[k][1]+'</b><br>'+items[k][3]+'</p></div>').join('');
+  const lenses=Object.entries(Bag.sights).map(([k,v])=>'<div class="lens '+(s.sights.includes(k)?'fitted':'')+'">'+icon(s.sights.includes(k)?'check':'lock')+v[0]+'</div>').join('');
+  show(Bag.cases[s.kit][0]+' · Table '+round(),'Cue case',
+    '<div class="displayCase"><div class="rackCue">'+img(0,s.gear.core)+'<img src="'+Art.equipment(s.gear)+'" alt="Assembled cue"></div>'+
+    '<div class="partsGrid">'+Object.keys(parts).map(slot=>gearPart(s.gear,slot)).join('')+'</div>'+
+    '<div class="lenses">'+lenses+'</div>'+
+    (s.sights.length?s.sights.map(k=>'<p class="lensText"><b>'+Bag.sights[k][0]+'</b> · '+Bag.sights[k][2]+'</p>').join(''):'<p class="lensText">Install sights in the Pro Shop to reveal shot predictions.</p>')+
+    (s.charms.length?'<h3>Charms</h3>'+s.charms.map(charmRow).join(''):'')+
+    (extra?'<h3>Ball finishes</h3>'+extra:'')+'</div>'+
+    '<div class="endActions">'+act('Collection','collection','secondary')+act(s.phase==='shop'?'Back to shop':'Back to table','close')+'</div>',true);
 }
+function collectArt(item){
+  if(item.group==='parts')return '<img alt="" src="'+Art.equipment({[item.slot]:item.key},item.slot)+'">';
+  if(item.group==='balls')return img(item.id);
+  if(item.group==='mods')return img(8,item.key);
+  if(item.group==='sights')return sightArt(item.key);
+  return '<span class="charmIcon">'+({heart:'♥',cat:'9',key:'⚿',eight:'8',diamond:'♦',sun:'☀',moon:'☾',star:'★'}[item.key])+'</span>';
+}
+function collection(category='all'){
+  const entries=Career.inventory,unlocked=k=>profile.unlocked.includes(k);
+  const found=entries.filter(i=>unlocked(i.key));
+  const tabs=Object.entries({all:'Unlocked',...Career.groups}).map(([k,v])=>act(v,'filter-'+k,'tab'+(k===category?' current':''))).join('');
+  const list=category==='all'?found:entries.filter(i=>i.group===category);
+  const cards=list.map(i=>{
+    const name=i.name;
+    const info=unlocked(i.key)?i.desc:({parts:'Equip this part from the gear shop.',mods:'Apply this finish to a ball.',sights:'Install this sight in the shop.',charms:'Clear a high-risk rack to claim this charm.',balls:'Draft this ball or pick its starting bag.'}[i.group]);
+    return '<article class="find '+(unlocked(i.key)?'known':'unknown')+'"><div class="findArt">'+(unlocked(i.key)?collectArt(i):icon('lock'))+'</div><div><small>'+ (parts[i.slot]?.[0]||Career.groups[i.group])+'</small><h3>'+name+'</h3><p>'+info+'</p></div></article>';
+  }).join('');
+  const intro=found.length?'Your discoveries stay here across runs. Each new run starts with fresh equipment.':'Start a run to discover your first four special balls. Browse the categories to see how to find more.';
+  show(found.length+' of '+entries.length+' discovered','Collection','<div class="catalog"><div class="shelf"><i style="width:'+found.length/entries.length*100+'%"></i></div><p>'+intro+'</p><div class="tabs">'+tabs+'</div><div class="finds">'+cards+'</div></div>'+act('Back','close','link'),true);
+}
+function records(){
+  const stats=[['Best run',profile.best],['Best shot',profile.bestShot],['Best table',profile.bestTable],['Most tables cleared',profile.deepest],['Runs started',profile.runs],['Runs won',profile.wins],['Balls potted',profile.pots],['Biggest multi-pot',profile.multi],['Shots taken',profile.shots],['Bounties paid',profile.bounties]];
+  const bars=stats.map(([label,value])=>'<div><strong>'+value.toLocaleString()+'</strong><small>'+label+'</small></div>').join('');
+  const runs=profile.recent.map(r=>'<tr><td>'+Bag.cases[r.kit][0]+'</td><td>'+r.status+'</td><td>'+r.clears+'</td><td>'+r.best.toLocaleString()+'</td><td>'+r.score.toLocaleString()+'</td></tr>').join('');
+  show('Saved in this browser','Personal records','<div class="statGrid">'+bars+'</div>'+
+    (runs?'<h3 class="logHead">Recent runs</h3><table class="history"><thead><tr><th>Bag</th><th>Result</th><th>Clears</th><th>Best shot</th><th>Score</th></tr></thead><tbody>'+runs+'</tbody></table>':'<p>Your first run will appear here.</p>')+act('Back','close','link'),true);
+}
+$('home').onclick=e=>{
+  const action=e.target.closest('button')?.dataset.action;
+  if(!action)return;
+  sound(560,.08,.045);
+  if(action==='continue'){
+    document.body.classList.remove('lobby');
+    lastFrame=performance.now();hud();render();
+    if(!['roll','aim'].includes(s.phase))showPhase();
+  }
+  if(action==='new')cases();
+  if(action==='collection')collection();
+  if(action==='records')records();
+  if(action==='help')help();
+  if(action==='sound'){toggleAudio();home()}
+};
 function sightArt(k){
   const lines={
     cue:'<path d="M22 68L86 35" stroke-dasharray="4 6"/><circle cx="86" cy="35" r="10" fill="#ffcb73"/><circle cx="145" cy="52" r="11" stroke="#90ffcf"/><circle cx="145" cy="52" r="2" fill="#90ffcf"/>',
@@ -439,7 +510,7 @@ function offersView(){
   const cards=s.offers.map((k,i)=>{
     if(!k)return '<article class="sold">'+icon('check')+' Equipped</article>';
     const [slot,name,price,desc]=items[k],old=items[s.gear[slot]];
-    const pic=slot==='core'||slot==='ball'?img(slot==='core'?0:8,k):'<div class="stick"><i></i></div>';
+    const pic=slot==='core'||slot==='ball'?img(slot==='core'?0:8,k):'<img src="'+Art.equipment({[slot]:k},slot)+'" alt="">';
     return '<article><small>'+ (slot==='ball'?'Ball upgrade':parts[slot][0])+'</small><div class="pic '+slot+'">'+pic+'</div><h3>'+name+'</h3><p>'+desc+'</p><small class="replace">'+(old?'Replaces '+old[1]:slot==='ball'?'Choose from your bag':'')+'</small>'+act((slot==='ball'?'Choose':'Equip')+' • $'+price,'buy'+i,'secondary',s.cash<price)+'</article>';
   }).join('');
   return '<div class="cards">'+cards+'</div>';
@@ -463,7 +534,7 @@ function shop(){
     (shopTab==='gear'?act(icon('retry')+' Reroll $'+cost,'reroll','link',s.cash<cost):'')+icon('coins')+' $'+s.cash+'</div></div>'+
     (s.route?.reward?'<p class="perk">✦ Earned '+charms[s.route.reward][0]+' · '+charms[s.route.reward][1]+'</p>':'')+
     (shopTab==='sights'?sightsView():shopTab==='bench'?workshop():offersView())+
-    '<div class="next"><div><small>Next • Table '+(s.history.length+1)+'</small><h3>'+(rule?next+' • ':'')+s.options[0].goal+' pts'+(level<5?' and up':'')+'</h3>'+(rule?'<p>'+rule+'</p>':'')+'</div>'+act('Choose rack '+icon('arrow'),'next')+'</div>',true,false);
+    '<div class="next"><div><small>Next • Table '+(s.history.length+1)+'</small><h3>'+(rule?next+' • ':'')+s.options[0].goal+' pts'+(level<5?' and up':'')+'</h3>'+(rule?'<p>'+rule+'</p>':'')+'</div>'+act('Cue case','case','link')+act('Main menu','home','link')+act('Choose rack '+icon('arrow'),'next')+'</div>',true,false);
 }
 function routes(){
   const level=(s.level+1)%6,boss=tables[level][3];
@@ -484,20 +555,26 @@ function choose(i){
 }
 function end(){
   const won=s.phase==='won';
-  const best=Math.max(read(key+'-best')||0,s.total);store(key+'-best',best);
+  const best=Math.max(profile.best,s.total);store(key+'-best',best);
   const top=s.log?.reduce((best,r)=>!best||r.points>best.points?r:best,null);
   const highlight=top?.points>0?'<div class="highlight"><small>Best shot · '+top.name+'</small><div>'+top.ids.map(id=>img(id)).join('')+'<strong>+'+top.points.toLocaleString()+'</strong></div></div>':'';
   show('Table '+round()+' · '+s.challenges+' bounties · '+s.shatters+' shattered',won?'Hall champion':'Run over',
     '<p>'+(won?'You beat all six tables.':s.level===2&&!s.balls.find(b=>b.id===8).out?'Blackout required sinking the 8 ball.':s.shots?'You ran out of balls.':'You ran out of shots.')+'</p>'+
     '<div class="recap"><b>'+s.score+' / '+Rules.target(s)+'</b>Table score<b>'+s.total.toLocaleString()+'</b>Run total • Best '+best.toLocaleString()+'</div>'+highlight+
     (won?'<p>Keep your bag and gear for six harder tables.</p>'+act('Continue into Encore','encore'):'')+
-    '<div class="endActions">'+act('Shot history','log','secondary')+act('New run','restart',won?'secondary':'primary')+'</div>',false,false);
+    '<div class="endActions">'+act('Shot history','log','secondary')+act('New run','restart',won?'secondary':'primary')+'</div>'+act('Main menu','home','link'),false,false);
 }
 modal.addEventListener('cancel',e=>{e.preventDefault();close()});
 modal.onclick=e=>{
   const action=e.target.closest('button')?.dataset.action;if(!action)return;
   sound(470,.06,.035,680);
   const [op,arg,num]=action.split('-');
+  if(action==='home')return home();
+  if(action==='case')return gear();
+  if(action==='collection')return collection();
+  if(op==='filter')return collection(arg);
+  if(action==='retryRun')return show('Restart · '+Bag.cases[s.kit][0],'Start over?',
+    '<p>Deal a fresh rack with this starter bag. Your collection and records stay saved. Your current score, equipment and cash reset.</p><div class="endActions">'+act('Cancel','pause','secondary')+act('Restart run','kit-'+s.kit)+'</div>');
   if(op==='select'||op==='inspect'){
     inspect=+arg;
     if(op==='select'&&Bag.canEdit(s)){
@@ -540,6 +617,7 @@ modal.onclick=e=>{
   if(action==='next')return routes();
   if(op==='kit'||action.startsWith('path')){
     clearTimeout(resumeTimer);
+    document.body.classList.remove('lobby');shot=null;acc=0;
     const route=op==='kit'?null:s.options[Number(action.at(-1))];
     if(op==='kit')s=Rules.create(arg);else s.level=(s.level+1)%6;
     modal.close();document.activeElement.blur();newTable(route);return;
@@ -557,8 +635,12 @@ $('audio').onclick=toggleAudio;$('pauseBtn').onclick=pause;$('how').onclick=help
 $('conditions').onclick=conditions;$('journal').onclick=journal;
 $('bagBtn').onclick=openBag;
 audioButton();
-if(!s.balls)newTable();
-else{angle=s.angle;hud();if(legacy)save();Art.draw(s,s.phase==='aim'?angle:null,0,[],performance.now());if(s.phase!=='aim')showPhase();}
+const sign=$('brand').cloneNode(true);
+sign.removeAttribute('id');$('sign').append(sign);
+$('home').insertAdjacentHTML('beforeend','<div class="decor" aria-hidden="true">'+[2,12,8,1].map(id=>img(id)).join('')+'</div>');
+Art.cover();
+if(s.balls){angle=s.angle;hud();Art.draw(s,s.phase==='aim'?angle:null,0,[],performance.now())}
+home();
 })();
 
 

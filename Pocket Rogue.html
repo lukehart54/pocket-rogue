@@ -332,9 +332,119 @@ dialog:has(.shopbar) h2,dialog:has(.bagContent) h2{margin-bottom:.32em}
 #powerBtn.glass.caution #amount{color:#ff987d}
 #powerBtn.glass.caution .meter{box-shadow:0 0 0 1px #e97959,0 0 8px #ee643577}
 button{-webkit-tap-highlight-color:transparent}
+/* Main menu */
+body.lobby main,body:not(.lobby) #home{display:none}
+#home{width:min(96vw,170svh,1740px);aspect-ratio:112/62;display:grid;place-items:center;isolation:isolate;position:relative;container-type:inline-size}
+#cover{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:drop-shadow(0 1.2cqw 1cqw #000d)}
+.homeContent{text-align:center;display:flex;flex-direction:column;align-items:center;font-size:1.3cqw;gap:1.14cqw}
+#sign{width:45cqw;filter:drop-shadow(0 .4cqw .2cqw #0008)}
+#sign svg{width:100%;overflow:visible}
+.strap,#personal{display:flex;align-items:center;justify-content:center;gap:.94em;color:#f5d494;font-size:.8em;letter-spacing:.26em;text-transform:uppercase;font-weight:bold}
+.strap:before,.strap:after{content:'';width:4em;height:1px;background:linear-gradient(90deg,transparent,#eba747)}
+.strap:after{transform:scaleX(-1)}
+#mainActions{display:grid;gap:.74cqw;width:32cqw;margin-top:.8cqw}
+#mainActions button{gap:.6em;font-weight:bold;min-height:3.2cqw;letter-spacing:.02em}
+.homePlay,.homeNew,.homeLink{background:linear-gradient(#222d24,#121a16);border:.1cqw solid #b88d50;box-shadow:inset 0 0 0 .14cqw #091711,0 .3cqw .55cqw #00160fd9;border-radius:.7cqw}
+#mainActions .homePlay{font:normal 2cqw var(--display);min-height:4.5cqw;text-transform:uppercase;letter-spacing:.05em;background:linear-gradient(#ffe6a6,#f2b44e);color:#33200f;box-shadow:inset 0 0 0 .16cqw #ffdb87,0 .26cqw #885120,0 .5cqw 1cqw #0006;margin-bottom:.22cqw}
+.homePlay small{font:bold 1.04cqw 'Trebuchet MS',Arial;letter-spacing:0;text-transform:none;border-left:1px solid #a67937;padding-left:1em}
+.homePlay .ico{width:.8em}
+.homeLinks,.homeTools{display:flex;gap:.7cqw}
+.homeLinks button,.homeTools button{flex:1}
+.homeLinks .ico{color:var(--gold)}
+.homeTools{font-size:.94em;color:#e4dfc8}
+.homeTools .ico{width:1.2em}
+.homeTools button:hover{color:white}
+#personal{border-top:1px solid #c19a555e;letter-spacing:.1em;padding:.9em .55em 0;gap:.63em}
+#personal b{font:normal 1.7em var(--display);color:var(--mint)}
+/* Equipped parts */
+#gearBtn{padding:1.04cqw 1.22cqw 1.14cqw}
+#gearBtn .count{font-size:.88cqw;color:#d7c39b;margin-left:auto}
+#gearBtn .ico{width:1.15cqw}
+.loadout,.partsGrid{display:grid;grid-template-columns:1fr 1fr;gap:.42cqw;margin-top:.46cqw}
+.part{display:flex;text-align:left;align-items:center;gap:.42cqw;padding:.14cqw;min-width:0}
+.part img,.findArt img{flex-shrink:0;width:2.3cqw;height:2.3cqw;object-fit:contain;filter:drop-shadow(0 2px 2px #0009)}
+.part small{display:block;color:#cbb58e;font-weight:bold}
+.part strong{display:block}
+.loadout .part strong{font-size:.94cqw;line-height:1.05}
+.loadout .part small{font-size:.68cqw;text-transform:uppercase;letter-spacing:.06em}
+.loadout .part p{display:none}
+.part.special strong{color:var(--mint)}
+.displayCase{text-align:left}
+.rackCue{display:flex;align-items:center;gap:2.5%;padding:.65em 4%;background:radial-gradient(ellipse,#21513b,#0a251c);border:1px solid #97733f;border-radius:.6em;box-shadow:inset 0 4px 12px #0009}
+.rackCue img{width:90%;filter:drop-shadow(0 4px 2px #0009)}
+.rackCue img:first-child{width:7.5%}
+.partsGrid{margin-top:1em;gap:.65em}
+.partsGrid .part,.find{padding:.82em;gap:1em;background:linear-gradient(120deg,#282b23,#191f1a);border:1px solid #6d5735;border-radius:.6em}
+.partsGrid img{width:4.4em;height:4.4em}
+.partsGrid .part.special{border-color:#4a886b}
+.partsGrid strong{font-size:1.22em}
+.partsGrid p,.find p{margin:.15em 0 0;font-size:.94em;line-height:1.3}
+.lenses{display:flex;gap:.6em;margin:1.1em 0}
+.lens{flex:1;font-weight:bold;display:flex;gap:.55em;align-items:center;justify-content:center;color:#b8ae99;padding:.7em .3em;border:1px solid #55472f;border-radius:.5em}
+.lens.fitted{color:var(--mint);background:#143528;border-color:#447c63}
+.lensText{margin:.35em 0;font-size:.93em}
+.attachment{display:flex;align-items:center;gap:.7em}.attachment img{width:3em}.attachment p{margin:.4em 0}
+.displayCase h3{margin-top:1em}
+/* Career */
+.catalog .tabs{justify-content:space-between;flex-wrap:wrap}
+.catalog .tab{flex:auto}
+.shelf{height:.6em;background:#0b100d;border:1px solid #665235;overflow:hidden;border-radius:.3em}
+.shelf i{display:block;height:100%;background:linear-gradient(90deg,#189e79,#91ffbb)}
+.catalog>p{font-size:.94em;margin:.85em 0}
+.finds{display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:.7em;margin:1em 0}
+.find{flex-direction:row;align-items:center;padding:1em}
+.find h3{margin:.13em 0}
+.findArt{display:grid;place-items:center;width:4.8em;flex-shrink:0}
+.findArt img{height:4em;width:4em}
+.findArt .sightArt{height:3.5em;margin:0}
+.find.unknown{background:#151916;color:#a49e8d}
+.unknown h3,.unknown p,.unknown small{color:#aba48f}
+.charmIcon{display:grid;place-content:center;width:1.65em;height:1.65em;color:#39230b;font-size:2.2em;border-radius:50%;background:linear-gradient(#ffe9a9,#b77922);border:3px double #865425}
+.statGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:.65em}
+.statGrid div{display:grid;align-content:center;gap:.45em;background:#0d1411;border:1px solid #645031;padding:1.15em .35em;border-radius:.65em}
+.statGrid strong{font:normal 2.2em var(--display);color:var(--mint)}
+.history{width:100%;border-collapse:collapse;text-align:right}
+.history :is(th,td){padding:.52em;border-bottom:1px solid #423723}
+.history th{color:var(--gold)}.history :is(th,td):first-child{text-align:left}
+dialog>.link{margin:.8em auto 0}
+dialog h3.logHead{text-align:left;margin:1.45em 0 .56em}
+@media(max-width:760px) and (orientation:portrait){
+#home{width:100%;min-height:100svh;overflow:hidden;background:linear-gradient(135deg,#0a4838,#041613)}
+#cover{left:50%;transform:translateX(-50%);width:auto;height:100%;opacity:.6}
+#sign{width:87cqw}.homeContent{font-size:3.7cqw;gap:4cqw}.strap{font-size:.67em}
+#mainActions{width:78cqw;gap:2.3cqw;margin-top:4cqw}#mainActions button{min-height:12cqw;border-radius:2cqw}
+#mainActions .homePlay{min-height:14cqw;font-size:6.4cqw}.homePlay small{font-size:3.2cqw}
+.homeLinks,.homeTools{gap:2cqw}
+#gearBtn{display:block;padding:2.1cqw 3cqw}
+#gearBtn .count{font-size:2.4cqw}#gearBtn .ico{width:3.2cqw}
+.loadout{grid-template-columns:repeat(4,1fr);margin-top:1.4cqw}
+.loadout .part{display:grid;justify-items:center;text-align:center;gap:.8cqw}
+.loadout .part img{width:6.4cqw;height:6.4cqw}
+.loadout .part strong{font-size:2.46cqw}.loadout .part small{font-size:1.95cqw}
+.finds,.partsGrid{grid-template-columns:1fr}
+.statGrid{grid-template-columns:1fr 1fr}.statGrid strong{font-size:1.65em}
+.history{font-size:.84em}.history :is(th,td){padding:.44em .21em}
+.lenses{font-size:.81em}.lens{flex-direction:column}
+}
+.decor{display:none}
+@media(max-width:760px) and (orientation:portrait) and (min-aspect-ratio:2/5) and (max-aspect-ratio:3/5){
+.decor{position:absolute;inset:0;display:block;z-index:-1;pointer-events:none}
+.decor img{width:15cqw;position:absolute;filter:drop-shadow(1cqw 1.5cqw 1cqw #0008)}
+.decor img:nth-child(1){top:15%;left:12%;transform:rotate(-25deg)}
+.decor img:nth-child(2){top:11%;right:9%;width:11cqw}
+.decor img:nth-child(3){bottom:12%;right:12%;width:19cqw;transform:rotate(-19deg)}
+.decor img:last-child{bottom:16%;right:31%;transform:rotate(16deg)}
+}
+@media(max-width:760px) and (orientation:portrait){.next .link{font-size:.9em;padding:.25em}}
+@media(orientation:landscape) and (max-height:840px){
+ dialog:has(.displayCase){padding:1.3em 1.6em;font-size:min(1.11vw,1.88vh)}
+ .displayCase .partsGrid .part{padding:.58em}
+ .displayCase .rackCue{padding:.36em 4%}
+ .displayCase+.endActions{margin-top:.92em}
+}
 </style>
 </head>
-<body>
+<body class="lobby">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs>
 <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 4q8 8 0 16"/></symbol>
@@ -350,9 +460,22 @@ button{-webkit-tap-highlight-color:transparent}
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 <symbol id="retry" viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 5 18M3 4v6h6"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 7T6 8zM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-5 1h10"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></symbol>
 </defs>
 </svg>
 <div class="hall" aria-hidden="true"><div class="shelves"></div><div class="lamp"></div><div class="lamp second"></div></div>
+<section id="home" aria-label="Main menu">
+  <canvas id="cover" width="2240" height="1240" aria-hidden="true"></canvas>
+  <div class="homeContent">
+    <div id="sign"></div>
+    <div class="strap">A billiards roguelike</div>
+    <div id="mainActions"></div>
+    <div id="personal"></div>
+  </div>
+</section>
 <main>
 <header>
 <svg id="brand" viewBox="0 0 380 86" role="img" aria-label="Pocket Rogue">
@@ -399,10 +522,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="mult"><svg class="ico"><use href="#flame"/></svg><span class="eyebrow">Combo</span><b id="mult"></b></div>
   <button id="conditions" aria-label="View table rules and hazard details"></button>
 </div>
-<button id="gearBtn" class="panel">
-  <div class="labels"><span class="eyebrow">Your gear</span><span id="perks"></span><svg class="ico"><use href="#arrow"/></svg></div>
-  <div class="kit"><img alt="Cue ball" id="core"><div class="stick"><i></i></div></div>
-</button>
+<button id="gearBtn" class="panel" aria-label="Inspect equipped cue and upgrades"></button>
 </aside>
 <div class="board">
 <canvas id="game" width="2240" height="1240" aria-label="Pool table. Move to aim, hold to charge and release to shoot. Use arrow keys and space on a keyboard."></canvas>
@@ -1015,7 +1135,72 @@ function cue(x,y,angle,power,gear){
   band(266,40,'#441802','#bf5f2b','#4c180b');
   band(320,154,'#07080b',gear.grip?'#905130':'#39302a','#0a090b');
   for(let x=324;x<473;x+=5){path([x,-10],[x+4,10]);stroke('#e8b98036');}
+  const paints={wide:'#60cfff',bank:'#f5ae36',spark:'#ff6136',rocket:'#de4429',twin:'#a676f7',open:'#32baa9',streak:'#c95557',combo:'#4198cb',base:'#fbbd5f'};
+  if(gear.tip){
+    band(0,20,'#1b1814',paints[gear.tip],'#fffadc',paints[gear.tip],'#281611');
+    band(20,4,...gold);
+  }
+  if(gear.shaft){
+    band(183,121,'#231814',paints[gear.shaft],'#ffeabc',paints[gear.shaft],'#21100d');
+    for(let x=189;x<302;x+=22){
+      path([x,0],[x+9,-5],[x+18,0],[x+9,5]);fill('#181716');stroke('#ffe09a',.8);
+    }
+  }
+  if(gear.grip){
+    band(320,154,'#0a1114',paints[gear.grip],'#261419');
+    for(let x=320;x<474;x+=10){
+      path([x,-10],[x+9,10]);stroke('#070f1499',4);
+      path([x+4,-10],[x-5,10]);stroke('#fff1ba66',1.4);
+    }
+  }
+  band(482,40,'#291411','#b46737','#391608');band(515,4,...gold);
   c.restore();
+}
+function equipment(gear,slot='cue'){
+  if(slot==='core')return icon(0,gear.core);
+  const key=slot+'-'+[gear.tip,gear.shaft,gear.grip].join('/');
+  if(iconCache[key])return iconCache[key];
+  const out=document.createElement('canvas'),whole=slot==='cue';
+  out.width=whole?1640:240;out.height=whole?108:240;
+  const old=c;c=out.getContext('2d');
+  c.translate(out.width/2,out.height/2);c.rotate(whole?0:-.66);
+  const zoom=whole?3:slot==='tip'?6:3.8;
+  c.scale(zoom,zoom);
+  cue(-({cue:262,tip:14,shaft:225,grip:395}[slot])-R-9,0,Math.PI,0,gear);
+  c=old;return iconCache[key]=out.toDataURL();
+}
+function cover(){
+  const old=c;c=document.getElementById('cover').getContext('2d');c.save();
+  c.drawImage(art,0,0);c.scale(2,2);c.translate(P,P);
+  c.save();rect(0,0,W,H);c.clip();
+  c.beginPath();c.rect(0,0,W,H);
+  for(const [x,y] of pockets){const r=x===500?28:34;c.moveTo(x+r,y);c.arc(x,y,r,0,tau)}
+  c.clip('evenodd');
+  rect(0,0,W,H);fill(radial(500,224,570,'#00130fd9','#00281ee6','#05392e9c','#012e2370','#001e188f'));
+  c.restore();
+  // Brass corner flourishes and a hand of oversize balls on the felt.
+  for(const x of [0,W])for(const y of [0,H]){
+    c.save();c.translate(x,y);c.scale(x?-1:1,y?-1:1);
+    path([27,193],[27,71],[71,27],[325,27]);stroke('#f7cb7755',1.4);
+    path([34,141],[34,76],[76,34],[241,34]);stroke('#ffdb8e52',.7);
+    c.restore();
+  }
+  function put(id,x,y,size,rotation){
+    c.save();c.translate(x,y);c.rotate(rotation);
+    c.shadowColor='#000a';c.shadowOffsetY=size*.22;c.shadowBlur=size*.33;
+    c.drawImage(sprites[id],-size/2,-size/2,size,size);c.restore();
+  }
+  c.save();c.translate(110,305);c.scale(2.6,2.6);cue(0,0,-.72,0,{tip:'bank'});c.restore();
+  put(0,110,305,88,-.21);
+  put(12,200,393,67,.15);
+  put(2,160,116,67,-.15);
+  put(5,895,97,62,.32);
+  put(1,756,298,89,.32);
+  put(3,903,219,92,.29);
+  put(8,860,308,113,-.23);
+  put(14,821,401,87,-.28);
+  put(4,943,382,85,-.15);
+  c.restore();c=old;
 }
 
 function drawGuide(balls,angle,enhanced){
@@ -1153,7 +1338,7 @@ function draw(state,aim,charge,fx,now,forecast,strokeFx){
     c.strokeText(f.text,x,y);c.fillText(f.text,x,y);c.restore();
   }
 }
-window.Art={draw,icon,mini,P};
+window.Art={draw,icon,mini,equipment,cover,P};
 })();
 </script>
 <script>
@@ -1345,6 +1530,55 @@ root.Rules={baseTarget,charms,hazards,choices,target,maxShots,has,tables,items,p
 })(typeof window==='undefined'?module.exports:window);
 </script>
 <script>
+(function(root){
+  'use strict';
+  const Bag=root.Bag||require('./bag.js').Bag;
+  const Rules=root.Rules||require('./rules.js').Rules;
+  const groups={parts:'Cue parts',mods:'Finishes',sights:'Shot sights',charms:'Charms',balls:'Special balls'};
+  const inventory=[
+    ...Object.entries(Rules.items).map(([key,[slot,name,,desc]])=>({key,slot,name,desc,group:slot==='ball'?'mods':'parts'})),
+    ...Object.entries(Bag.sights).map(([key,[name,,desc]])=>({key,name,desc,group:'sights'})),
+    ...Object.entries(Rules.charms).map(([key,[name,desc]])=>({key,name,desc,group:'charms'})),
+    ...Object.entries(Bag.types).map(([id,[name,,desc]])=>({key:'ball'+id,id:+id,name,desc,group:'balls'}))
+  ];
+  function create(best=0){
+    return {unlocked:[],best,bestShot:0,bestTable:0,deepest:0,multi:0,runs:0,wins:0,shots:0,pots:0,clears:0,bounties:0,recent:[]};
+  }
+  // Each save replaces a run snapshot. Add only differences to career totals.
+  function record(p,s){
+    if(!s.balls)return;
+    s.runId??=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+    let prev=p.recent.find(r=>r.id===s.runId);
+    if(!prev){
+      const last=p.recent[0];
+      if(last?.status==='Active')last.status=last.wins?'Won':'Restarted';
+      p.runs++;
+    }
+    const seen=new Set(p.unlocked);
+    const known=[...Object.values(s.gear),...Object.values(s.mods),...s.charms,...s.sights,
+      ...s.bag.map(n=>'ball'+n),...s.log.flatMap(r=>r.ids.map(n=>'ball'+n))];
+    for(const item of inventory)if(known.includes(item.key))seen.add(item.key);
+    p.unlocked=[...seen];
+    const clears=s.history.length;
+    const current={id:s.runId,kit:s.kit,score:s.total,shots:s.log.length,clears,
+      best:0,bounties:s.challenges,pots:0,wins:Number(clears>=6||s.phase==='won'),
+      status:s.phase==='won'?'Won':s.phase==='lost'?(clears>=6?'Encore':'Lost'):'Active'};
+    for(const row of s.log){
+      current.best=Math.max(current.best,row.points);
+      const count=row.ids.filter(Bag.scoring).length;
+      current.pots+=count;p.multi=Math.max(p.multi,count);
+    }
+    for(const key of ['shots','clears','bounties','pots','wins'])p[key]+=current[key]-(prev?.[key]||0);
+    p.best=Math.max(p.best,s.total);
+    p.bestTable=Math.max(p.bestTable,s.score,...s.history);
+    p.bestShot=Math.max(p.bestShot,current.best);
+    p.deepest=Math.max(p.deepest,clears);
+    p.recent=[current,...p.recent.filter(r=>r.id!==s.runId)].slice(0,12);
+  }
+  root.Career={create,record,groups,inventory};
+})(typeof window==='undefined'?module.exports:window);
+</script>
+<script>
 (function(){
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('game'),modal=$('modal');
@@ -1358,6 +1592,8 @@ const key='pocket-rogue-v1';
 function read(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 function store(k,o){try{localStorage.setItem(k,JSON.stringify(o))}catch{}}
 let s=read(key)||Rules.create(),angle=0,power=0,charging=null,started=0;
+const profile=read(key+'-career')||Career.create(read(key+'-best')||0);
+const atHome=()=>document.body.classList.contains('lobby');
 // Keep existing runs playable, including saves made before hazards and routes.
 if(s.level===0&&s.phase==='aim'&&s.shots===6&&s.balls?.length===8){
   s.balls.push(Pool.rack(0).at(-1));
@@ -1447,10 +1683,7 @@ function hud(){
   $('conditions').innerHTML='<span><b>★</b>Star pocket +'+bonus()+icon('arrow')+'</span>'+
     (bounty()?'<span class="bounty"><b>'+(s.paid?'✓':'$')+'</b>'+bounty()[0]+(s.paid?' paid':' +$'+bounty()[2])+'</span>':'')+
     hazardList(s.balls).map(b=>'<span>'+img(b.id)+riskLabel(b.id)+'</span>').join('');
-  $('perks').textContent=(s.sights.length?'◎ '+s.sights.length+'  ':'')+(s.charms.length?'✦ '+s.charms.length:'');
-  $('core').src=Art.icon(0,s.gear.core);
-  $('core').style.filter=s.gear.core?'drop-shadow(0 0 5px orange)':'';
-  document.querySelector('.stick').style.filter=s.gear.shaft||s.gear.tip||s.gear.grip?'drop-shadow(0 0 4px #ffbc53aa)':'';
+  cueCase();
   spinUI();hint();
 }
 function hint(){
@@ -1485,14 +1718,18 @@ function newTable(route=null){
   aimDefault();fx=[];strokeFx=null;toast('');save();hud();render();
   if(s.level||s.lap)toast(s.level===2?'Boss · Sink the 8 and score '+Rules.target(s):bounty()[1]+' · +$'+bounty()[2],3000);
 }
-function save(){if(s.phase!=='roll')store(key,{...s,angle})}
+function save(){
+  if(s.phase==='roll'||!s.balls)return;
+  Career.record(profile,s);
+  store(key,{...s,angle});store(key+'-career',profile);
+}
 function powerAt(t){
   return adjustment?.locked?adjustment.value:Pool.clamp((t-started)/1300,0,1);
 }
 function render(){if(!frameId)frameId=requestAnimationFrame(frame)}
 function frame(t){
   frameId=0;
-  if(modal.open)return;
+  if(modal.open||atHome())return;
   if(charging!==null){
     power=powerAt(t);
     $('power').style.width=power*100+'%';
@@ -1623,7 +1860,7 @@ for(const el of [canvas,$('powerBtn')]){
 }
 window.addEventListener('blur',()=>{if(charging!==null)resetPower()});
 window.addEventListener('keydown',e=>{
-  if(modal.open)return;
+  if(modal.open||atHome())return;
   if(e.code==='KeyB'&&!e.ctrlKey&&!e.metaKey&&!e.repeat){openBag();return}
   if(['KeyZ','KeyX','KeyC'].includes(e.code)&&!e.ctrlKey&&!e.metaKey)setSpin(['KeyZ','KeyX','KeyC'].indexOf(e.code)-1);
   if(e.key==='Escape'){if(charging!==null)resetPower();else pause();return}
@@ -1652,6 +1889,7 @@ function show(tag,title,inside,wide=false,closable=true){
   modal.scrollTop=0;
 }
 function close(){
+  if(atHome()){modal.close();return}
   if(s.phase!=='aim'&&s.phase!=='roll'){showPhase();return;}
   modal.close();document.activeElement.blur();lastFrame=performance.now();render();
 }
@@ -1663,7 +1901,7 @@ function showPhase(){
 function pause(){
   if(!['aim','roll'].includes(s.phase))return showPhase();
   show(Bag.cases[s.kit][0]+' · Table '+round(),'Game paused',
-    '<div class="stack">'+act('Resume','close')+act('How to play','help','secondary')+act('Sound '+(muted?'off':'on'),'audio','secondary')+act('New run · Pick a bag','confirm','link')+'</div>');
+    '<div class="stack">'+act('Resume','close')+act('Main menu','home','secondary')+act('Restart run','retryRun','secondary')+act('How to play','help','secondary')+act('Sound '+(muted?'off':'on'),'audio','link')+'</div>');
 }
 const charmRow=k=>'<p class="perk"><b>✦ '+charms[k][0]+'</b> · '+charms[k][1]+'</p>';
 function journal(){
@@ -1673,7 +1911,7 @@ function journal(){
     return '<div class="record"><small>Table '+r.table+' · '+r.name+'</small><div>'+r.ids.map(id=>img(id)).join('')+'</div><strong>'+r.summary+'</strong><span>'+math+'</span></div>';
   }).join('');
   show('Run score · '+s.total.toLocaleString(),'Shot history',
-    '<p>Best finished run · '+(read(key+'-best')||0).toLocaleString()+'</p>'+
+    '<p>Personal best · '+profile.best.toLocaleString()+'</p>'+
     (rows||'<p>Your shots and scoring breakdowns will appear here.</p>')+act(['won','lost'].includes(s.phase)?'Run summary':'Back to table','close'));
 }
 function conditions(){
@@ -1755,18 +1993,85 @@ function reward(){
     '<h3>'+Bag.name(id)+'</h3><p>'+Bag.types[id][2]+'</p>'+act('Add '+Bag.name(id),'draft-'+id,'secondary')+'</article>').join('');
   show('Table '+(s.history.length)+' cleared · '+s.score.toLocaleString()+' pts · +$'+s.earned,'Add to your bag',
     '<p>Pick one free ball for future draws. Seven balls are dealt per table.</p>'+
-    '<div class="trio rewards">'+picks+'</div>'+act('Take $2 instead','draft-0','link'),true,false);
+    '<div class="trio rewards">'+picks+'</div><div class="endActions">'+act('Take $2 instead','draft-0','link')+act('Main menu','home','link')+'</div>',true,false);
+}
+function home(){
+  clearTimeout(resumeTimer);
+  if(charging!==null)resetPower();
+  if(s.balls)save();
+  modal.close();
+  document.body.classList.add('lobby');
+  const resume=s.balls&&s.phase!=='lost';
+  const label=s.phase==='won'?'View victory':s.phase==='shop'?'Continue in shop':'Continue';
+  $('mainActions').innerHTML=(resume?act(icon('play')+'<span>'+label+'</span><small>Table '+round()+' · '+s.total.toLocaleString()+' pts</small>','continue','homePlay'):'')+
+    act((resume?'':icon('play'))+'New run','new',resume?'homeNew':'homePlay')+
+    '<div class="homeLinks">'+act(icon('grid')+'Collection','collection','homeLink')+act(icon('trophy')+'Records','records','homeLink')+'</div>'+
+    '<div class="homeTools">'+act(icon('book')+'How to play','help','plain')+act(icon(muted?'mute':'sound')+(muted?'Sound off':'Sound on'),'sound','plain')+'</div>';
+  $('personal').innerHTML=icon('trophy')+'Personal best <b>'+profile.best.toLocaleString()+'</b>';
+}
+function gearPart(gear,slot){
+  const part=parts[slot],item=items[gear[slot]];
+  const title=item?.[1]||part[1],desc=item?.[3]||part[2];
+  return '<div class="part '+(item?'special':'')+'"><img src="'+Art.equipment(gear,slot)+'" alt=""><div><small>'+part[0]+'</small><strong>'+title+'</strong><p>'+desc+'</p></div></div>';
+}
+function cueCase(){
+  $('gearBtn').innerHTML='<div class="labels"><span class="eyebrow">Cue case</span><span class="count">'+s.sights.length+' sights · '+s.charms.length+' charms</span>'+icon('arrow')+'</div>'+
+    '<div class="loadout">'+Object.keys(parts).map(slot=>gearPart(s.gear,slot)).join('')+'</div>';
 }
 function gear(){
-  const rows=Object.keys(parts).map(k=>{
-    const a=items[s.gear[k]],p=parts[k];
-    return '<div class="row"><b>'+p[0]+'</b><div><strong>'+(a?a[1]:p[1])+'</strong><p>'+(a?a[3]:p[2])+'</p></div></div>';
-  }).join('');
-  show('Upgrades last this run','Your gear','<div class="copy">'+rows+'<h3>Shot sights · '+s.sights.length+' / 3</h3>'+
-    (s.sights.length?s.sights.map(k=>'<p><b>'+Bag.sights[k][0]+'</b> · '+Bag.sights[k][2]+'</p>').join(''):'<p>Buy prediction aids in the shop after clearing a table.</p>')+
-    s.charms.map(charmRow).join('')+
-    Object.keys(s.mods).map(id=>'<p><b>'+Bag.name(+id)+' • '+items[s.mods[id]][1]+'</b> · '+items[s.mods[id]][3]+'</p>').join('')+'</div>'+act('Back to table','close'));
+  const extra=Object.entries(s.mods).map(([id,k])=>'<div class="attachment">'+img(+id,k)+'<p><b>'+Bag.name(+id)+' · '+items[k][1]+'</b><br>'+items[k][3]+'</p></div>').join('');
+  const lenses=Object.entries(Bag.sights).map(([k,v])=>'<div class="lens '+(s.sights.includes(k)?'fitted':'')+'">'+icon(s.sights.includes(k)?'check':'lock')+v[0]+'</div>').join('');
+  show(Bag.cases[s.kit][0]+' · Table '+round(),'Cue case',
+    '<div class="displayCase"><div class="rackCue">'+img(0,s.gear.core)+'<img src="'+Art.equipment(s.gear)+'" alt="Assembled cue"></div>'+
+    '<div class="partsGrid">'+Object.keys(parts).map(slot=>gearPart(s.gear,slot)).join('')+'</div>'+
+    '<div class="lenses">'+lenses+'</div>'+
+    (s.sights.length?s.sights.map(k=>'<p class="lensText"><b>'+Bag.sights[k][0]+'</b> · '+Bag.sights[k][2]+'</p>').join(''):'<p class="lensText">Install sights in the Pro Shop to reveal shot predictions.</p>')+
+    (s.charms.length?'<h3>Charms</h3>'+s.charms.map(charmRow).join(''):'')+
+    (extra?'<h3>Ball finishes</h3>'+extra:'')+'</div>'+
+    '<div class="endActions">'+act('Collection','collection','secondary')+act(s.phase==='shop'?'Back to shop':'Back to table','close')+'</div>',true);
 }
+function collectArt(item){
+  if(item.group==='parts')return '<img alt="" src="'+Art.equipment({[item.slot]:item.key},item.slot)+'">';
+  if(item.group==='balls')return img(item.id);
+  if(item.group==='mods')return img(8,item.key);
+  if(item.group==='sights')return sightArt(item.key);
+  return '<span class="charmIcon">'+({heart:'♥',cat:'9',key:'⚿',eight:'8',diamond:'♦',sun:'☀',moon:'☾',star:'★'}[item.key])+'</span>';
+}
+function collection(category='all'){
+  const entries=Career.inventory,unlocked=k=>profile.unlocked.includes(k);
+  const found=entries.filter(i=>unlocked(i.key));
+  const tabs=Object.entries({all:'Unlocked',...Career.groups}).map(([k,v])=>act(v,'filter-'+k,'tab'+(k===category?' current':''))).join('');
+  const list=category==='all'?found:entries.filter(i=>i.group===category);
+  const cards=list.map(i=>{
+    const name=i.name;
+    const info=unlocked(i.key)?i.desc:({parts:'Equip this part from the gear shop.',mods:'Apply this finish to a ball.',sights:'Install this sight in the shop.',charms:'Clear a high-risk rack to claim this charm.',balls:'Draft this ball or pick its starting bag.'}[i.group]);
+    return '<article class="find '+(unlocked(i.key)?'known':'unknown')+'"><div class="findArt">'+(unlocked(i.key)?collectArt(i):icon('lock'))+'</div><div><small>'+ (parts[i.slot]?.[0]||Career.groups[i.group])+'</small><h3>'+name+'</h3><p>'+info+'</p></div></article>';
+  }).join('');
+  const intro=found.length?'Your discoveries stay here across runs. Each new run starts with fresh equipment.':'Start a run to discover your first four special balls. Browse the categories to see how to find more.';
+  show(found.length+' of '+entries.length+' discovered','Collection','<div class="catalog"><div class="shelf"><i style="width:'+found.length/entries.length*100+'%"></i></div><p>'+intro+'</p><div class="tabs">'+tabs+'</div><div class="finds">'+cards+'</div></div>'+act('Back','close','link'),true);
+}
+function records(){
+  const stats=[['Best run',profile.best],['Best shot',profile.bestShot],['Best table',profile.bestTable],['Most tables cleared',profile.deepest],['Runs started',profile.runs],['Runs won',profile.wins],['Balls potted',profile.pots],['Biggest multi-pot',profile.multi],['Shots taken',profile.shots],['Bounties paid',profile.bounties]];
+  const bars=stats.map(([label,value])=>'<div><strong>'+value.toLocaleString()+'</strong><small>'+label+'</small></div>').join('');
+  const runs=profile.recent.map(r=>'<tr><td>'+Bag.cases[r.kit][0]+'</td><td>'+r.status+'</td><td>'+r.clears+'</td><td>'+r.best.toLocaleString()+'</td><td>'+r.score.toLocaleString()+'</td></tr>').join('');
+  show('Saved in this browser','Personal records','<div class="statGrid">'+bars+'</div>'+
+    (runs?'<h3 class="logHead">Recent runs</h3><table class="history"><thead><tr><th>Bag</th><th>Result</th><th>Clears</th><th>Best shot</th><th>Score</th></tr></thead><tbody>'+runs+'</tbody></table>':'<p>Your first run will appear here.</p>')+act('Back','close','link'),true);
+}
+$('home').onclick=e=>{
+  const action=e.target.closest('button')?.dataset.action;
+  if(!action)return;
+  sound(560,.08,.045);
+  if(action==='continue'){
+    document.body.classList.remove('lobby');
+    lastFrame=performance.now();hud();render();
+    if(!['roll','aim'].includes(s.phase))showPhase();
+  }
+  if(action==='new')cases();
+  if(action==='collection')collection();
+  if(action==='records')records();
+  if(action==='help')help();
+  if(action==='sound'){toggleAudio();home()}
+};
 function sightArt(k){
   const lines={
     cue:'<path d="M22 68L86 35" stroke-dasharray="4 6"/><circle cx="86" cy="35" r="10" fill="#ffcb73"/><circle cx="145" cy="52" r="11" stroke="#90ffcf"/><circle cx="145" cy="52" r="2" fill="#90ffcf"/>',
@@ -1786,7 +2091,7 @@ function offersView(){
   const cards=s.offers.map((k,i)=>{
     if(!k)return '<article class="sold">'+icon('check')+' Equipped</article>';
     const [slot,name,price,desc]=items[k],old=items[s.gear[slot]];
-    const pic=slot==='core'||slot==='ball'?img(slot==='core'?0:8,k):'<div class="stick"><i></i></div>';
+    const pic=slot==='core'||slot==='ball'?img(slot==='core'?0:8,k):'<img src="'+Art.equipment({[slot]:k},slot)+'" alt="">';
     return '<article><small>'+ (slot==='ball'?'Ball upgrade':parts[slot][0])+'</small><div class="pic '+slot+'">'+pic+'</div><h3>'+name+'</h3><p>'+desc+'</p><small class="replace">'+(old?'Replaces '+old[1]:slot==='ball'?'Choose from your bag':'')+'</small>'+act((slot==='ball'?'Choose':'Equip')+' • $'+price,'buy'+i,'secondary',s.cash<price)+'</article>';
   }).join('');
   return '<div class="cards">'+cards+'</div>';
@@ -1810,7 +2115,7 @@ function shop(){
     (shopTab==='gear'?act(icon('retry')+' Reroll $'+cost,'reroll','link',s.cash<cost):'')+icon('coins')+' $'+s.cash+'</div></div>'+
     (s.route?.reward?'<p class="perk">✦ Earned '+charms[s.route.reward][0]+' · '+charms[s.route.reward][1]+'</p>':'')+
     (shopTab==='sights'?sightsView():shopTab==='bench'?workshop():offersView())+
-    '<div class="next"><div><small>Next • Table '+(s.history.length+1)+'</small><h3>'+(rule?next+' • ':'')+s.options[0].goal+' pts'+(level<5?' and up':'')+'</h3>'+(rule?'<p>'+rule+'</p>':'')+'</div>'+act('Choose rack '+icon('arrow'),'next')+'</div>',true,false);
+    '<div class="next"><div><small>Next • Table '+(s.history.length+1)+'</small><h3>'+(rule?next+' • ':'')+s.options[0].goal+' pts'+(level<5?' and up':'')+'</h3>'+(rule?'<p>'+rule+'</p>':'')+'</div>'+act('Cue case','case','link')+act('Main menu','home','link')+act('Choose rack '+icon('arrow'),'next')+'</div>',true,false);
 }
 function routes(){
   const level=(s.level+1)%6,boss=tables[level][3];
@@ -1831,20 +2136,26 @@ function choose(i){
 }
 function end(){
   const won=s.phase==='won';
-  const best=Math.max(read(key+'-best')||0,s.total);store(key+'-best',best);
+  const best=Math.max(profile.best,s.total);store(key+'-best',best);
   const top=s.log?.reduce((best,r)=>!best||r.points>best.points?r:best,null);
   const highlight=top?.points>0?'<div class="highlight"><small>Best shot · '+top.name+'</small><div>'+top.ids.map(id=>img(id)).join('')+'<strong>+'+top.points.toLocaleString()+'</strong></div></div>':'';
   show('Table '+round()+' · '+s.challenges+' bounties · '+s.shatters+' shattered',won?'Hall champion':'Run over',
     '<p>'+(won?'You beat all six tables.':s.level===2&&!s.balls.find(b=>b.id===8).out?'Blackout required sinking the 8 ball.':s.shots?'You ran out of balls.':'You ran out of shots.')+'</p>'+
     '<div class="recap"><b>'+s.score+' / '+Rules.target(s)+'</b>Table score<b>'+s.total.toLocaleString()+'</b>Run total • Best '+best.toLocaleString()+'</div>'+highlight+
     (won?'<p>Keep your bag and gear for six harder tables.</p>'+act('Continue into Encore','encore'):'')+
-    '<div class="endActions">'+act('Shot history','log','secondary')+act('New run','restart',won?'secondary':'primary')+'</div>',false,false);
+    '<div class="endActions">'+act('Shot history','log','secondary')+act('New run','restart',won?'secondary':'primary')+'</div>'+act('Main menu','home','link'),false,false);
 }
 modal.addEventListener('cancel',e=>{e.preventDefault();close()});
 modal.onclick=e=>{
   const action=e.target.closest('button')?.dataset.action;if(!action)return;
   sound(470,.06,.035,680);
   const [op,arg,num]=action.split('-');
+  if(action==='home')return home();
+  if(action==='case')return gear();
+  if(action==='collection')return collection();
+  if(op==='filter')return collection(arg);
+  if(action==='retryRun')return show('Restart · '+Bag.cases[s.kit][0],'Start over?',
+    '<p>Deal a fresh rack with this starter bag. Your collection and records stay saved. Your current score, equipment and cash reset.</p><div class="endActions">'+act('Cancel','pause','secondary')+act('Restart run','kit-'+s.kit)+'</div>');
   if(op==='select'||op==='inspect'){
     inspect=+arg;
     if(op==='select'&&Bag.canEdit(s)){
@@ -1887,6 +2198,7 @@ modal.onclick=e=>{
   if(action==='next')return routes();
   if(op==='kit'||action.startsWith('path')){
     clearTimeout(resumeTimer);
+    document.body.classList.remove('lobby');shot=null;acc=0;
     const route=op==='kit'?null:s.options[Number(action.at(-1))];
     if(op==='kit')s=Rules.create(arg);else s.level=(s.level+1)%6;
     modal.close();document.activeElement.blur();newTable(route);return;
@@ -1904,8 +2216,12 @@ $('audio').onclick=toggleAudio;$('pauseBtn').onclick=pause;$('how').onclick=help
 $('conditions').onclick=conditions;$('journal').onclick=journal;
 $('bagBtn').onclick=openBag;
 audioButton();
-if(!s.balls)newTable();
-else{angle=s.angle;hud();if(legacy)save();Art.draw(s,s.phase==='aim'?angle:null,0,[],performance.now());if(s.phase!=='aim')showPhase();}
+const sign=$('brand').cloneNode(true);
+sign.removeAttribute('id');$('sign').append(sign);
+$('home').insertAdjacentHTML('beforeend','<div class="decor" aria-hidden="true">'+[2,12,8,1].map(id=>img(id)).join('')+'</div>');
+Art.cover();
+if(s.balls){angle=s.angle;hud();Art.draw(s,s.phase==='aim'?angle:null,0,[],performance.now())}
+home();
 })();
 </script>
 </body>

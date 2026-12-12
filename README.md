@@ -6,18 +6,28 @@ Draft a bag of billiard balls, pull off trick shots and build a cue that can bea
 
 For offline play, [download Pocket Rogue.html](https://github.com/lukehart54/pocket-rogue/raw/HEAD/Pocket%20Rogue.html) and open it in a modern browser. Saves stay in the browser where you play. The online and offline versions keep separate saves.
 
+![Pocket Rogue main menu](title.png)
+
+## Main menu and progress
+
+Choose **New run** to pick a starter bag, or **Continue** to resume the current run. During play, use the pause button or Esc to return to the main menu or restart with the same starter bag. Restarting deals a fresh rack and resets that run's score, equipment and cash.
+
+**Collection** tracks 41 discoveries across runs, including cue parts, ball finishes, shot sights, charms and special balls. Replacing gear or removing a ball does not erase its discovery. **Records** shows personal bests, lifetime totals and the twelve most recent runs. Progress is local to this browser. Earlier saves can restore the old best score and discoveries identifiable from the saved run.
+
+Open **Cue case** on the scoreboard or in the Pro Shop to inspect the assembled cue, its four equipped parts, active sights, charms and ball finishes.
+
 ![Opening table](preview.png)
 
 ## Your first shot
 
-A fresh game starts with the Glass House bag. The glass ball is already lined up for the upper right pocket. Leave the mouse outside the felt, hold Space to about **40%** and release. That earns 300 points and the Soft Touch bounty. A high-speed collision shatters the glass and costs one extra shot. The ball is gone for that table and remains in your bag for later draws.
+Choose **Glass House** for your first run. The glass ball is lined up for the upper right pocket. Leave the mouse outside the felt, hold Space to about **40%** and release. That earns 300 points and the Soft Touch bounty. A high-speed collision shatters the glass and costs one extra shot. The ball is gone for that table and remains in your bag for later draws.
 
 - **Mouse** — Move over the felt to aim. Hold left click to charge. Slide horizontally to lock and adjust power. Release to shoot. Esc cancels.
 - **Keyboard** — Aim with the arrows. Hold Space to charge. Tap Left or Right while holding Space to switch to manual power adjustment. Shift makes arrow changes smaller. Esc pauses between shots. B opens the ball bag.
 - **Touch** — Drag on the felt to aim. Hold Power to charge, slide to fine-tune, and release.
 - **Spin** — Draw (Z) pulls back on contact, Center (X) rolls naturally, and Follow (C) pushes forward. Spin stays selected for the rack.
 
-From Pause, select **New run · Pick a bag** to try Rail Club or Night Shift. Choosing a starter resets the current run. Rail Club starts with Ricochet and rewards bank shots. Night Shift starts with Gyro and rewards spin.
+From the main menu, select **New run** to try Rail Club or Night Shift. Choosing a starter resets the current run. Rail Club starts with Ricochet and rewards bank shots. Night Shift starts with Gyro and rewards spin.
 
 ## Build the bag
 
@@ -91,6 +101,7 @@ After table six, start fresh or choose **Encore**. Encore carries the entire bui
 Open index.html for the editable version. Scripts are local with no external dependencies.
 
 - bag.js handles draws, starters, special balls, straights, bounties and shop management.
+- career.js tracks discoveries, personal records and recent runs.
 - pool.js handles physics, rack formations and shot forecasts.
 - rules.js holds targets, scoring, gear, charms, and routes.
 - art.js paints the table, balls, cue, sight overlays and effects.
