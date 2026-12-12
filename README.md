@@ -26,7 +26,8 @@ Choose **Rookie**, then **Glass House**. Claim your free pack, shop if you like 
 
 - **Mouse** — Move over the felt to aim. Hold left click to charge. Slide horizontally to lock and adjust power. Release to shoot. Esc cancels.
 - **Keyboard** — Aim with the arrows. Hold Space to charge. Tap Left or Right while holding Space to switch to manual power adjustment. Shift makes arrow changes smaller. Esc pauses between shots. B opens the ball bag.
-- **Touch** — Drag on the felt to aim. Hold Power to charge, slide to fine-tune, and release.
+- **Phone** — Drag on the felt to aim. A magnifier shows the area under your finger. Swipe the Fine aim strip or tap its arrows for 0.1° steps. Set the Power slider and tap Shoot. Power stays set for the table, including when you rotate the phone. Equipped predictions follow the slider. In landscape, open Pause to see table rules, your cue and shot history.
+- **Larger touchscreens** — Drag on the felt to aim. Hold Power to charge, slide to fine-tune, and release.
 - **Spin** — Draw (Z) pulls back on contact, Center (X) rolls naturally, and Follow (C) pushes forward. Spin stays selected for the rack.
 
 From the main menu, select **New run** to try Rail Club or Night Shift. Choosing a starter resets the current run. Rail Club starts with Ricochet and rewards bank shots. Night Shift starts with Gyro and rewards spin.
@@ -115,6 +116,6 @@ Open index.html for the editable version. Scripts are local with no external dep
 - rules.js holds targets, scoring, gear, charms, and routes.
 - art.js paints the table, balls, cue, sight overlays and effects.
 - game.js handles controls, saves, menus and feedback.
-- index.html, style.css and club.css define the layout and branding.
+- index.html, style.css, club.css and phone.css define the layout and branding.
 
 Run `node test.js` to exercise game rules and physics. Run `node build.js` to regenerate the portable HTML after changes.

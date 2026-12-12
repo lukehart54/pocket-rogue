@@ -139,12 +139,15 @@ function hint(){
   const safe=s.active.includes('red')?(s.gear.shaft==='rocket'?7:14):s.gear.shaft==='rocket'?33:45;
   $('powerBtn').style.setProperty('--safe',safe+'%');
   $('powerBtn').classList.toggle('glass',glass);
-  const html=s.sights.includes('blind')&&!placement?'Blind Faith · ×1.75 · Guides off':placement?(placement==='white'?'Tap open felt to place the cue ball':'Tap a ball to remove it')+' · Esc cancels':charging!==null?(glass?'Glass · Hard impact costs 1 shot':charging==='key'?'← → adjust · Release to shoot':adjustment?.locked?'Slide to adjust · Release to shoot':'Slide ↔ to fine-tune power'):
+  if(phone())syncPhone();
+  const html=s.sights.includes('blind')&&!placement?'Blind Faith · ×1.75 · Guides off':placement?(placement==='white'?'Tap open felt to place the cue ball':'Tap a ball to remove it')+(phone()?'':' · Esc cancels'):charging!==null?(glass?'Glass · Hard impact costs 1 shot':charging==='key'?'← → adjust · Release to shoot':adjustment?.locked?'Slide to adjust · Release to shoot':'Slide ↔ to fine-tune power'):
     s.phase==='roll'?'Shot in play…':hazard?img(hazard)+riskLabel(hazard):
+    glass&&phone()?img(12)+'Glass · '+(dial>safe?'High power · Shatter risk':'Try '+Math.min(40,safe)+'% power')+' · 300 pts':
     glass?img(12)+'Glass · '+(touch?'Hold Power':'Hold')+' to '+(s.level||s.lap?safe:Math.min(40,safe))+'% · 300 pts':
     Bag.linkValue(s,id)?img(id)+'Straight · +'+Bag.linkValue(s,id)+' base':
     s.level===2&&!sealOpen()?icon('skull')+'Sink the 8 and beat the target':
     Bag.types[id]?img(id)+Bag.name(id)+' · '+(id===23&&s.revived?'Final life':shortEffect[id]):
+    phone()?'Drag on felt to aim · Slide to fine-tune':
     touch?'Drag to aim · Hold Power and release':
     icon('mouse')+'Aim · Hold to charge · Release';
   if($('hint').dataset.last!==html){$('hint').innerHTML=html;$('hint').dataset.last=html}
@@ -158,6 +161,7 @@ function aimDefault(){
   angle=s.sights.includes('object')&&!s.sights.includes('blind')?Pool.opening(s.balls):Math.atan2(b.y-q.y,b.x-q.x);
 }
 function newTable(route=null){
+  if(phone())dial=40;
   placement=null;Club.prepare(s);s.fixedRack=false;s.first=false;
   const balls=route?.balls||Pool.rack(0);
   Rules.start(s,balls,route?{...route,balls:undefined}:null);
@@ -197,12 +201,14 @@ function frame(t){
   }
   if(modal.open||!s.balls)return;
   fx=fx.filter(f=>t-f.time<(f.hit?215:1150));
-  const forecast=charging!==null?Pool.preview(s,angle,power):null;
+  const forecast=charging!==null?Pool.preview(s,angle,power):
+    phone()&&s.phase==='aim'&&!placement?Pool.preview(s,angle,dial/100):null;
   if(forecast?.broken||forecast?.scratch){
     $('hint').textContent=forecast.broken?'Glass will shatter!':'Scratch ahead!';
     $('hint').dataset.last='';
-  }else if(charging!==null&&!$('hint').dataset.last)hint();
+  }else if((charging!==null||phone())&&!$('hint').dataset.last)hint();
   Art.draw(s,s.phase==='aim'?angle:null,power,fx,t,forecast,strokeFx);
+  if(loupePoint&&aimPointer!==null){magnify(loupePoint);loupePoint=null}
   if(fx.length||s.phase==='roll'||(charging!==null&&!adjustment?.locked&&power<1))render();
 }
 function onEvent(type,b,data){
@@ -304,15 +310,23 @@ function fire(source){
   acc=0;lastFrame=performance.now();render();
 }
 canvas.onpointermove=e=>{
+  if(phone()&&e.pointerType==='touch'){
+    if(aimPointer===e.pointerId&&canAdjust()){point(e);loupePoint=e}
+    return;
+  }
   if(!modal.open&&s.phase==='aim'&&charging===null&&(e.pointerType!=='touch'||e.buttons))point(e);
 };
 for(const el of [canvas,$('powerBtn')]){
   el.onpointerdown=e=>{
+    if(phone()&&(!e.isPrimary||steering))return;
     if(e.button===2){resetPower();return}
     if(e.button!==0||modal.open||s.phase!=='aim'||charging!==null)return;
     if(placement){if(el===canvas)place(e);else{placement=null;hint()}return}
     el.setPointerCapture(e.pointerId);
-    if(el===canvas){point(e);if(e.pointerType==='touch')return;}
+    if(el===canvas){point(e);if(e.pointerType==='touch'){
+      if(phone()){aimPointer=e.pointerId;loupePoint=e;render()}
+      return;
+    }}
     begin(e.pointerId,e.clientX);
   };
   el.addEventListener('pointermove',e=>{
@@ -326,13 +340,13 @@ for(const el of [canvas,$('powerBtn')]){
     adjustment.value=Pool.clamp(adjustment.value+delta/adjustment.span,0,1);
     adjustment.x=e.clientX;render();
   });
-  el.onpointerup=e=>{if(e.button===0)fire(e.pointerId)};
-  el.onpointercancel=el.onlostpointercapture=e=>{if(charging===e.pointerId)resetPower()};
+  el.onpointerup=e=>{if(e.pointerId===aimPointer)stopSteering();if(e.button===0)fire(e.pointerId)};
+  el.onpointercancel=el.onlostpointercapture=e=>{if(e.pointerId===aimPointer)stopSteering();if(charging===e.pointerId)resetPower()};
   el.oncontextmenu=e=>e.preventDefault();
 }
 window.addEventListener('blur',()=>{if(charging!==null)resetPower()});
 window.addEventListener('keydown',e=>{
-  if(modal.open||atHome())return;
+  if(modal.open||atHome()||e.target===$('dial'))return;
   if(e.code==='KeyB'&&!e.ctrlKey&&!e.metaKey&&!e.repeat){openBag();return}
   if(['KeyZ','KeyX','KeyC'].includes(e.code)&&!e.ctrlKey&&!e.metaKey)setSpin(['KeyZ','KeyX','KeyC'].indexOf(e.code)-1);
   if(e.key==='Escape'&&placement){placement=null;hint();return}
@@ -355,11 +369,14 @@ function act(label,id,cls='primary',disabled=false){
 }
 function show(tag,title,inside,wide=false,closable=true){
   if(charging!==null)resetPower();
+  const keepScroll=phone()&&modal.open&&((title==='The Backroom'&&modal.classList.contains('backroom'))||
+    (title==='Ball bag'&&modal.querySelector('.bagContent')))?modal.scrollTop:0;
+  if(phone())stopSteering();
   modal.className=wide?'wide':'';
   modal.innerHTML=(closable?act(icon('close'),'close','x'):'')+'<div class="kicker">'+tag+'</div><h2 id="heading">'+title+'</h2>'+inside;
   if(!modal.open)modal.showModal();
   const x=modal.querySelector('.x');if(x)x.setAttribute('aria-label','Close');
-  modal.scrollTop=0;
+  modal.scrollTop=keepScroll;
 }
 function close(){
   if(atHome()){modal.close();return}
@@ -374,7 +391,7 @@ function showPhase(){
 function pause(){
   if(!['aim','roll'].includes(s.phase))return showPhase();
   show(Bag.cases[s.kit][0]+' · Table '+round(),'Game paused',
-    '<div class="stack">'+act('Resume','close')+act('Main menu','home','secondary')+act('Restart run','retryRun','secondary')+act('How to play','help','secondary')+act('Sound '+(muted?'off':'on'),'audio','link')+'</div>');
+    '<div class="stack">'+act('Resume','close')+(phone()?act('Table rules','phoneRules','secondary')+act('Cue workshop','case','secondary')+act('Shot history','log','secondary'):'')+act('Main menu','home','secondary')+act('Restart run','retryRun','secondary')+act('How to play','help','secondary')+act('Sound '+(muted?'off':'on'),'audio','link')+'</div>');
 }
 const charmRow=k=>'<p class="perk"><b>✦ '+charms[k][0]+'</b> · '+charms[k][1]+'</p>';
 function journal(){
@@ -404,8 +421,8 @@ function help(){
   show('Pocket Rogue','How to play',
     '<div class="copy"><h3>The Backroom</h3><p>Pick a player and bag, then visit the shop before the break. Reserve one item, open packs and choose a route. Bank $5 to earn $1 per clear, up to $5. Find finance and sell equipment under Services.</p><h3>Chalk and calls</h3><p>Open Chalk to apply an effect to your next shot. Call a ball and pocket before shooting to risk $1 for a payout. Mint rings mark your call.</p><h3>Build a ball bag</h3><p>Draw seven balls each table. Open Ball bag (B) to inspect them. Before shooting, redraw up to three or swap two positions. The first redraw is free, then $2 and $3. One swap is free. Required balls are reserved.</p>'+
     '<h3>Beat six tables</h3><p>Meet each target before you run out of shots or balls. Blackout also requires the 8. Win to unlock Encore with your current build and higher targets.</p>'+
-    '<h3>Line up a shot</h3><p>Move the mouse to aim. Hold the left button to build power, then release. Press Esc to cancel. On touch, drag on the felt to aim, then hold and release Power.</p>'+
-    '<p>Slide horizontally while holding to pause charging and fine-tune power. Glass pays 300 but shatters on a hard collision, costing an extra shot. Try 40% for the opening pot. Broken glass returns to your bag next table.</p>'+
+    '<h3>Line up a shot</h3><p>'+(phone()?'Drag on the felt to aim. The magnifier shows what’s under your finger. Slide Fine aim or tap its arrows to adjust by 0.1°. Set Power, then tap Shoot. Turn sideways for a larger table.':'Move the mouse to aim. Hold the left button to build power, then release. Press Esc to cancel. On touch, drag on the felt to aim, then hold and release Power.')+'</p>'+
+    '<p>'+(phone()?'Your power stays set between shots. ':'Slide horizontally while holding to pause charging and fine-tune power. ')+'Glass pays 300 but shatters on a hard collision, costing an extra shot. Try 40% for the opening pot. Broken glass returns to your bag next table.</p>'+
     '<h3>Unlock predictions</h3><p>Start with a short aim line. Open Oracle or Occult packs to fit one perception at a time. Find a second slot at Services. Blue Chalk gives a one-shot preview. Tracer also helps align shots. Shift bypasses alignment.</p>'+
     '<h3>Control the cue ball</h3><p>Draw (Z) pulls back on impact. Center (X) gives a natural roll. Follow (C) pushes forward. Spin stays selected until the next table.</p>'+
     '<h3>Play the table</h3><p>The gold star moves clockwise after each shot. Pot any scoring ball there for +75 base points. Tap the star panel for the bounty and hazard rules. Touching a hazard is safe.</p>'+
@@ -842,6 +859,7 @@ modal.onclick=e=>{
   const [op,arg,num]=action.split('-');
   if(action==='home')return home();
   if(hallAction(op,arg,num,action))return;
+  if(action==='phoneRules')return conditions();
   if(action==='case')return gear();
   if(action==='collection')return collection();
   if(op==='filter')return collection(arg);
@@ -901,6 +919,97 @@ audioButton();
 const sign=$('brand').cloneNode(true);
 sign.removeAttribute('id');$('sign').append(sign);
 $('home').insertAdjacentHTML('beforeend','<div class="decor" aria-hidden="true">'+[2,12,8,1].map(id=>img(id)).join('')+'</div>');
+// Phones set strength independently of aiming. Mouse and keyboard keep the charge/release path.
+const compact=matchMedia('(pointer: coarse) and (max-width: 760px), (pointer: coarse) and (max-height: 540px)');
+const phone=()=>compact.matches;
+let dial=40,steering=null,pressTimer,aimPointer=null,scope,loupePoint=null;
+function setPhoneLayout(){
+  document.body.classList.toggle('phone',phone());
+  if(phone()&&!$('fine')){
+    canvas.setAttribute('aria-label','Pool table. Drag to aim, set shot power, then tap Shoot.');
+    document.querySelector('.controls').insertAdjacentHTML('beforeend',`
+      <div class="handset" id="fine">
+        <button type="button" data-turn="-1" aria-label="Aim counterclockwise">‹</button>
+        <div id="wheel"><span>Fine aim</span><i></i></div>
+        <button type="button" data-turn="1" aria-label="Aim clockwise">›</button>
+      </div>
+      <label class="handset" id="strength"><span>Power <b id="reading">40%</b></span>
+        <input type="range" aria-label="Shot power" min="0" max="100" step="1" value="40" id="dial">
+      </label>
+      <button type="button" class="handset" id="strike">Shoot</button>`);
+    scope=document.createElement('canvas');
+    scope.className='handset';scope.id='scope';scope.width=scope.height=232;scope.hidden=true;
+    scope.setAttribute('aria-hidden','true');document.querySelector('.board').append(scope);
+    const track=$('fine');
+    track.onpointerdown=e=>{
+      if(steering||!canAdjust()||!e.isPrimary)return;
+      e.preventDefault();track.setPointerCapture(e.pointerId);
+      const direction=Number(e.target.closest('button')?.dataset.turn)||0;
+      steering={id:e.pointerId,x:e.clientX,direction,origin:angle};
+      if(direction){
+        nudge(direction);
+        pressTimer=setTimeout(function repeatStep(){
+          if(steering&&canAdjust()){nudge(direction);pressTimer=setTimeout(repeatStep,65)}
+        },300);
+      }
+    };
+    track.onpointermove=e=>{
+      if(!canAdjust()||e.pointerId!==steering?.id||steering.direction)return;
+      const delta=e.clientX-steering.x;
+      angle=steering.origin+delta*.00065;
+      track.style.setProperty('--shift',delta+'px');hint();render();
+    };
+    track.onpointerup=track.onpointercancel=track.onlostpointercapture=e=>{if(e.pointerId===steering?.id)stopSteering()};
+    track.onclick=e=>{if(e.detail===0&&e.target.dataset.turn&&canAdjust())nudge(Number(e.target.dataset.turn))};
+    $('dial').oninput=e=>{
+      dial=Number(e.target.value);hint();render();
+    };
+    $('strike').onclick=()=>{
+      if(placement){placement=null;hint();render();return}
+      if(!canAdjust()||steering||aimPointer!==null)return;
+      charging='mobile';power=dial/100;fire('mobile');
+    };
+    for(const el of [canvas,track,$('dial')])el.addEventListener('contextmenu',e=>{if(phone())e.preventDefault()});
+  }
+  if(s.balls&&phone())syncPhone();
+}
+function canAdjust(){return phone()&&s.phase==='aim'&&!placement&&!modal.open&&!atHome()&&charging===null}
+function nudge(dir){
+  angle+=dir*Math.PI/1800;
+  hint();render();
+}
+function stopSteering(){
+  clearTimeout(pressTimer);steering=null;aimPointer=null;loupePoint=null;
+  if(scope)scope.hidden=true;
+}
+function syncPhone(){
+  const locked=s.phase!=='aim'||charging!==null;
+  $('strike').disabled=locked;
+  $('strike').textContent=placement?'Cancel':s.phase==='roll'?'Rolling…':'Shoot';
+  $('dial').disabled=locked||!!placement;
+  $('dial').value=dial;
+  $('reading').textContent=dial+'%';
+  $('strength').style.setProperty('--fill',dial+'%');
+  $('strength').classList.toggle('risk',$('powerBtn').classList.contains('glass')&&dial>parseFloat($('powerBtn').style.getPropertyValue('--safe')));
+  $('fine').classList.toggle('inactive',locked||!!placement);
+}
+// An offset crop of the visible table only. No extra prediction data.
+function magnify(e){
+  const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+  if(x<0||y<0||x>rect.width||y>rect.height){scope.hidden=true;return}
+  const u=canvas.width/rect.width,span=46*u;
+  scope.hidden=false;
+  scope.style.left=(x>rect.width/2?8:rect.width-106)+'px';
+  scope.style.top=(y>rect.height/2?5:rect.height-103)+'px';
+  const c=scope.getContext('2d');
+  c.fillStyle='#081a15';c.fillRect(0,0,232,232);
+  c.drawImage(canvas,x*u-span/2,y*u-span/2,span,span,0,0,232,232);
+  c.beginPath();c.arc(116,116,9,0,2*Math.PI);c.lineWidth=3;c.strokeStyle='white';c.stroke();
+}
+compact.addEventListener('change',()=>{stopSteering();setPhoneLayout();if(s.balls){hint();render()}});
+window.addEventListener('blur',stopSteering);
+window.addEventListener('orientationchange',stopSteering);
+setPhoneLayout();
 Art.cover();
 if(s.balls){angle=s.angle;hud();Art.draw(s,s.phase==='aim'?angle:null,0,[],performance.now())}
 home();

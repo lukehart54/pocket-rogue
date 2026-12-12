@@ -1,0 +1,311 @@
+/* Applied only to compact touch devices. Desktop keeps the original HUD and inputs. */
+.handset{display:none}
+.phone{
+  --top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
+  --left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);
+  --room:calc(100dvh - var(--top) - var(--bottom));
+  --border:1px solid #a888506e;
+  --enamel:linear-gradient(#1c382e,#10251e);
+  min-height:100dvh;grid-template-columns:minmax(0,1fr);padding:var(--top) var(--right) var(--bottom) var(--left);
+  -webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;overscroll-behavior:none
+}
+.phone main{width:100%;margin:0;min-width:0}
+.phone header,.phone nav,.phone .play,.phone aside,.phone .scoreboard,.phone .controls{display:contents}
+.phone #brand,.phone #route,.phone .scoreboard:before,.phone .scoreboard:after,.phone .stageLabel i,.phone .mult .ico,.phone #how,.phone #audio,.phone #powerBtn{display:none}
+.phone .feltroom{display:grid;align-items:center;margin:auto;position:relative;max-width:100%;touch-action:manipulation}
+.phone .feltroom>*{min-width:0}
+.phone .board{margin:0;align-self:center;min-width:0;filter:drop-shadow(0 4px 5px #0008)}
+.phone #scope:not([hidden]){display:block;position:absolute;width:98px;height:98px;pointer-events:none;border-radius:100%;border:2px solid #ffdf98;box-shadow:0 3px 10px #0008;background:#091914}
+.phone #game{touch-action:none}
+.phone .stage{text-align:left;line-height:1}
+.phone .stageLabel{justify-content:start}
+.phone .eyebrow,.phone #journal span{font:bold 10px Arial,sans-serif;letter-spacing:.11em;color:#e7c28a}
+.phone #title,.phone #title.long{font:normal clamp(17px,5vw,23px)/1.1 Georgia,serif;letter-spacing:-.03em;text-transform:none;margin:3px 0 0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.phone #journal,.phone .cash,.phone #pauseBtn{justify-self:center;min-width:0;height:40px;background:none;border:0;box-shadow:none;padding:0;margin:0;gap:3px}
+.phone #journal strong,.phone .cash{font:bold 16px Georgia}
+.phone #pauseBtn{border:1px solid #ba945c;border-radius:50%;width:40px;font-size:14px}
+.phone .score,.phone .shots,.phone .mult{border:0;background:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:2px;justify-content:center}
+.phone .numbers{margin:0;font:bold 20px Georgia;gap:5px;justify-content:space-between}
+.phone #score,.phone #score.huge{font:bold 23px/1.1 Georgia;color:#a3fcd6;text-shadow:0 0 9px #62ecc44f}
+.phone #score i,.phone #score.huge i{background:none;width:auto;font:inherit;box-shadow:none;display:inline-block;border:0;margin:0}
+.phone #score i:after,.phone #target:before{display:none}
+.phone #target{font:normal 19px Georgia;color:#ffdfa3}
+.phone .bar{height:5px}
+.phone #left{font:bold 17px Georgia}
+.phone #shots{gap:4px;margin:2px 0}
+.phone #shots i{aspect-ratio:1;height:auto;border-radius:50%;transform:none;max-width:14px;background:radial-gradient(circle at 33% 32%,#fffdf0,#ffe2a8 45%,#976137)}
+.phone #shots i.used{background:#06110c;border:1px solid #8c7048}
+.phone .mult{text-align:center;align-items:center}
+.phone #mult{margin:0;font:bold italic 22px Georgia;color:#ff9774}
+.phone #bagBtn,.phone #gearBtn,.phone #tools,.phone #callBtn,.phone #spin,.phone #fine,.phone #strength,.phone #conditions{
+  display:flex;align-items:center;justify-content:center;background:var(--enamel);border:var(--border);border-radius:10px;min-width:0;
+  font:600 13px 'Trebuchet MS',Arial,sans-serif;padding:0;margin:0;gap:4px;box-shadow:0 2px 4px #0002;color:#ffe4ad
+}
+.phone #gearBtn:before,.phone #gearBtn:after{display:none}
+.phone #conditions{background:none;box-shadow:none;border:0;min-height:32px}
+.phone #conditions span{font-size:12px;line-height:1.1;text-align:center}
+.phone #tools small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+.phone #tools .ico,.phone #gearBtn .ico{display:none}
+.phone #tools,.phone #callBtn{line-height:1.1;padding-inline:3px}
+.phone #spin{padding:2px;gap:1px;background:#071812}
+.phone #spin button{height:100%;flex:1;flex-direction:column;gap:2px;padding:0;font-size:11px;border-radius:8px}
+.phone #spin i{width:16px;height:16px}
+.phone #fine{touch-action:none;gap:0;background:#091d16;color:#ecd8ad}
+.phone #fine.inactive{opacity:.42}
+.phone #fine button{font:28px/1 Georgia;color:#ffda86;height:100%;width:48px;touch-action:none;flex:none}
+.phone #fine button:active{color:white;background:#e7bc5233}
+.phone #wheel{flex:1;position:relative;text-align:center;height:100%;display:grid;place-items:center;overflow:hidden;touch-action:none}
+.phone #wheel:before{content:"";position:absolute;inset:20% 0;background:repeating-linear-gradient(90deg,#9dbfa0aa 0 1px,transparent 1px 8px) center/100% 35% no-repeat,repeating-linear-gradient(90deg,#a4c5a8 0 1px,transparent 1px 40px);background-position:var(--shift,0px) center;background-size:40px 35%,40px 80%;background-repeat:repeat-x;mask-image:linear-gradient(90deg,#0003,#000 23%,#000 77%,#0003)}
+.phone #wheel span{position:relative;z-index:1;display:inline-block;color:#ffe7b5;background:#091d16;height:100%;display:grid;align-items:center;padding-inline:12px;letter-spacing:.08em;font-size:11px;text-transform:uppercase}
+.phone #strength{gap:8px;padding:0 10px;justify-content:space-between;background:#102b22}
+.phone #strength span{flex:none;text-align:center;color:#eaca96;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.phone #reading{display:block;font:700 19px Georgia;color:var(--mint);letter-spacing:0}
+.phone #dial{display:block;touch-action:none;-webkit-appearance:none;appearance:none;min-width:0;flex:1;width:100%;margin:0;height:44px;cursor:pointer;background:transparent}
+.phone #dial::-webkit-slider-runnable-track{background:linear-gradient(90deg,#63e7b0 var(--fill),#06130f var(--fill));height:10px;border-radius:7px;box-shadow:0 0 0 1px #8b784c}
+.phone #dial::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle at 35% 27%,#fffbea,#ffe4aa 52%,#b07234);border:1px solid #fbe2b3;box-shadow:0 2px 5px #000b}
+.phone #dial::-moz-range-thumb{width:24px;height:24px;background:#ffe4aa;border-radius:50%}
+.phone #dial::-moz-range-track{background:linear-gradient(90deg,#63e7b0 var(--fill),#06130f var(--fill));height:10px;border-radius:7px}
+.phone #strength.risk{border-color:#d38055}
+.phone #strength.risk #reading{color:#ff997d}
+.phone #strike{display:flex;justify-content:center;align-items:center;color:#32200d;font:700 18px 'Trebuchet MS',sans-serif;background:linear-gradient(#ffeaad,#e6a441);border:1px solid #ffdf95;border-radius:11px;box-shadow:0 3px 0 #915b24,0 4px 10px #0006;touch-action:manipulation}
+.phone #strike:active{transform:translateY(2px);box-shadow:none}
+.phone #hint,.phone #toast:not(:empty){width:100%;position:static;transform:none;justify-content:center;align-items:center;margin:0;text-align:center;font-size:12px;line-height:1.12;min-height:0;padding:0;white-space:normal;gap:5px;display:flex}
+.phone #hint img{width:22px}
+.phone #toast:empty{display:none}
+.phone #toast:not(:empty){z-index:2;background:#122b20;border-radius:6px;font-size:12px;height:100%;color:#ffdb88}
+.phone #bagBtn .tray{gap:0;width:auto;flex-shrink:0}
+.phone #bagBtn .bagName{margin-inline:3px}
+.phone #bagBtn .tray i,.phone #bagBtn .tray img{width:clamp(17px,5.5vw,24px);height:auto;aspect-ratio:1}
+.phone #bagBtn .bagName{display:block;text-align:center;font-size:10px;width:auto}
+.phone #bagBtn .bagName b{display:block;font-size:10px;letter-spacing:0}
+.phone #gearBtn img{height:14px;width:75%}
+@media (orientation:portrait){
+ .phone main{max-width:560px}
+ .phone .feltroom{
+   --gap:clamp(4px,calc((var(--room) - 605px)*.07),12px);
+   grid-template-columns:repeat(12,minmax(0,1fr));
+   grid-template-rows:44px 54px auto 32px 44px 53px 48px 45px 32px;
+   gap:var(--gap) 5px;padding:5px 9px;
+ }
+ .phone .stage{grid-area:1/1/2/6}
+ .phone #journal{grid-area:1/6/2/9}
+ .phone .cash{grid-area:1/9/2/11}
+ .phone #pauseBtn{grid-area:1/11/2/13;justify-self:end}
+ .phone .score{grid-area:2/1/3/6}
+ .phone .shots{grid-area:2/6/3/10;margin-inline:7px}
+ .phone .mult{grid-area:2/10/3/13}
+ .phone .board{grid-area:3/1/4/13;margin-inline:-8px}
+ .phone #hint,.phone #toast:not(:empty){grid-area:4/1/5/13}
+ .phone #fine{grid-area:5/1/6/13;align-self:stretch}
+ .phone #strength{grid-area:6/1/7/9;align-self:stretch}
+ .phone #strike{grid-area:6/9/7/13;align-self:stretch;margin-bottom:3px}
+ .phone #spin{grid-area:7/1/8/7;align-self:stretch}
+ .phone #tools{grid-area:7/7/8/10;align-self:stretch}
+ .phone #callBtn{grid-area:7/10/8/13;align-self:stretch}
+ .phone #bagBtn{grid-area:8/1/9/9;align-self:stretch}
+ .phone #gearBtn{grid-area:8/9/9/13;flex-direction:column;align-self:stretch;font-size:11px}
+ .phone #conditions{grid-area:9/1/10/13}
+ .phone #home{height:var(--room);min-height:0;aspect-ratio:auto}
+ .phone .decor{display:none}
+ @media (min-height:730px) and (max-aspect-ratio: 11/20){
+   .phone .decor{display:block}
+   .phone .decor img:first-child{width:12cqw;top:8%;left:10%}
+   .phone .decor img:nth-child(2){top:10%;width:10cqw;right:11%}
+   .phone .decor img:nth-child(3){width:15cqw;bottom:7%;right:12%}
+   .phone .decor img:last-child{width:11cqw;bottom:10%;left:12%}
+ }
+ .phone .homeContent{width:min(90vw,46dvh);gap:clamp(7px,1.8dvh,16px)}
+ .phone #sign{width:min(86vw,47dvh)}
+ .phone #mainActions{width:100%;gap:8px;margin-top:1.5dvh}
+ .phone #mainActions button{min-height:clamp(40px,6.4dvh,54px);font-size:clamp(12px,3.6vw,16px)}
+ .phone #mainActions .homePlay{min-height:clamp(44px,7.4dvh,64px);font-size:clamp(20px,3.6dvh,28px)}
+ .phone .homePlay small{font-size:12px}
+}
+@media (orientation:portrait) and (max-height:704px){
+ .phone .feltroom{grid-template-rows:41px 46px auto 28px 41px 48px 45px 40px 28px;row-gap:3px}
+ .phone #conditions{min-height:26px}
+}
+@media (orientation:portrait) and (max-height:615px){
+ .phone .feltroom{grid-template-rows:40px 44px auto 26px 40px 46px 44px 39px 0;row-gap:3px;padding-block:2px}
+ .phone #conditions{display:none}
+ .phone #score,.phone #target{font-size:16px}
+ .phone #bagBtn .bagName,.phone #bagBtn .bagName b{font-size:9px}
+ .phone #journal span,.phone .eyebrow{font-size:9px}
+}
+
+@media (orientation:landscape){
+ .phone .feltroom{
+   --height:min(calc(var(--room) - 6px),440px);
+   --side:clamp(108px,16.2vw,152px);
+   height:var(--height);max-width:calc((var(--height) - 46px)*1.8065 + 2*var(--side) + 16px);
+   padding-inline:3px;grid-template-columns:var(--side) minmax(0,1fr) var(--side);
+   grid-template-rows:repeat(6,minmax(0,1fr));gap:4px;
+ }
+ .phone .board{grid-area:1/2/6/3;justify-self:center;align-self:center;width:min(100%,calc((var(--height)*.833 - 4px)*1.8065))}
+ .phone #fine{grid-area:6/2/7/3;align-self:stretch;max-height:52px}
+ .phone #pauseBtn{grid-area:1/1/2/2;justify-self:start;width:36px;height:36px;font-size:13px}
+ .phone .cash{grid-area:1/1/2/2;justify-self:end;font-size:16px;margin-right:7px}
+ .phone .stage{grid-area:2/1/3/2;align-self:center;text-align:center}
+ .phone #title,.phone #title.long{font-size:16px;white-space:normal;line-height:1}
+ .phone .stageLabel{justify-content:center}
+ .phone .score{grid-area:3/1/4/2;padding-inline:2px}
+ .phone .score .labels{display:flex}
+ .phone .score .bar{display:block;height:4px}
+ .phone .eyebrow{font-size:9px;letter-spacing:.06em}
+ .phone .score .numbers{gap:1px}
+ .phone #score,.phone #score.huge,.phone #target{font-size:17px}
+ .phone .shots{grid-area:4/1/5/2;padding-inline:4px}
+ .phone .mult{grid-area:5/1/6/2;gap:0}
+ .phone #bagBtn{grid-area:6/1/7/2;align-self:stretch;flex-direction:column;gap:1px}
+ .phone #bagBtn .tray{width:auto}
+ .phone #bagBtn .tray i,.phone #bagBtn .tray img{width:clamp(14px,1.9vw,20px)}
+ .phone .bagName b{display:none!important}
+ .phone #hint,.phone #toast:not(:empty){grid-area:1/3/2/4;font-size:11px;line-height:1.05}
+ .phone #hint img,.phone #hint svg{display:none}
+ .phone #strength{grid-area:2/3/3/4;flex-direction:column;gap:0;align-self:stretch;justify-content:center;padding:1px 6px}
+ .phone #strength span{display:flex;align-items:baseline;gap:6px;font-size:10px}
+ .phone #reading{font-size:14px}
+ .phone #dial{min-height:22px;height:27px;flex:none}
+ .phone #dial::-webkit-slider-thumb{width:22px;height:22px;margin-top:-6px}
+ .phone #strike{grid-area:3/3/4/4;align-self:stretch;margin-bottom:3px}
+ .phone #spin{grid-area:4/3/5/4;align-self:stretch;justify-self:stretch}
+ .phone #spin button{font-size:10px}
+ .phone #tools{grid-area:5/3/6/4;align-self:stretch}
+ .phone #callBtn{grid-area:6/3/7/4;align-self:stretch}
+ .phone #journal,.phone #gearBtn,.phone #conditions{display:none}
+ .phone #home{width:100%;height:var(--room);aspect-ratio:auto;overflow:hidden}
+ .phone #cover{width:100%;height:auto;top:50%;transform:translateY(-50%)}
+ .phone .homeContent{gap:1.2dvh;font-size:13px}
+ .phone #sign{width:min(37vw,60dvh)}
+ .phone .strap,.phone #personal{display:none}
+ .phone #mainActions{width:min(54vw,400px);margin:0;gap:1.5dvh}
+ .phone #mainActions button{min-height:clamp(31px,11.6dvh,46px);font-size:13px}
+ .phone #mainActions .homePlay{font-size:20px}
+ .phone .homePlay small{font-size:12px}
+ .phone .homeLinks,.phone .homeTools{gap:6px}
+}
+/* Respect the live Safari viewport, including the home indicator and notch. */
+.phone dialog,.phone dialog.wide,.phone dialog:has(.paths),.phone dialog:has(.displayCase){
+  max-height:calc(var(--room) - 10px);max-width:calc(100vw - var(--left) - var(--right) - 10px);
+  inset:var(--top) var(--right) var(--bottom) var(--left);
+  padding:16px 12px 12px;font-size:14px;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scroll-padding-block:7px 60px;
+}
+.phone dialog.wide{width:min(940px,100vw)}
+.phone dialog .x{width:40px;height:40px;top:4px;right:4px;z-index:2}
+.phone .kicker{padding:0 22px;line-height:1.35;font-size:10px}
+.phone dialog h2{font-size:27px;margin:6px 0 12px}
+.phone .backroom .exitrow,.phone .bagContent .endActions{
+  position:sticky;bottom:-12px;z-index:3;background:linear-gradient(#132f27,#0c1f1b);
+  padding:7px 0 10px;margin-top:7px;gap:5px;box-shadow:0 -6px 12px #09171288;min-height:56px;
+}
+.phone .exitrow button,.phone .bagContent .endActions button{min-height:40px;padding:5px 7px;line-height:1.15;font-size:13px}
+.phone .exitrow .primary{width:auto;position:static;flex:1}
+.phone .exitrow .caseLink{max-width:26%}
+.phone .exitrow .caseLink img{display:none}
+.phone .clubbar{position:sticky;top:-16px;background:#103227;z-index:2;margin:0 0 8px;padding:5px 0}
+.phone .clubbar .tab{min-height:36px}
+.phone .people,.phone .trio,.phone .paths{gap:9px}
+.phone .tokens{gap:4px}
+.phone .token{min-height:58px;padding:4px 0}
+.phone .token img{width:32px}
+.phone .bagTop .mini{max-width:min(60%,245px)}
+.phone .backroom .goods .secondary,.phone .parcel .secondary{min-height:40px}
+.phone .backroom .buyline .link{min-height:36px}
+.phone .backroom .buyline{margin:0}
+.phone .backroom .product{padding:8px}
+.phone .history{font-size:.8em}
+.phone .paths .option{padding:.75em}
+.phone .paths .mini{width:min(70%,270px);margin:5px auto}
+.phone .finds,.phone .partsGrid{gap:.5em}
+@media (orientation:landscape){
+ .phone .backroom .goods,.phone .paths,.phone .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .phone .backroom .goods .product,.phone .trio article{display:flex;flex-direction:column;text-align:center}
+ .phone .backroom .goods .product:last-child{grid-column:auto}
+ .phone .backroom .goods .product .buyline{flex-direction:row}
+ .phone .backroom .product .artwork{height:38px}
+ .phone .backroom .product img{height:38px}
+ .phone .paths{grid-template-columns:1fr 1fr}
+ .phone .backroom .clubbar{position:static}
+ .phone dialog:has(.bagContent){padding-top:10px}
+ .phone .people{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .phone .person{padding:8px}
+ .phone .person strong{font-size:18px}
+ .phone .caseBalls{display:flex;justify-content:center;flex-direction:row;padding:.3em}
+ .phone .caseBalls img{width:23%}
+}
+@media (max-width:355px){
+ .phone .clubbar .tab{font-size:12px}
+ .phone .backroom .parcel,.phone .backroom .product{font-size:12px}
+ .phone .exitrow button{font-size:11px}
+ .phone .bagActions button{font-size:12px}
+ .phone .person,.phone .trio article{padding:7px}
+ .phone .statGrid{grid-template-columns:1fr 1fr}
+}
+@media (orientation:portrait) and (min-height:780px){
+ .phone .feltroom{grid-template-rows:48px 58px auto 34px 48px 61px 54px 48px 38px}
+ .phone #hint,.phone #toast:not(:empty){font-size:14px}
+ .phone #tools,.phone #callBtn{font-size:14px}
+ .phone #tools small,.phone #spin button{font-size:12px}
+ .phone #conditions span{font-size:13px}
+}
+@media (orientation:landscape) and (max-height:330px){
+ .phone #title.long{font-size:14px}
+ .phone #dial{height:23px}
+ .phone #dial::-webkit-slider-thumb{width:20px;height:20px;margin-top:-5px}
+}
+@media (orientation:portrait) and (max-width:360px){
+ .phone #bagBtn .tray i,.phone #bagBtn .tray img{width:16px}
+ .phone #journal span{font-size:9px}
+ .phone .cash{font-size:14px}
+}
+.phone .score:has(#score.huge) .numbers{gap:0}
+.phone #score.huge,.phone #score.huge i{font-size:15px}
+.phone #hint:has(+ #toast:not(:empty)){visibility:hidden}
+.phone #home:before{pointer-events:none}
+@media (orientation:landscape){
+ .phone .backroom .kicker{padding:0;margin:0;text-align:left;max-width:46%}
+ .phone .backroom h2{font-size:22px;text-align:left;margin:1px 0 9px}
+ .phone .backroom .clubbar{position:absolute;top:6px;right:14px;width:53%;background:none;gap:0}
+ .phone .backroom .clubbar .tab{padding:.35em .7em;font-size:13px}
+ .phone .backroom .notice{font-size:12px;margin-bottom:6px}
+ .phone .backroom .goods{gap:6px}
+ .phone .backroom .goods .product:has(.artwork){
+   display:grid;grid-template-columns:41px 1fr;gap:3px 6px;align-content:start;
+   grid-template-rows:auto auto 1fr auto;text-align:left
+ }
+ .phone .backroom .goods .product .artwork{grid-area:1/1/3/2}
+ .phone .backroom .goods .product small,.phone .backroom .goods .product h3{grid-column:2}
+ .phone .backroom .goods .product p{grid-column:1/-1;font-size:12px}
+ .phone .backroom .goods .product h3{font-size:16px}
+ .phone .backroom .goods .product .buyline{grid-area:4/1/5/3;gap:2px;justify-content:space-around}
+ .phone .backroom .buyline button{padding:.4em .6em}
+ .phone .backroom .exitrow,.phone .bagContent .endActions{padding-block:4px 8px;min-height:47px}
+ .phone .bagContent .endActions{justify-content:end}
+ .phone dialog:has(.bagContent) .kicker,.phone dialog:has(.paths) .kicker{display:none}
+ .phone dialog:has(.bagContent) h2,.phone dialog:has(.paths) h2{margin:1px 0 8px;font-size:21px}
+ .phone .bagTop{grid-template-columns:27% auto;gap:12px;font-size:13px}
+ .phone .bagTop .mini{max-width:100%}
+ .phone .bagTop .detail img{width:3.5em}
+ .phone .bagTop .tip{margin:4px 0}
+ .phone .bagTop .bagActions{justify-content:start}
+ .phone .bagContent .sectionName{margin:6px 0}
+ .phone .paths .option{display:grid;grid-template-columns:48% 1fr;gap:4px 8px;align-items:center}
+ .phone .paths .option>div:first-child{grid-column:1/-1}
+ .phone .paths .option h3{font-size:20px;grid-column:1/-1;margin:0}
+ .phone .paths .option .mini{grid-area:3/1/5/2;width:100%}
+ .phone .paths .option .dangers{grid-column:2;font-size:12px;flex-wrap:wrap;gap:2px;margin:0}
+ .phone .paths .option p{grid-column:2;font-size:12px;line-height:1.2;margin:0}
+ .phone .paths .option button{grid-column:1/-1;padding:5px;font-size:13px}
+ .phone .paths+.link{margin:0}
+}
+@media (orientation:landscape) and (max-width:710px){
+ .phone .backroom .clubbar{width:58%}
+ .phone .backroom .clubbar .tab{font-size:12px;padding:.35em .5em}
+ .phone .backroom .goods .product .buyline{flex-wrap:nowrap;font-size:12px}
+ .phone .backroom .goods .buyline .link{font-size:11px}
+ .phone .backroom .funds{font-size:16px}
+}
+@media (orientation:portrait) and (min-height:740px){
+ .phone .bagTop .mini{max-width:55%}
+}

@@ -606,6 +606,319 @@ dialog.wide{padding:1.2em .9em}
 #home:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 36% 14% at 30% 25%,#c9ffe527,transparent),radial-gradient(ellipse 40% 18% at 75% 55%,#cffdef1c,transparent);filter:blur(1.5em);animation:haze 12s infinite alternate ease-in-out}
 @keyframes haze{from{transform:translateY(6%);opacity:.2}to{transform:translateY(-8%);opacity:.85}}
 </style>
+<style>
+/* Applied only to compact touch devices. Desktop keeps the original HUD and inputs. */
+.handset{display:none}
+.phone{
+  --top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
+  --left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);
+  --room:calc(100dvh - var(--top) - var(--bottom));
+  --border:1px solid #a888506e;
+  --enamel:linear-gradient(#1c382e,#10251e);
+  min-height:100dvh;grid-template-columns:minmax(0,1fr);padding:var(--top) var(--right) var(--bottom) var(--left);
+  -webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;overscroll-behavior:none
+}
+.phone main{width:100%;margin:0;min-width:0}
+.phone header,.phone nav,.phone .play,.phone aside,.phone .scoreboard,.phone .controls{display:contents}
+.phone #brand,.phone #route,.phone .scoreboard:before,.phone .scoreboard:after,.phone .stageLabel i,.phone .mult .ico,.phone #how,.phone #audio,.phone #powerBtn{display:none}
+.phone .feltroom{display:grid;align-items:center;margin:auto;position:relative;max-width:100%;touch-action:manipulation}
+.phone .feltroom>*{min-width:0}
+.phone .board{margin:0;align-self:center;min-width:0;filter:drop-shadow(0 4px 5px #0008)}
+.phone #scope:not([hidden]){display:block;position:absolute;width:98px;height:98px;pointer-events:none;border-radius:100%;border:2px solid #ffdf98;box-shadow:0 3px 10px #0008;background:#091914}
+.phone #game{touch-action:none}
+.phone .stage{text-align:left;line-height:1}
+.phone .stageLabel{justify-content:start}
+.phone .eyebrow,.phone #journal span{font:bold 10px Arial,sans-serif;letter-spacing:.11em;color:#e7c28a}
+.phone #title,.phone #title.long{font:normal clamp(17px,5vw,23px)/1.1 Georgia,serif;letter-spacing:-.03em;text-transform:none;margin:3px 0 0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.phone #journal,.phone .cash,.phone #pauseBtn{justify-self:center;min-width:0;height:40px;background:none;border:0;box-shadow:none;padding:0;margin:0;gap:3px}
+.phone #journal strong,.phone .cash{font:bold 16px Georgia}
+.phone #pauseBtn{border:1px solid #ba945c;border-radius:50%;width:40px;font-size:14px}
+.phone .score,.phone .shots,.phone .mult{border:0;background:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:2px;justify-content:center}
+.phone .numbers{margin:0;font:bold 20px Georgia;gap:5px;justify-content:space-between}
+.phone #score,.phone #score.huge{font:bold 23px/1.1 Georgia;color:#a3fcd6;text-shadow:0 0 9px #62ecc44f}
+.phone #score i,.phone #score.huge i{background:none;width:auto;font:inherit;box-shadow:none;display:inline-block;border:0;margin:0}
+.phone #score i:after,.phone #target:before{display:none}
+.phone #target{font:normal 19px Georgia;color:#ffdfa3}
+.phone .bar{height:5px}
+.phone #left{font:bold 17px Georgia}
+.phone #shots{gap:4px;margin:2px 0}
+.phone #shots i{aspect-ratio:1;height:auto;border-radius:50%;transform:none;max-width:14px;background:radial-gradient(circle at 33% 32%,#fffdf0,#ffe2a8 45%,#976137)}
+.phone #shots i.used{background:#06110c;border:1px solid #8c7048}
+.phone .mult{text-align:center;align-items:center}
+.phone #mult{margin:0;font:bold italic 22px Georgia;color:#ff9774}
+.phone #bagBtn,.phone #gearBtn,.phone #tools,.phone #callBtn,.phone #spin,.phone #fine,.phone #strength,.phone #conditions{
+  display:flex;align-items:center;justify-content:center;background:var(--enamel);border:var(--border);border-radius:10px;min-width:0;
+  font:600 13px 'Trebuchet MS',Arial,sans-serif;padding:0;margin:0;gap:4px;box-shadow:0 2px 4px #0002;color:#ffe4ad
+}
+.phone #gearBtn:before,.phone #gearBtn:after{display:none}
+.phone #conditions{background:none;box-shadow:none;border:0;min-height:32px}
+.phone #conditions span{font-size:12px;line-height:1.1;text-align:center}
+.phone #tools small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+.phone #tools .ico,.phone #gearBtn .ico{display:none}
+.phone #tools,.phone #callBtn{line-height:1.1;padding-inline:3px}
+.phone #spin{padding:2px;gap:1px;background:#071812}
+.phone #spin button{height:100%;flex:1;flex-direction:column;gap:2px;padding:0;font-size:11px;border-radius:8px}
+.phone #spin i{width:16px;height:16px}
+.phone #fine{touch-action:none;gap:0;background:#091d16;color:#ecd8ad}
+.phone #fine.inactive{opacity:.42}
+.phone #fine button{font:28px/1 Georgia;color:#ffda86;height:100%;width:48px;touch-action:none;flex:none}
+.phone #fine button:active{color:white;background:#e7bc5233}
+.phone #wheel{flex:1;position:relative;text-align:center;height:100%;display:grid;place-items:center;overflow:hidden;touch-action:none}
+.phone #wheel:before{content:"";position:absolute;inset:20% 0;background:repeating-linear-gradient(90deg,#9dbfa0aa 0 1px,transparent 1px 8px) center/100% 35% no-repeat,repeating-linear-gradient(90deg,#a4c5a8 0 1px,transparent 1px 40px);background-position:var(--shift,0px) center;background-size:40px 35%,40px 80%;background-repeat:repeat-x;mask-image:linear-gradient(90deg,#0003,#000 23%,#000 77%,#0003)}
+.phone #wheel span{position:relative;z-index:1;display:inline-block;color:#ffe7b5;background:#091d16;height:100%;display:grid;align-items:center;padding-inline:12px;letter-spacing:.08em;font-size:11px;text-transform:uppercase}
+.phone #strength{gap:8px;padding:0 10px;justify-content:space-between;background:#102b22}
+.phone #strength span{flex:none;text-align:center;color:#eaca96;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.phone #reading{display:block;font:700 19px Georgia;color:var(--mint);letter-spacing:0}
+.phone #dial{display:block;touch-action:none;-webkit-appearance:none;appearance:none;min-width:0;flex:1;width:100%;margin:0;height:44px;cursor:pointer;background:transparent}
+.phone #dial::-webkit-slider-runnable-track{background:linear-gradient(90deg,#63e7b0 var(--fill),#06130f var(--fill));height:10px;border-radius:7px;box-shadow:0 0 0 1px #8b784c}
+.phone #dial::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle at 35% 27%,#fffbea,#ffe4aa 52%,#b07234);border:1px solid #fbe2b3;box-shadow:0 2px 5px #000b}
+.phone #dial::-moz-range-thumb{width:24px;height:24px;background:#ffe4aa;border-radius:50%}
+.phone #dial::-moz-range-track{background:linear-gradient(90deg,#63e7b0 var(--fill),#06130f var(--fill));height:10px;border-radius:7px}
+.phone #strength.risk{border-color:#d38055}
+.phone #strength.risk #reading{color:#ff997d}
+.phone #strike{display:flex;justify-content:center;align-items:center;color:#32200d;font:700 18px 'Trebuchet MS',sans-serif;background:linear-gradient(#ffeaad,#e6a441);border:1px solid #ffdf95;border-radius:11px;box-shadow:0 3px 0 #915b24,0 4px 10px #0006;touch-action:manipulation}
+.phone #strike:active{transform:translateY(2px);box-shadow:none}
+.phone #hint,.phone #toast:not(:empty){width:100%;position:static;transform:none;justify-content:center;align-items:center;margin:0;text-align:center;font-size:12px;line-height:1.12;min-height:0;padding:0;white-space:normal;gap:5px;display:flex}
+.phone #hint img{width:22px}
+.phone #toast:empty{display:none}
+.phone #toast:not(:empty){z-index:2;background:#122b20;border-radius:6px;font-size:12px;height:100%;color:#ffdb88}
+.phone #bagBtn .tray{gap:0;width:auto;flex-shrink:0}
+.phone #bagBtn .bagName{margin-inline:3px}
+.phone #bagBtn .tray i,.phone #bagBtn .tray img{width:clamp(17px,5.5vw,24px);height:auto;aspect-ratio:1}
+.phone #bagBtn .bagName{display:block;text-align:center;font-size:10px;width:auto}
+.phone #bagBtn .bagName b{display:block;font-size:10px;letter-spacing:0}
+.phone #gearBtn img{height:14px;width:75%}
+@media (orientation:portrait){
+ .phone main{max-width:560px}
+ .phone .feltroom{
+   --gap:clamp(4px,calc((var(--room) - 605px)*.07),12px);
+   grid-template-columns:repeat(12,minmax(0,1fr));
+   grid-template-rows:44px 54px auto 32px 44px 53px 48px 45px 32px;
+   gap:var(--gap) 5px;padding:5px 9px;
+ }
+ .phone .stage{grid-area:1/1/2/6}
+ .phone #journal{grid-area:1/6/2/9}
+ .phone .cash{grid-area:1/9/2/11}
+ .phone #pauseBtn{grid-area:1/11/2/13;justify-self:end}
+ .phone .score{grid-area:2/1/3/6}
+ .phone .shots{grid-area:2/6/3/10;margin-inline:7px}
+ .phone .mult{grid-area:2/10/3/13}
+ .phone .board{grid-area:3/1/4/13;margin-inline:-8px}
+ .phone #hint,.phone #toast:not(:empty){grid-area:4/1/5/13}
+ .phone #fine{grid-area:5/1/6/13;align-self:stretch}
+ .phone #strength{grid-area:6/1/7/9;align-self:stretch}
+ .phone #strike{grid-area:6/9/7/13;align-self:stretch;margin-bottom:3px}
+ .phone #spin{grid-area:7/1/8/7;align-self:stretch}
+ .phone #tools{grid-area:7/7/8/10;align-self:stretch}
+ .phone #callBtn{grid-area:7/10/8/13;align-self:stretch}
+ .phone #bagBtn{grid-area:8/1/9/9;align-self:stretch}
+ .phone #gearBtn{grid-area:8/9/9/13;flex-direction:column;align-self:stretch;font-size:11px}
+ .phone #conditions{grid-area:9/1/10/13}
+ .phone #home{height:var(--room);min-height:0;aspect-ratio:auto}
+ .phone .decor{display:none}
+ @media (min-height:730px) and (max-aspect-ratio: 11/20){
+   .phone .decor{display:block}
+   .phone .decor img:first-child{width:12cqw;top:8%;left:10%}
+   .phone .decor img:nth-child(2){top:10%;width:10cqw;right:11%}
+   .phone .decor img:nth-child(3){width:15cqw;bottom:7%;right:12%}
+   .phone .decor img:last-child{width:11cqw;bottom:10%;left:12%}
+ }
+ .phone .homeContent{width:min(90vw,46dvh);gap:clamp(7px,1.8dvh,16px)}
+ .phone #sign{width:min(86vw,47dvh)}
+ .phone #mainActions{width:100%;gap:8px;margin-top:1.5dvh}
+ .phone #mainActions button{min-height:clamp(40px,6.4dvh,54px);font-size:clamp(12px,3.6vw,16px)}
+ .phone #mainActions .homePlay{min-height:clamp(44px,7.4dvh,64px);font-size:clamp(20px,3.6dvh,28px)}
+ .phone .homePlay small{font-size:12px}
+}
+@media (orientation:portrait) and (max-height:704px){
+ .phone .feltroom{grid-template-rows:41px 46px auto 28px 41px 48px 45px 40px 28px;row-gap:3px}
+ .phone #conditions{min-height:26px}
+}
+@media (orientation:portrait) and (max-height:615px){
+ .phone .feltroom{grid-template-rows:40px 44px auto 26px 40px 46px 44px 39px 0;row-gap:3px;padding-block:2px}
+ .phone #conditions{display:none}
+ .phone #score,.phone #target{font-size:16px}
+ .phone #bagBtn .bagName,.phone #bagBtn .bagName b{font-size:9px}
+ .phone #journal span,.phone .eyebrow{font-size:9px}
+}
+
+@media (orientation:landscape){
+ .phone .feltroom{
+   --height:min(calc(var(--room) - 6px),440px);
+   --side:clamp(108px,16.2vw,152px);
+   height:var(--height);max-width:calc((var(--height) - 46px)*1.8065 + 2*var(--side) + 16px);
+   padding-inline:3px;grid-template-columns:var(--side) minmax(0,1fr) var(--side);
+   grid-template-rows:repeat(6,minmax(0,1fr));gap:4px;
+ }
+ .phone .board{grid-area:1/2/6/3;justify-self:center;align-self:center;width:min(100%,calc((var(--height)*.833 - 4px)*1.8065))}
+ .phone #fine{grid-area:6/2/7/3;align-self:stretch;max-height:52px}
+ .phone #pauseBtn{grid-area:1/1/2/2;justify-self:start;width:36px;height:36px;font-size:13px}
+ .phone .cash{grid-area:1/1/2/2;justify-self:end;font-size:16px;margin-right:7px}
+ .phone .stage{grid-area:2/1/3/2;align-self:center;text-align:center}
+ .phone #title,.phone #title.long{font-size:16px;white-space:normal;line-height:1}
+ .phone .stageLabel{justify-content:center}
+ .phone .score{grid-area:3/1/4/2;padding-inline:2px}
+ .phone .score .labels{display:flex}
+ .phone .score .bar{display:block;height:4px}
+ .phone .eyebrow{font-size:9px;letter-spacing:.06em}
+ .phone .score .numbers{gap:1px}
+ .phone #score,.phone #score.huge,.phone #target{font-size:17px}
+ .phone .shots{grid-area:4/1/5/2;padding-inline:4px}
+ .phone .mult{grid-area:5/1/6/2;gap:0}
+ .phone #bagBtn{grid-area:6/1/7/2;align-self:stretch;flex-direction:column;gap:1px}
+ .phone #bagBtn .tray{width:auto}
+ .phone #bagBtn .tray i,.phone #bagBtn .tray img{width:clamp(14px,1.9vw,20px)}
+ .phone .bagName b{display:none!important}
+ .phone #hint,.phone #toast:not(:empty){grid-area:1/3/2/4;font-size:11px;line-height:1.05}
+ .phone #hint img,.phone #hint svg{display:none}
+ .phone #strength{grid-area:2/3/3/4;flex-direction:column;gap:0;align-self:stretch;justify-content:center;padding:1px 6px}
+ .phone #strength span{display:flex;align-items:baseline;gap:6px;font-size:10px}
+ .phone #reading{font-size:14px}
+ .phone #dial{min-height:22px;height:27px;flex:none}
+ .phone #dial::-webkit-slider-thumb{width:22px;height:22px;margin-top:-6px}
+ .phone #strike{grid-area:3/3/4/4;align-self:stretch;margin-bottom:3px}
+ .phone #spin{grid-area:4/3/5/4;align-self:stretch;justify-self:stretch}
+ .phone #spin button{font-size:10px}
+ .phone #tools{grid-area:5/3/6/4;align-self:stretch}
+ .phone #callBtn{grid-area:6/3/7/4;align-self:stretch}
+ .phone #journal,.phone #gearBtn,.phone #conditions{display:none}
+ .phone #home{width:100%;height:var(--room);aspect-ratio:auto;overflow:hidden}
+ .phone #cover{width:100%;height:auto;top:50%;transform:translateY(-50%)}
+ .phone .homeContent{gap:1.2dvh;font-size:13px}
+ .phone #sign{width:min(37vw,60dvh)}
+ .phone .strap,.phone #personal{display:none}
+ .phone #mainActions{width:min(54vw,400px);margin:0;gap:1.5dvh}
+ .phone #mainActions button{min-height:clamp(31px,11.6dvh,46px);font-size:13px}
+ .phone #mainActions .homePlay{font-size:20px}
+ .phone .homePlay small{font-size:12px}
+ .phone .homeLinks,.phone .homeTools{gap:6px}
+}
+/* Respect the live Safari viewport, including the home indicator and notch. */
+.phone dialog,.phone dialog.wide,.phone dialog:has(.paths),.phone dialog:has(.displayCase){
+  max-height:calc(var(--room) - 10px);max-width:calc(100vw - var(--left) - var(--right) - 10px);
+  inset:var(--top) var(--right) var(--bottom) var(--left);
+  padding:16px 12px 12px;font-size:14px;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scroll-padding-block:7px 60px;
+}
+.phone dialog.wide{width:min(940px,100vw)}
+.phone dialog .x{width:40px;height:40px;top:4px;right:4px;z-index:2}
+.phone .kicker{padding:0 22px;line-height:1.35;font-size:10px}
+.phone dialog h2{font-size:27px;margin:6px 0 12px}
+.phone .backroom .exitrow,.phone .bagContent .endActions{
+  position:sticky;bottom:-12px;z-index:3;background:linear-gradient(#132f27,#0c1f1b);
+  padding:7px 0 10px;margin-top:7px;gap:5px;box-shadow:0 -6px 12px #09171288;min-height:56px;
+}
+.phone .exitrow button,.phone .bagContent .endActions button{min-height:40px;padding:5px 7px;line-height:1.15;font-size:13px}
+.phone .exitrow .primary{width:auto;position:static;flex:1}
+.phone .exitrow .caseLink{max-width:26%}
+.phone .exitrow .caseLink img{display:none}
+.phone .clubbar{position:sticky;top:-16px;background:#103227;z-index:2;margin:0 0 8px;padding:5px 0}
+.phone .clubbar .tab{min-height:36px}
+.phone .people,.phone .trio,.phone .paths{gap:9px}
+.phone .tokens{gap:4px}
+.phone .token{min-height:58px;padding:4px 0}
+.phone .token img{width:32px}
+.phone .bagTop .mini{max-width:min(60%,245px)}
+.phone .backroom .goods .secondary,.phone .parcel .secondary{min-height:40px}
+.phone .backroom .buyline .link{min-height:36px}
+.phone .backroom .buyline{margin:0}
+.phone .backroom .product{padding:8px}
+.phone .history{font-size:.8em}
+.phone .paths .option{padding:.75em}
+.phone .paths .mini{width:min(70%,270px);margin:5px auto}
+.phone .finds,.phone .partsGrid{gap:.5em}
+@media (orientation:landscape){
+ .phone .backroom .goods,.phone .paths,.phone .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .phone .backroom .goods .product,.phone .trio article{display:flex;flex-direction:column;text-align:center}
+ .phone .backroom .goods .product:last-child{grid-column:auto}
+ .phone .backroom .goods .product .buyline{flex-direction:row}
+ .phone .backroom .product .artwork{height:38px}
+ .phone .backroom .product img{height:38px}
+ .phone .paths{grid-template-columns:1fr 1fr}
+ .phone .backroom .clubbar{position:static}
+ .phone dialog:has(.bagContent){padding-top:10px}
+ .phone .people{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .phone .person{padding:8px}
+ .phone .person strong{font-size:18px}
+ .phone .caseBalls{display:flex;justify-content:center;flex-direction:row;padding:.3em}
+ .phone .caseBalls img{width:23%}
+}
+@media (max-width:355px){
+ .phone .clubbar .tab{font-size:12px}
+ .phone .backroom .parcel,.phone .backroom .product{font-size:12px}
+ .phone .exitrow button{font-size:11px}
+ .phone .bagActions button{font-size:12px}
+ .phone .person,.phone .trio article{padding:7px}
+ .phone .statGrid{grid-template-columns:1fr 1fr}
+}
+@media (orientation:portrait) and (min-height:780px){
+ .phone .feltroom{grid-template-rows:48px 58px auto 34px 48px 61px 54px 48px 38px}
+ .phone #hint,.phone #toast:not(:empty){font-size:14px}
+ .phone #tools,.phone #callBtn{font-size:14px}
+ .phone #tools small,.phone #spin button{font-size:12px}
+ .phone #conditions span{font-size:13px}
+}
+@media (orientation:landscape) and (max-height:330px){
+ .phone #title.long{font-size:14px}
+ .phone #dial{height:23px}
+ .phone #dial::-webkit-slider-thumb{width:20px;height:20px;margin-top:-5px}
+}
+@media (orientation:portrait) and (max-width:360px){
+ .phone #bagBtn .tray i,.phone #bagBtn .tray img{width:16px}
+ .phone #journal span{font-size:9px}
+ .phone .cash{font-size:14px}
+}
+.phone .score:has(#score.huge) .numbers{gap:0}
+.phone #score.huge,.phone #score.huge i{font-size:15px}
+.phone #hint:has(+ #toast:not(:empty)){visibility:hidden}
+.phone #home:before{pointer-events:none}
+@media (orientation:landscape){
+ .phone .backroom .kicker{padding:0;margin:0;text-align:left;max-width:46%}
+ .phone .backroom h2{font-size:22px;text-align:left;margin:1px 0 9px}
+ .phone .backroom .clubbar{position:absolute;top:6px;right:14px;width:53%;background:none;gap:0}
+ .phone .backroom .clubbar .tab{padding:.35em .7em;font-size:13px}
+ .phone .backroom .notice{font-size:12px;margin-bottom:6px}
+ .phone .backroom .goods{gap:6px}
+ .phone .backroom .goods .product:has(.artwork){
+   display:grid;grid-template-columns:41px 1fr;gap:3px 6px;align-content:start;
+   grid-template-rows:auto auto 1fr auto;text-align:left
+ }
+ .phone .backroom .goods .product .artwork{grid-area:1/1/3/2}
+ .phone .backroom .goods .product small,.phone .backroom .goods .product h3{grid-column:2}
+ .phone .backroom .goods .product p{grid-column:1/-1;font-size:12px}
+ .phone .backroom .goods .product h3{font-size:16px}
+ .phone .backroom .goods .product .buyline{grid-area:4/1/5/3;gap:2px;justify-content:space-around}
+ .phone .backroom .buyline button{padding:.4em .6em}
+ .phone .backroom .exitrow,.phone .bagContent .endActions{padding-block:4px 8px;min-height:47px}
+ .phone .bagContent .endActions{justify-content:end}
+ .phone dialog:has(.bagContent) .kicker,.phone dialog:has(.paths) .kicker{display:none}
+ .phone dialog:has(.bagContent) h2,.phone dialog:has(.paths) h2{margin:1px 0 8px;font-size:21px}
+ .phone .bagTop{grid-template-columns:27% auto;gap:12px;font-size:13px}
+ .phone .bagTop .mini{max-width:100%}
+ .phone .bagTop .detail img{width:3.5em}
+ .phone .bagTop .tip{margin:4px 0}
+ .phone .bagTop .bagActions{justify-content:start}
+ .phone .bagContent .sectionName{margin:6px 0}
+ .phone .paths .option{display:grid;grid-template-columns:48% 1fr;gap:4px 8px;align-items:center}
+ .phone .paths .option>div:first-child{grid-column:1/-1}
+ .phone .paths .option h3{font-size:20px;grid-column:1/-1;margin:0}
+ .phone .paths .option .mini{grid-area:3/1/5/2;width:100%}
+ .phone .paths .option .dangers{grid-column:2;font-size:12px;flex-wrap:wrap;gap:2px;margin:0}
+ .phone .paths .option p{grid-column:2;font-size:12px;line-height:1.2;margin:0}
+ .phone .paths .option button{grid-column:1/-1;padding:5px;font-size:13px}
+ .phone .paths+.link{margin:0}
+}
+@media (orientation:landscape) and (max-width:710px){
+ .phone .backroom .clubbar{width:58%}
+ .phone .backroom .clubbar .tab{font-size:12px;padding:.35em .5em}
+ .phone .backroom .goods .product .buyline{flex-wrap:nowrap;font-size:12px}
+ .phone .backroom .goods .buyline .link{font-size:11px}
+ .phone .backroom .funds{font-size:16px}
+}
+@media (orientation:portrait) and (min-height:740px){
+ .phone .bagTop .mini{max-width:55%}
+}
+</style>
 </head>
 <body class="lobby">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -2149,12 +2462,15 @@ function hint(){
   const safe=s.active.includes('red')?(s.gear.shaft==='rocket'?7:14):s.gear.shaft==='rocket'?33:45;
   $('powerBtn').style.setProperty('--safe',safe+'%');
   $('powerBtn').classList.toggle('glass',glass);
-  const html=s.sights.includes('blind')&&!placement?'Blind Faith · ×1.75 · Guides off':placement?(placement==='white'?'Tap open felt to place the cue ball':'Tap a ball to remove it')+' · Esc cancels':charging!==null?(glass?'Glass · Hard impact costs 1 shot':charging==='key'?'← → adjust · Release to shoot':adjustment?.locked?'Slide to adjust · Release to shoot':'Slide ↔ to fine-tune power'):
+  if(phone())syncPhone();
+  const html=s.sights.includes('blind')&&!placement?'Blind Faith · ×1.75 · Guides off':placement?(placement==='white'?'Tap open felt to place the cue ball':'Tap a ball to remove it')+(phone()?'':' · Esc cancels'):charging!==null?(glass?'Glass · Hard impact costs 1 shot':charging==='key'?'← → adjust · Release to shoot':adjustment?.locked?'Slide to adjust · Release to shoot':'Slide ↔ to fine-tune power'):
     s.phase==='roll'?'Shot in play…':hazard?img(hazard)+riskLabel(hazard):
+    glass&&phone()?img(12)+'Glass · '+(dial>safe?'High power · Shatter risk':'Try '+Math.min(40,safe)+'% power')+' · 300 pts':
     glass?img(12)+'Glass · '+(touch?'Hold Power':'Hold')+' to '+(s.level||s.lap?safe:Math.min(40,safe))+'% · 300 pts':
     Bag.linkValue(s,id)?img(id)+'Straight · +'+Bag.linkValue(s,id)+' base':
     s.level===2&&!sealOpen()?icon('skull')+'Sink the 8 and beat the target':
     Bag.types[id]?img(id)+Bag.name(id)+' · '+(id===23&&s.revived?'Final life':shortEffect[id]):
+    phone()?'Drag on felt to aim · Slide to fine-tune':
     touch?'Drag to aim · Hold Power and release':
     icon('mouse')+'Aim · Hold to charge · Release';
   if($('hint').dataset.last!==html){$('hint').innerHTML=html;$('hint').dataset.last=html}
@@ -2168,6 +2484,7 @@ function aimDefault(){
   angle=s.sights.includes('object')&&!s.sights.includes('blind')?Pool.opening(s.balls):Math.atan2(b.y-q.y,b.x-q.x);
 }
 function newTable(route=null){
+  if(phone())dial=40;
   placement=null;Club.prepare(s);s.fixedRack=false;s.first=false;
   const balls=route?.balls||Pool.rack(0);
   Rules.start(s,balls,route?{...route,balls:undefined}:null);
@@ -2207,12 +2524,14 @@ function frame(t){
   }
   if(modal.open||!s.balls)return;
   fx=fx.filter(f=>t-f.time<(f.hit?215:1150));
-  const forecast=charging!==null?Pool.preview(s,angle,power):null;
+  const forecast=charging!==null?Pool.preview(s,angle,power):
+    phone()&&s.phase==='aim'&&!placement?Pool.preview(s,angle,dial/100):null;
   if(forecast?.broken||forecast?.scratch){
     $('hint').textContent=forecast.broken?'Glass will shatter!':'Scratch ahead!';
     $('hint').dataset.last='';
-  }else if(charging!==null&&!$('hint').dataset.last)hint();
+  }else if((charging!==null||phone())&&!$('hint').dataset.last)hint();
   Art.draw(s,s.phase==='aim'?angle:null,power,fx,t,forecast,strokeFx);
+  if(loupePoint&&aimPointer!==null){magnify(loupePoint);loupePoint=null}
   if(fx.length||s.phase==='roll'||(charging!==null&&!adjustment?.locked&&power<1))render();
 }
 function onEvent(type,b,data){
@@ -2314,15 +2633,23 @@ function fire(source){
   acc=0;lastFrame=performance.now();render();
 }
 canvas.onpointermove=e=>{
+  if(phone()&&e.pointerType==='touch'){
+    if(aimPointer===e.pointerId&&canAdjust()){point(e);loupePoint=e}
+    return;
+  }
   if(!modal.open&&s.phase==='aim'&&charging===null&&(e.pointerType!=='touch'||e.buttons))point(e);
 };
 for(const el of [canvas,$('powerBtn')]){
   el.onpointerdown=e=>{
+    if(phone()&&(!e.isPrimary||steering))return;
     if(e.button===2){resetPower();return}
     if(e.button!==0||modal.open||s.phase!=='aim'||charging!==null)return;
     if(placement){if(el===canvas)place(e);else{placement=null;hint()}return}
     el.setPointerCapture(e.pointerId);
-    if(el===canvas){point(e);if(e.pointerType==='touch')return;}
+    if(el===canvas){point(e);if(e.pointerType==='touch'){
+      if(phone()){aimPointer=e.pointerId;loupePoint=e;render()}
+      return;
+    }}
     begin(e.pointerId,e.clientX);
   };
   el.addEventListener('pointermove',e=>{
@@ -2336,13 +2663,13 @@ for(const el of [canvas,$('powerBtn')]){
     adjustment.value=Pool.clamp(adjustment.value+delta/adjustment.span,0,1);
     adjustment.x=e.clientX;render();
   });
-  el.onpointerup=e=>{if(e.button===0)fire(e.pointerId)};
-  el.onpointercancel=el.onlostpointercapture=e=>{if(charging===e.pointerId)resetPower()};
+  el.onpointerup=e=>{if(e.pointerId===aimPointer)stopSteering();if(e.button===0)fire(e.pointerId)};
+  el.onpointercancel=el.onlostpointercapture=e=>{if(e.pointerId===aimPointer)stopSteering();if(charging===e.pointerId)resetPower()};
   el.oncontextmenu=e=>e.preventDefault();
 }
 window.addEventListener('blur',()=>{if(charging!==null)resetPower()});
 window.addEventListener('keydown',e=>{
-  if(modal.open||atHome())return;
+  if(modal.open||atHome()||e.target===$('dial'))return;
   if(e.code==='KeyB'&&!e.ctrlKey&&!e.metaKey&&!e.repeat){openBag();return}
   if(['KeyZ','KeyX','KeyC'].includes(e.code)&&!e.ctrlKey&&!e.metaKey)setSpin(['KeyZ','KeyX','KeyC'].indexOf(e.code)-1);
   if(e.key==='Escape'&&placement){placement=null;hint();return}
@@ -2365,11 +2692,14 @@ function act(label,id,cls='primary',disabled=false){
 }
 function show(tag,title,inside,wide=false,closable=true){
   if(charging!==null)resetPower();
+  const keepScroll=phone()&&modal.open&&((title==='The Backroom'&&modal.classList.contains('backroom'))||
+    (title==='Ball bag'&&modal.querySelector('.bagContent')))?modal.scrollTop:0;
+  if(phone())stopSteering();
   modal.className=wide?'wide':'';
   modal.innerHTML=(closable?act(icon('close'),'close','x'):'')+'<div class="kicker">'+tag+'</div><h2 id="heading">'+title+'</h2>'+inside;
   if(!modal.open)modal.showModal();
   const x=modal.querySelector('.x');if(x)x.setAttribute('aria-label','Close');
-  modal.scrollTop=0;
+  modal.scrollTop=keepScroll;
 }
 function close(){
   if(atHome()){modal.close();return}
@@ -2384,7 +2714,7 @@ function showPhase(){
 function pause(){
   if(!['aim','roll'].includes(s.phase))return showPhase();
   show(Bag.cases[s.kit][0]+' · Table '+round(),'Game paused',
-    '<div class="stack">'+act('Resume','close')+act('Main menu','home','secondary')+act('Restart run','retryRun','secondary')+act('How to play','help','secondary')+act('Sound '+(muted?'off':'on'),'audio','link')+'</div>');
+    '<div class="stack">'+act('Resume','close')+(phone()?act('Table rules','phoneRules','secondary')+act('Cue workshop','case','secondary')+act('Shot history','log','secondary'):'')+act('Main menu','home','secondary')+act('Restart run','retryRun','secondary')+act('How to play','help','secondary')+act('Sound '+(muted?'off':'on'),'audio','link')+'</div>');
 }
 const charmRow=k=>'<p class="perk"><b>✦ '+charms[k][0]+'</b> · '+charms[k][1]+'</p>';
 function journal(){
@@ -2414,8 +2744,8 @@ function help(){
   show('Pocket Rogue','How to play',
     '<div class="copy"><h3>The Backroom</h3><p>Pick a player and bag, then visit the shop before the break. Reserve one item, open packs and choose a route. Bank $5 to earn $1 per clear, up to $5. Find finance and sell equipment under Services.</p><h3>Chalk and calls</h3><p>Open Chalk to apply an effect to your next shot. Call a ball and pocket before shooting to risk $1 for a payout. Mint rings mark your call.</p><h3>Build a ball bag</h3><p>Draw seven balls each table. Open Ball bag (B) to inspect them. Before shooting, redraw up to three or swap two positions. The first redraw is free, then $2 and $3. One swap is free. Required balls are reserved.</p>'+
     '<h3>Beat six tables</h3><p>Meet each target before you run out of shots or balls. Blackout also requires the 8. Win to unlock Encore with your current build and higher targets.</p>'+
-    '<h3>Line up a shot</h3><p>Move the mouse to aim. Hold the left button to build power, then release. Press Esc to cancel. On touch, drag on the felt to aim, then hold and release Power.</p>'+
-    '<p>Slide horizontally while holding to pause charging and fine-tune power. Glass pays 300 but shatters on a hard collision, costing an extra shot. Try 40% for the opening pot. Broken glass returns to your bag next table.</p>'+
+    '<h3>Line up a shot</h3><p>'+(phone()?'Drag on the felt to aim. The magnifier shows what’s under your finger. Slide Fine aim or tap its arrows to adjust by 0.1°. Set Power, then tap Shoot. Turn sideways for a larger table.':'Move the mouse to aim. Hold the left button to build power, then release. Press Esc to cancel. On touch, drag on the felt to aim, then hold and release Power.')+'</p>'+
+    '<p>'+(phone()?'Your power stays set between shots. ':'Slide horizontally while holding to pause charging and fine-tune power. ')+'Glass pays 300 but shatters on a hard collision, costing an extra shot. Try 40% for the opening pot. Broken glass returns to your bag next table.</p>'+
     '<h3>Unlock predictions</h3><p>Start with a short aim line. Open Oracle or Occult packs to fit one perception at a time. Find a second slot at Services. Blue Chalk gives a one-shot preview. Tracer also helps align shots. Shift bypasses alignment.</p>'+
     '<h3>Control the cue ball</h3><p>Draw (Z) pulls back on impact. Center (X) gives a natural roll. Follow (C) pushes forward. Spin stays selected until the next table.</p>'+
     '<h3>Play the table</h3><p>The gold star moves clockwise after each shot. Pot any scoring ball there for +75 base points. Tap the star panel for the bounty and hazard rules. Touching a hazard is safe.</p>'+
@@ -2852,6 +3182,7 @@ modal.onclick=e=>{
   const [op,arg,num]=action.split('-');
   if(action==='home')return home();
   if(hallAction(op,arg,num,action))return;
+  if(action==='phoneRules')return conditions();
   if(action==='case')return gear();
   if(action==='collection')return collection();
   if(op==='filter')return collection(arg);
@@ -2911,6 +3242,97 @@ audioButton();
 const sign=$('brand').cloneNode(true);
 sign.removeAttribute('id');$('sign').append(sign);
 $('home').insertAdjacentHTML('beforeend','<div class="decor" aria-hidden="true">'+[2,12,8,1].map(id=>img(id)).join('')+'</div>');
+// Phones set strength independently of aiming. Mouse and keyboard keep the charge/release path.
+const compact=matchMedia('(pointer: coarse) and (max-width: 760px), (pointer: coarse) and (max-height: 540px)');
+const phone=()=>compact.matches;
+let dial=40,steering=null,pressTimer,aimPointer=null,scope,loupePoint=null;
+function setPhoneLayout(){
+  document.body.classList.toggle('phone',phone());
+  if(phone()&&!$('fine')){
+    canvas.setAttribute('aria-label','Pool table. Drag to aim, set shot power, then tap Shoot.');
+    document.querySelector('.controls').insertAdjacentHTML('beforeend',`
+      <div class="handset" id="fine">
+        <button type="button" data-turn="-1" aria-label="Aim counterclockwise">‹</button>
+        <div id="wheel"><span>Fine aim</span><i></i></div>
+        <button type="button" data-turn="1" aria-label="Aim clockwise">›</button>
+      </div>
+      <label class="handset" id="strength"><span>Power <b id="reading">40%</b></span>
+        <input type="range" aria-label="Shot power" min="0" max="100" step="1" value="40" id="dial">
+      </label>
+      <button type="button" class="handset" id="strike">Shoot</button>`);
+    scope=document.createElement('canvas');
+    scope.className='handset';scope.id='scope';scope.width=scope.height=232;scope.hidden=true;
+    scope.setAttribute('aria-hidden','true');document.querySelector('.board').append(scope);
+    const track=$('fine');
+    track.onpointerdown=e=>{
+      if(steering||!canAdjust()||!e.isPrimary)return;
+      e.preventDefault();track.setPointerCapture(e.pointerId);
+      const direction=Number(e.target.closest('button')?.dataset.turn)||0;
+      steering={id:e.pointerId,x:e.clientX,direction,origin:angle};
+      if(direction){
+        nudge(direction);
+        pressTimer=setTimeout(function repeatStep(){
+          if(steering&&canAdjust()){nudge(direction);pressTimer=setTimeout(repeatStep,65)}
+        },300);
+      }
+    };
+    track.onpointermove=e=>{
+      if(!canAdjust()||e.pointerId!==steering?.id||steering.direction)return;
+      const delta=e.clientX-steering.x;
+      angle=steering.origin+delta*.00065;
+      track.style.setProperty('--shift',delta+'px');hint();render();
+    };
+    track.onpointerup=track.onpointercancel=track.onlostpointercapture=e=>{if(e.pointerId===steering?.id)stopSteering()};
+    track.onclick=e=>{if(e.detail===0&&e.target.dataset.turn&&canAdjust())nudge(Number(e.target.dataset.turn))};
+    $('dial').oninput=e=>{
+      dial=Number(e.target.value);hint();render();
+    };
+    $('strike').onclick=()=>{
+      if(placement){placement=null;hint();render();return}
+      if(!canAdjust()||steering||aimPointer!==null)return;
+      charging='mobile';power=dial/100;fire('mobile');
+    };
+    for(const el of [canvas,track,$('dial')])el.addEventListener('contextmenu',e=>{if(phone())e.preventDefault()});
+  }
+  if(s.balls&&phone())syncPhone();
+}
+function canAdjust(){return phone()&&s.phase==='aim'&&!placement&&!modal.open&&!atHome()&&charging===null}
+function nudge(dir){
+  angle+=dir*Math.PI/1800;
+  hint();render();
+}
+function stopSteering(){
+  clearTimeout(pressTimer);steering=null;aimPointer=null;loupePoint=null;
+  if(scope)scope.hidden=true;
+}
+function syncPhone(){
+  const locked=s.phase!=='aim'||charging!==null;
+  $('strike').disabled=locked;
+  $('strike').textContent=placement?'Cancel':s.phase==='roll'?'Rolling…':'Shoot';
+  $('dial').disabled=locked||!!placement;
+  $('dial').value=dial;
+  $('reading').textContent=dial+'%';
+  $('strength').style.setProperty('--fill',dial+'%');
+  $('strength').classList.toggle('risk',$('powerBtn').classList.contains('glass')&&dial>parseFloat($('powerBtn').style.getPropertyValue('--safe')));
+  $('fine').classList.toggle('inactive',locked||!!placement);
+}
+// An offset crop of the visible table only. No extra prediction data.
+function magnify(e){
+  const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+  if(x<0||y<0||x>rect.width||y>rect.height){scope.hidden=true;return}
+  const u=canvas.width/rect.width,span=46*u;
+  scope.hidden=false;
+  scope.style.left=(x>rect.width/2?8:rect.width-106)+'px';
+  scope.style.top=(y>rect.height/2?5:rect.height-103)+'px';
+  const c=scope.getContext('2d');
+  c.fillStyle='#081a15';c.fillRect(0,0,232,232);
+  c.drawImage(canvas,x*u-span/2,y*u-span/2,span,span,0,0,232,232);
+  c.beginPath();c.arc(116,116,9,0,2*Math.PI);c.lineWidth=3;c.strokeStyle='white';c.stroke();
+}
+compact.addEventListener('change',()=>{stopSteering();setPhoneLayout();if(s.balls){hint();render()}});
+window.addEventListener('blur',stopSteering);
+window.addEventListener('orientationchange',stopSteering);
+setPhoneLayout();
 Art.cover();
 if(s.balls){angle=s.angle;hud();Art.draw(s,s.phase==='aim'?angle:null,0,[],performance.now())}
 home();
